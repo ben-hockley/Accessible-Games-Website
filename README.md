@@ -4,9 +4,108 @@
 
 ## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Installing .NET 9.0
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This project requires .NET SDK 9.0, specifically version 9.0.306 at the time of development.
+You can download and install the latest version of the .NET SDK from the official Microsoft website:
+
+🔗 https://dotnet.microsoft.com/en-us/download
+
+🪟 Windows Installation
+
+1. Visit the .NET download page.
+2. Download the .NET SDK 9.0 (x64) installer for Windows.
+3. Run the installer and follow the setup instructions.
+
+🍎 macOS Installation
+
+1. Go to the .NET download page.
+2. Download the .NET SDK 9.0 (macOS x64 or ARM64) installer.
+3. Run the installer package (.pkg) and follow the prompts.
+
+Confirming the Installation
+
+After installation, open Terminal, PowerShell or Command Prompt and verify your setup:
+
+`dotnet --version`
+
+Example output
+
+`9.0.306`
+
+You can view detailed environment and SDK information with:
+
+`dotnet --info`
+
+Example output (MacOS):
+
+```
+.NET SDK:
+ Version:           9.0.306
+ Commit:            cc9947ca66
+ Workload version:  9.0.300-manifests.87361a52
+ MSBuild version:   17.14.28+09c1be848
+
+Runtime Environment:
+ OS Name:     Mac OS X
+ OS Version:  13.5
+ OS Platform: Darwin
+ RID:         osx-arm64
+ Base Path:   /usr/local/share/dotnet/sdk/9.0.306/
+ ```
+
+ Example output (Windows)
+
+```
+ .NET SDK:
+ Version:   9.0.306
+ Commit:    2b5a3c01f1
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  10.0.22631
+ OS Platform: Windows
+ RID:         win10-x64
+ Base Path:   C:\Program Files\dotnet\sdk\9.0.306\
+```
+
+### Installing Node.js 24.11.0
+
+This project also requires Node.js, specifically version 24.11.0(LTS) at the time of development.
+You can download and install Node.js from the official website:
+
+🔗 https://nodejs.org/en/download
+
+🪟 Windows Installation
+
+1. Visit the Node.js download page.
+2. Download the Windows Installer (.msi) for version 24.11.0 (LTS).
+3. Run the installer and follow the prompts, ensuring the option to add Node.js to PATH is selected.
+
+🍎 macOS Installation
+
+1. Go to the Node.js download page.
+2. Download the macOS Installer (.pkg) for version 24.11.0(LTS).
+3. Run the installer and follow the on-screen steps.
+
+Confirming the Installation
+
+After installation, open Terminal, PowerShell or Command Prompt and verify your setup:
+
+`node --version`
+
+Example output:
+
+`v24.11.0`
+
+Verify npm as well:
+
+`npm --version`
+
+Example output:
+
+`11.6.1`
+
 
 ## Add your files
 
