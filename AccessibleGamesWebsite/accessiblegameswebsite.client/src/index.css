@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Not working ^^^ */
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -18,16 +20,6 @@
 h1 {
   font-size: 3rem;
   font-family:  Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-.platform-desc {
-  font-size: 1.25rem;
-  max-width: 600px;
-  min-width: 200px;
-  margin: auto;
-  margin-bottom: 2rem;
 }
 .text-grey {
   color: #b5b8cc;
