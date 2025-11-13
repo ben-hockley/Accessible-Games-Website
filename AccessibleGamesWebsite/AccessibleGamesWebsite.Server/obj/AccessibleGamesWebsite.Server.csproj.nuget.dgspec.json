@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj": {}
+    "D:\\React Project\\react-project\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj": {}
   },
   "projects": {
-    "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj": {
+    "D:\\React Project\\react-project\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
+        "projectUniqueName": "D:\\React Project\\react-project\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
         "projectName": "AccessibleGamesWebsite.Server",
-        "projectPath": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
-        "packagesPath": "C:\\Users\\benho\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\obj\\",
+        "projectPath": "D:\\React Project\\react-project\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
+        "packagesPath": "C:\\Users\\james\\.nuget\\packages\\",
+        "outputPath": "D:\\React Project\\react-project\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\benho\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\james\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
