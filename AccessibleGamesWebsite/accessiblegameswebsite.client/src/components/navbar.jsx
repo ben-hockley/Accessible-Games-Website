@@ -1,5 +1,7 @@
 import './Navbar.css';
-import { FaHome, FaCog, FaSignInAlt, FaGamepad } from 'react-icons/fa';
+import { FaHome, FaRegUser } from 'react-icons/fa';
+import { IoLogoGameControllerB } from "react-icons/io";
+import { IoSettingsOutline } from "react-icons/io5";
 
 export default function Navbar() {
   return (
@@ -7,7 +9,7 @@ export default function Navbar() {
       {/* Left side */}
       <div className="navbar-left">
         <a href ="/games" className="nav-item logo">
-          <FaGamepad className="icon" />
+            <IoLogoGameControllerB className="icon" />
         </a>
         <a href="/" className="nav-item home">
           <FaHome className="icon" /> Home
@@ -17,10 +19,10 @@ export default function Navbar() {
       {/* Right side */}
       <div className="navbar-right">
         <a href="/settings" className="nav-item settings">
-          <FaCog className="icon" />
+            <IoSettingsOutline className="icon" />
         </a>
         <a href="/login" className="nav-item login">
-          <FaSignInAlt className="icon" /> Login
+          <FaRegUser className="icon" /> Login
         </a>
       </div>
     </nav>

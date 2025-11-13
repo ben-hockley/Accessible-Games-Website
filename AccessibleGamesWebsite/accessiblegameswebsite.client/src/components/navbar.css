@@ -21,11 +21,11 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem;
 }
 
-.navbar-left { position: relative; left: 10%; }
-.navbar-right { position: relative; right: 10%; }
+.navbar-left { position: relative; left: 8%; }
+.navbar-right { position: relative; right: 8%; }
 
 /* Uniform sizing for all nav items */
 .nav-item {
@@ -56,19 +56,31 @@
 .nav-item.logo { background-color: #0b63d1; color: #fff; }
 .nav-item.home,
 .nav-item.login { background-color: #000; color: #fff; }
-.nav-item.settings { background-color: #fff; color: #000; }
+
+/* Settings */
+.nav-item.settings {
+  background-color: #e9eef5;
+  color: #000;
+  border: 2px solid #bfc8d4; /* clearer outline */
+}
 
 /* Transitions */
 .nav-item.home,
 .nav-item.login { transition: background-color 0.2s ease; }
-.nav-item.settings { transition: background-color 0.2s ease, color 0.2s ease; }
+.nav-item.settings { transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
 
 /* Hovers */
 .nav-item:hover { opacity: 1; } /* cancel any global opacity rules */
 .nav-item.logo:hover { background-color: #1e90ff; }
 .nav-item.home:hover,
 .nav-item.login:hover { background-color: #222; }
-.nav-item.settings:hover { background-color: #f0f0f0; color: #000; }
+.nav-item.settings:hover { background-color: #dfe7f1; border-color: #aeb9c8; }
+
+/* Keyboard focus */
+.nav-item.settings:focus-visible {
+  outline: 3px solid #9fb2c9;
+  outline-offset: 2px;
+}
 
 /* Icon size */
 .icon { font-size: 1.25rem; }
@@ -78,11 +90,16 @@
   .navbar-left { left: 5%; }
   .navbar-right { right: 5%; }
 
+  .navbar-left,
+  .navbar-right {
+    gap: 0.75rem; /* a bit tighter on mobile */
+  }
+
   .nav-item {
     height: 2.5rem;
     min-width: 2.5rem;
     padding: 0 0.625rem;
-    font-size: 1.125rem; /* slightly smaller on mobile */
+    font-size: 1.125rem;
   }
 
   .nav-item.logo,
