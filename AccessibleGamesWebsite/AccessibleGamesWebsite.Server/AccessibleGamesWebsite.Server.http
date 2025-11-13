@@ -1,6 +1,6 @@
-@AccessibleGamesWebsite.Server_HostAddress = http://localhost:5290
+@AccessibleGamesWebsiteServer_HostAddress = http://localhost:5290
 
-GET {{AccessibleGamesWebsite.Server_HostAddress}}/weatherforecast/
+GET {{AccessibleGamesWebsiteServer_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
