@@ -29,10 +29,10 @@ CREATE TABLE IF NOT EXISTS Games (
     Description TEXT NOT NULL,
     Genre VARCHAR(50) NOT NULL,
     ReleaseDate DATE NOT NULL,
-    AccessibilityID INT,
-    CategoryID INT,
-    FOREIGN KEY (AccessibilityID) REFERENCES Accessibilities(AccessibilityID),
-    FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID)
+    AccessibilityID INT NOT NULL,
+    CategoryID INT NOT NULL,
+    FOREIGN KEY (AccessibilityID) REFERENCES Accessibilities(AccessibilityID) ON DELETE RESTRICT,
+    FOREIGN KEY (CategoryID) REFERENCES Categories(CategoryID) ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS Reviews (
@@ -41,19 +41,19 @@ CREATE TABLE IF NOT EXISTS Reviews (
     ReviewDescription TEXT NOT NULL,
     Rating INT NOT NULL,
     ReviewDate DATE NOT NULL,
-    UserID INT,
-    GameID INT,
-    FOREIGN KEY (UserID) REFERENCES Users(UserID),
-    FOREIGN KEY (GameID) REFERENCES Games(GameID),
+    UserID INT NOT NULL,
+    GameID INT NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES Users(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (GameID) REFERENCES Games(GameID) ON DELETE CASCADE,
     CONSTRAINT chk_rating CHECK (Rating >= 1 AND Rating <= 5)
 );
 
 CREATE TABLE IF NOT EXISTS Favourites (
     FavouriteID INT AUTO_INCREMENT PRIMARY KEY,
-    UserID INT,
-    GameID INT,
-    FOREIGN KEY (UserID) REFERENCES Users(UserID),
-    FOREIGN KEY (GameID) REFERENCES Games(GameID)
+    UserID INT NOT NULL,
+    GameID INT NOT NULL,
+    FOREIGN KEY (UserID) REFERENCES Users(UserID) ON DELETE CASCADE,
+    FOREIGN KEY (GameID) REFERENCES Games(GameID) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS idx_username ON Users(Username);
