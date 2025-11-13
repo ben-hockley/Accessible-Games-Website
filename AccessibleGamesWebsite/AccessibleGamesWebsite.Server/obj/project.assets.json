@@ -21,7 +21,7 @@
           "Microsoft.AspNetCore.App"
         ]
       },
-      "Microsoft.AspNetCore.SpaProxy/9.0.10": {
+      "Microsoft.AspNetCore.SpaProxy/9.0.11": {
         "type": "package",
         "compile": {
           "lib/net9.0/Microsoft.AspNetCore.SpaProxy.dll": {}
@@ -68,10 +68,10 @@
         "microsoft.aspnetcore.openapi.nuspec"
       ]
     },
-    "Microsoft.AspNetCore.SpaProxy/9.0.10": {
-      "sha512": "MiCiYQDvJIGjPYhBIUbbhECpjvfKJmK0+99hVJUT+DPaoTMEDDhFYCMqD+dva62Lh8wr2HfagUcLTw9mJcjK1A==",
+    "Microsoft.AspNetCore.SpaProxy/9.0.11": {
+      "sha512": "OCTeWJGdzDqgxagKTI4xK8Z9/lv7G8QtE3xtytYGrx/1BxgOAbJk7E/4MGHDLpKDniDaASdVduZ3pQ3yNZtgEA==",
       "type": "package",
-      "path": "microsoft.aspnetcore.spaproxy/9.0.10",
+      "path": "microsoft.aspnetcore.spaproxy/9.0.11",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -79,7 +79,7 @@
         "THIRD-PARTY-NOTICES.TXT",
         "build/Microsoft.AspNetCore.SpaProxy.targets",
         "lib/net9.0/Microsoft.AspNetCore.SpaProxy.dll",
-        "microsoft.aspnetcore.spaproxy.9.0.10.nupkg.sha512",
+        "microsoft.aspnetcore.spaproxy.9.0.11.nupkg.sha512",
         "microsoft.aspnetcore.spaproxy.nuspec"
       ]
     },
@@ -106,31 +106,25 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\benho\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/Users/williamhewston/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
+      "projectUniqueName": "/Users/williamhewston/UniCode/Y3/AccessibleGames/react-project/AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj",
       "projectName": "AccessibleGamesWebsite.Server",
-      "projectPath": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\AccessibleGamesWebsite.Server.csproj",
-      "packagesPath": "C:\\Users\\benho\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\obj\\",
+      "projectPath": "/Users/williamhewston/UniCode/Y3/AccessibleGames/react-project/AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj",
+      "packagesPath": "/Users/williamhewston/.nuget/packages/",
+      "outputPath": "/Users/williamhewston/UniCode/Y3/AccessibleGames/react-project/AccessibleGamesWebsite/AccessibleGamesWebsite.Server/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\benho\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/williamhewston/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "/opt/homebrew/Cellar/dotnet/9.0.8/libexec/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -149,7 +143,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "9.0.100"
     },
     "frameworks": {
       "net9.0": {
@@ -183,7 +177,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet/9.0.8/libexec/sdk/9.0.109/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

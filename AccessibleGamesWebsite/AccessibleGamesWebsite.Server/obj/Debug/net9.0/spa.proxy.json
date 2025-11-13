@@ -3,7 +3,7 @@
 "ServerUrl": "https://localhost:60952",
 "RedirectUrl": "",
 "LaunchCommand": "npm run dev",
-"WorkingDirectory": "C:\\Users\\benho\\GIT Projects\\AccessibleGamesWebsite\\AccessibleGamesWebsite.Server\\..\\accessiblegameswebsite.client",
+"WorkingDirectory": "/Users/williamhewston/UniCode/Y3/AccessibleGames/react-project/AccessibleGamesWebsite/AccessibleGamesWebsite.Server/../accessiblegameswebsite.client",
 "MaxTimeoutInSeconds": "120",
 "KeepRunning": "false"
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import Navbar from './components/Navbar';
 
 function App() {
     const [forecasts, setForecasts] = useState();
@@ -33,12 +34,15 @@ function App() {
 
     return (
         <div>
-            <h1 id="tableLabel">Weather forecast</h1>
-            <p>This component demonstrates fetching data from the server.</p>
-            {contents}
+            <Navbar />
+            <div className="app-content">
+                <h1 id="tableLabel">Weather forecast</h1>
+                <p>This component demonstrates fetching data from the server.</p>
+                {contents}
+            </div>
         </div>
     );
-    
+
     async function populateWeatherData() {
         const response = await fetch('weatherforecast');
         if (response.ok) {

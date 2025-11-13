@@ -1,0 +1,24 @@
+{
+  "Version": 1,
+  "Hash": "JKinJoZ/bvz1oIalX0lp2YqYTowgp+Rr14ZxHiW0Kyo=",
+  "Source": "AccessibleGamesWebsite.Server",
+  "BasePath": "_content/AccessibleGamesWebsite.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "/Users/williamhewston/UniCode/Y3/AccessibleGames/react-project/AccessibleGamesWebsite/accessiblegameswebsite.client/accessiblegameswebsite.client.esproj",
+      "Version": 2,
+      "Source": "accessiblegameswebsite.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework;RuntimeIdentifier;SelfContained"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
