@@ -1,3 +1,4 @@
+/* css */
 /* Navbar container */
 .navbar {
   position: fixed;
@@ -7,10 +8,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #f8f8f8; /* light navbar */
+  background-color: #f8f8f8;
   padding: 0.625rem 0;
   z-index: 1000;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-family: Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, system-ui, -apple-system, "Noto Sans", "Liberation Sans", sans-serif;
+  font-weight: 700;
 }
 
 /* Left/right containers */
@@ -18,119 +21,75 @@
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* slightly more space for bigger buttons */
+  gap: 1.5rem;
 }
 
-.navbar-left {
-  position: relative;
-  left: 10%;
-}
+.navbar-left { position: relative; left: 10%; }
+.navbar-right { position: relative; right: 10%; }
 
-.navbar-left .home {
-  margin-left: 5%;
-}
-
-.navbar-right {
-  position: relative;
-  right: 10%;
-}
-
-.navbar-right .settings {
-  margin-right: 5%;
-}
-
-/* Logo / controller icon */
-.nav-item.logo {
-  background-color: #1e90ff;
-  color: white;
-  font-size: 1.875rem;
-  line-height: 1;
-  padding: 0.625rem;
-  border-radius: 6px;
-  display: flex;
+/* Uniform sizing for all nav items */
+.nav-item {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-}
-
-/* Home link */
-.nav-item.home {
-  display: flex;
-  align-items: center;
   gap: 0.625rem;
-  background-color: #000;
-  color: white;
-  padding: 0.625rem 0.9375rem;
-  border-radius: 6px;
+  height: 3rem;
+  min-width: 3rem;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  line-height: 1;
+  box-sizing: border-box;
   text-decoration: none;
   white-space: nowrap;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  color: inherit;
 }
 
-/* Settings icon */
+/* Icon-only items are perfect squares */
+.nav-item.logo,
 .nav-item.settings {
-  background-color: #fff;
-  color: #000;
-  padding: 0.625rem;  
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 1.5rem;
-  transition: background-color 0.2s, color 0.2s;
+  width: 3rem;
+  padding: 0;
 }
 
-/* Settings hover */
-.nav-item.settings:hover {
-  background-color: #1e90ff;
-  color: #fff;
-}
+/* Base colors */
+.nav-item.logo { background-color: #0b63d1; color: #fff; }
+.nav-item.home,
+.nav-item.login { background-color: #000; color: #fff; }
+.nav-item.settings { background-color: #fff; color: #000; }
 
-/* Login link */
-.nav-item.login {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;   
-  background-color: #000;
-  color: white;
-  padding: 0.625rem 0.9375rem;
-  border-radius: 6px;
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 1.5rem; 
-  transition: background-color 0.2s;
-}
+/* Transitions */
+.nav-item.home,
+.nav-item.login { transition: background-color 0.2s ease; }
+.nav-item.settings { transition: background-color 0.2s ease, color 0.2s ease; }
 
-/* Login hover */
-.nav-item.login:hover {
-  background-color: #333;
-}
+/* Hovers */
+.nav-item:hover { opacity: 1; } /* cancel any global opacity rules */
+.nav-item.logo:hover { background-color: #1e90ff; }
+.nav-item.home:hover,
+.nav-item.login:hover { background-color: #222; }
+.nav-item.settings:hover { background-color: #f0f0f0; color: #000; }
 
-/* Icons */
-.icon {
-  font-size: 1.5rem;
-}
+/* Icon size */
+.icon { font-size: 1.25rem; }
 
-/* General hover opacity */
-.nav-item:hover {
-  opacity: 0.9;
-}
-
-/* Responsive: shrink navbar padding on small screens */
+/* Responsive */
 @media (max-width: 768px) {
-  .navbar-left,
-  .navbar-right {
-    left: 5%;
-    right: 5%;
+  .navbar-left { left: 5%; }
+  .navbar-right { right: 5%; }
+
+  .nav-item {
+    height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0 0.625rem;
+    font-size: 1.125rem; /* slightly smaller on mobile */
   }
 
-  .nav-item.home,
-  .nav-item.login {
-    padding: 0.6rem 0.9rem;
-    font-size: 1.3rem;
+  .nav-item.logo,
+  .nav-item.settings {
+    width: 2.5rem;
+    padding: 0;
   }
 
-  .icon {
-    font-size: 1.3rem;
-  }
+  .icon { font-size: 1.125rem; }
 }
