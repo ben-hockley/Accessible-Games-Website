@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import Footer from './footer';
 
 function App() {
     const [forecasts, setForecasts] = useState();
@@ -32,12 +33,17 @@ function App() {
         </table>;
 
     return (
-        <div>
-            <h1 id="tableLabel">Weather forecast</h1>
-            <p>This component demonstrates fetching data from the server.</p>
-            {contents}
-        </div>
-    );
+  <div className="flex flex-col min-h-screen">
+    <main className="flex-grow">
+      <h1 id="tableLabel">Weather forecast</h1>
+      <p>This component demonstrates fetching data from the server.</p>
+      {contents}
+    </main>
+
+    <Footer />
+  </div>
+);
+
     
     async function populateWeatherData() {
         const response = await fetch('weatherforecast');
