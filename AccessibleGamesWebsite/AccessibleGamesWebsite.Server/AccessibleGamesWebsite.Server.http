@@ -1,3 +1,5 @@
+// Games Endpoints
+
 ### GET all games.
 GET http://localhost:5290/api/games
 
@@ -29,4 +31,38 @@ Content-Type: application/json
 }
 
 ### DELETE a game by ID.
-DELETE http://localhost:5290/api/games/1
+DELETE http://localhost:5290/api/games/3
+
+// Reviews Endpoints
+
+### GET all reviews.
+GET http://localhost:5290/api/reviews
+
+### GET a review by ID.
+GET http://localhost:5290/api/reviews/1
+### POST a new review.
+POST http://localhost:5290/api/reviews
+Content-Type: application/json
+
+{
+  "reviewdate": "2024-10-01",
+  "rating": 2,
+  "description": "I was dissapointed with this game!",
+  "userId": 1,
+  "gameId": 1
+}
+
+### PUT to update an existing review.
+PUT http://localhost:5290/api/reviews/1
+Content-Type: application/json
+
+{
+  "reviewdate": "2024-10-05",
+  "rating": 4,
+  "description": "Great game but could improve in some areas.",
+  "userId": 1,
+  "gameId": 1
+}
+
+### DELETE a review by ID.
+DELETE http://localhost:5290/api/reviews/1

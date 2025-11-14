@@ -8,6 +8,7 @@ builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 
 var app = builder.Build();
 app.MapGamesEndpoints();
+app.MapReviewsEndpoints();
 app.MigrateDb();
 app.Run();
 

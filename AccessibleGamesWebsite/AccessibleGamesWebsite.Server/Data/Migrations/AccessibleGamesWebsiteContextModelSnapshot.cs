@@ -129,10 +129,6 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
                     b.HasKey("FavouriteId");
 
-                    b.HasIndex("GameId");
-
-                    b.HasIndex("UserId");
-
                     b.ToTable("Favourites");
                 });
 
@@ -188,10 +184,6 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
                     b.HasKey("ReviewId");
 
-                    b.HasIndex("GameId");
-
-                    b.HasIndex("UserId");
-
                     b.ToTable("Reviews");
                 });
 
@@ -224,44 +216,6 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Favourite", b =>
-                {
-                    b.HasOne("AccessibleGamesWebsite.Server.Entities.Game", "Game")
-                        .WithMany()
-                        .HasForeignKey("GameId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("AccessibleGamesWebsite.Server.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Game");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Review", b =>
-                {
-                    b.HasOne("AccessibleGamesWebsite.Server.Entities.Game", "Game")
-                        .WithMany()
-                        .HasForeignKey("GameId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("AccessibleGamesWebsite.Server.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Game");
-
-                    b.Navigation("User");
                 });
 #pragma warning restore 612, 618
         }
