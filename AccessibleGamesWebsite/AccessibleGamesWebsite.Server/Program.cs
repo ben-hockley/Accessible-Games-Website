@@ -1,6 +1,25 @@
+using AccessibleGamesWebsite.Server.Data;
+using AccessibleGamesWebsite.Server.Endpoints;
+
 var builder = WebApplication.CreateBuilder(args);
 
+var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
+builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
+
+var app = builder.Build();
+app.MapGamesEndpoints();
+app.MigrateDb();
+app.Run();
+
+
+
+
+
+
+
+
 // Add services to the container.
+/* Default configuration : Revisit later.
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -26,3 +45,4 @@ app.MapControllers();
 app.MapFallbackToFile("/index.html");
 
 app.Run();
+*/

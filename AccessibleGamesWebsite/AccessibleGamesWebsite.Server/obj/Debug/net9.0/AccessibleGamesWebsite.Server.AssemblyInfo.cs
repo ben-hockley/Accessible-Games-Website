@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AccessibleGamesWebsite.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bba28888f4e3c7f6ae3f228ce75d35688274d6c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59b06130579af3c367cdc51586fdfac93e8fc5cc")]
 [assembly: System.Reflection.AssemblyProductAttribute("AccessibleGamesWebsite.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AccessibleGamesWebsite.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

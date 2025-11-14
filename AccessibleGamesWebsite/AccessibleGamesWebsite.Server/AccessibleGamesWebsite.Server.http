@@ -1,6 +1,32 @@
-@AccessibleGamesWebsite.Server_HostAddress = http://localhost:5290
+### GET all games.
+GET http://localhost:5290/api/games
 
-GET {{AccessibleGamesWebsite.Server_HostAddress}}/weatherforecast/
-Accept: application/json
+### GET a specific game by ID.
+GET http://localhost:5290/api/games/1
 
-###
+### POST a new game.
+POST http://localhost:5290/api/games
+Content-Type: application/json
+
+{
+  "gameName": "New Accessible Game",
+  "description": "An exciting new game with great accessibility features.",
+  "releaseDate": "2024-12-01",
+  "accessibilitiesIds": 1,
+  "categoryId": 2
+}
+
+### PUT to update an existing game.
+PUT http://localhost:5290/api/games/1
+Content-Type: application/json
+
+{
+  "gameName": "Updated Game Name",
+  "description": "Updated description with more details.",
+  "releaseDate": "2024-11-15",
+  "accessibilitiesIds": 2,
+  "categoryId": 3
+}
+
+### DELETE a game by ID.
+DELETE http://localhost:5290/api/games/1
