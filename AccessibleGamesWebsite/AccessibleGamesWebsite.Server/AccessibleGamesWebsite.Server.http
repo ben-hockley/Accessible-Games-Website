@@ -2,10 +2,8 @@
 
 ### GET all games.
 GET http://localhost:5290/api/games
-
 ### GET a specific game by ID.
 GET http://localhost:5290/api/games/1
-
 ### POST a new game.
 POST http://localhost:5290/api/games
 Content-Type: application/json
@@ -17,7 +15,6 @@ Content-Type: application/json
   "accessibilitiesIds": 1,
   "categoryId": 2
 }
-
 ### PUT to update an existing game.
 PUT http://localhost:5290/api/games/1
 Content-Type: application/json
@@ -29,7 +26,6 @@ Content-Type: application/json
   "accessibilitiesIds": 2,
   "categoryId": 3
 }
-
 ### DELETE a game by ID.
 DELETE http://localhost:5290/api/games/3
 
@@ -51,7 +47,6 @@ Content-Type: application/json
   "userId": 1,
   "gameId": 1
 }
-
 ### PUT to update an existing review.
 PUT http://localhost:5290/api/reviews/1
 Content-Type: application/json
@@ -63,6 +58,35 @@ Content-Type: application/json
   "userId": 1,
   "gameId": 1
 }
-
 ### DELETE a review by ID.
 DELETE http://localhost:5290/api/reviews/1
+
+// Users Endpoints
+### GET all users.
+GET http://localhost:5290/api/users
+### GET a user by ID.
+GET http://localhost:5290/api/users/2
+### POST a new user.
+POST http://localhost:5290/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "username": "alicesmith",
+  "password": "securepassword",
+  "email": "alice.smith@example.com"
+}
+### PUT to update an existing user.
+PUT http://localhost:5290/api/users/2
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "username": "alicejohnson",
+  "password": "newsecurepassword",
+  "email": "alice.johnson@example.com"
+}
+### DELETE a user by ID.
+DELETE http://localhost:5290/api/users/1

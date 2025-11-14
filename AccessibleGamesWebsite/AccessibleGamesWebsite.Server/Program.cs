@@ -7,8 +7,12 @@ var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsi
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 
 var app = builder.Build();
+
+// Map API endpoints
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
+app.MapUsersEndpoints();
+
 app.MigrateDb();
 app.Run();
 
