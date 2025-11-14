@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AccessibleGamesWebsite.Server", "AccessibleGamesWebsite.Server.csproj", "{7050BF15-DBC0-FE78-173F-E7010A71F333}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7050BF15-DBC0-FE78-173F-E7010A71F333}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7050BF15-DBC0-FE78-173F-E7010A71F333}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7050BF15-DBC0-FE78-173F-E7010A71F333}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7050BF15-DBC0-FE78-173F-E7010A71F333}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C157F15F-DAF9-4DB7-B6D2-0C2E424B3294}
+	EndGlobalSection
+EndGlobal
