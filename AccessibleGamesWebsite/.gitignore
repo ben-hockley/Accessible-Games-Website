@@ -10,8 +10,10 @@ obj/
 *.nupkg
 *.nuget.props
 *.nuget.targets
+
 # Ignore Rider/VSCode temporary files
 .idea/
 .vscode/
+
 # Ignore logs
 *.log
