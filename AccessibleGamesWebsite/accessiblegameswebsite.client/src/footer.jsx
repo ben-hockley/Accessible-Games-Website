@@ -1,0 +1,24 @@
+import React from "react";
+
+export default function Footer() {
+  return (
+    <footer className="w-screen ml-[calc(50%-50vw)] bg-[#1C2636] text-gray-200 py-6 border-t border-slate-700">
+
+      <div className="max-w-screen-xl mx-auto px-4 text-center">
+        <p className="mb-2 text-gray-100 text-sm sm:text-base">
+          Accessiplay - Accessible Mobile Games Discovery Platform
+        </p>
+
+        <p className="text-xs sm:text-sm text-gray-400">
+          Committed to making gaming accessible for everyone. All games are verified for accessibility compliance.
+        </p>
+
+        <div className="mt-4 space-x-6">
+          <button className="text-blue-400 hover:underline text-sm">Privacy Policy</button>
+          <button className="text-blue-400 hover:underline text-sm">Accessibility Statement</button>
+          <button className="text-blue-400 hover:underline text-sm">Contact Us</button>
+        </div>
+      </div>
+    </footer>
+  );
+}
