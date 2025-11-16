@@ -1,4 +1,6 @@
 import React from "react";
+import {GrContact} from 'react-icons/gr';
+import { FaWpforms } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -14,9 +16,12 @@ export default function Footer() {
         </p>
 
         <div className="mt-4 space-x-6">
-          <button className="text-blue-400 hover:underline text-sm">Privacy Policy</button>
-          <button className="text-blue-400 hover:underline text-sm">Accessibility Statement</button>
-          <button className="text-blue-400 hover:underline text-sm">Contact Us</button>
+          <button className="text-blue-400 hover:underline text-sm gap-1">  <FaWpforms className="inline-block mr-1" />  Privacy Policy</button>
+          <button className="text-blue-400 hover:underline text-sm gap-1"> <FaWpforms className="inline-block mr-1" /> Accessibility Statement</button>
+          <button className="text-blue-400 hover:underline text-sm gap-1">
+            <GrContact className="inline-block mr-1" />
+            Contact Us 
+            </button>
         </div>
       </div>
     </footer>
