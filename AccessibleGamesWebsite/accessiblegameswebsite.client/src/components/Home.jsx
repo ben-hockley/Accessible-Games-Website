@@ -1,5 +1,6 @@
 import Button from './ui/Button.jsx';
 import { LuMic, LuKeyboard, LuUsers, LuHeart, LuEar, LuHand, LuSettings, LuSearch } from 'react-icons/lu';
+import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx';
 
 function Home() {
   return (
@@ -27,13 +28,31 @@ function Home() {
         </div>
     </section>
 
-    <section className='space-y-6'>
+    <section className='space-y-8'>
       <div className="text-center space-y-2">
-          <h2 className="text-3xl sm:text-4xl">Built for Accessibility</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Appcessible is designed from the ground up to be fully accessible through multiple input methods and clear visual feedback.
-          </p>
-        </div>
+        <h2 className="text-3xl sm:text-4xl">Built for Accessibility</h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">
+          Appcessible is designed from the ground up to be fully accessible through multiple input methods and clear visual feedback.
+        </p>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Card>
+        <CardHeader className="pb-6">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-950">
+                <LuMic className="h-6 w-6 text-purple-600 dark:text-purple-400" aria-hidden="true" />
+              </div>
+              <CardTitle>Voice Commands</CardTitle>
+              <CardDescription>
+                Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free.
+              </CardDescription>
+        </CardHeader>
+      </Card>
+      </div>
+
+      
+
+        
     </section>
     </div>
     
