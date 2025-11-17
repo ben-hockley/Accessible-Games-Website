@@ -33,14 +33,56 @@ function App() {
         </table>;
 
     return (
-        <div>
-            <h1 id="tableLabel">Weather forecast</h1>
-            <p>This component demonstrates fetching data from the server.</p>
-            {contents}
-        
+        <div className="min-h-screen flex flex-col">
 
-            <Footer />
-        </div>
+      <main className="flex-grow px-4">
+          <h1 id="tableLabel">Weather forecast</h1>
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}<p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          
+      </main>
+
+      <Footer />
+
+  </div>
         
     );
     

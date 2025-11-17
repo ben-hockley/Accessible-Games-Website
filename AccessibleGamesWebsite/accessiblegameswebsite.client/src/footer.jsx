@@ -5,7 +5,7 @@ import { FaWpforms } from "react-icons/fa6";
 export default function Footer() {
   return (
     <footer 
-    className="fixed bottom-0 left-0 w-screen ml-[calc(50%-50vw)] bg-background text-foreground dark:bg-[#1C2636] py-6 border-t " role ="contentinfo">
+    className=" bottom-0 left-0 w-screen ml-[calc(50%-50vw)] bg-background text-foreground dark:bg-[#1C2636] py-6 border-t " role ="contentinfo">
 
       <div className="max-w-screen-xl mx-auto px-4 text-center">
         <p className="mb-2 text-sm sm:text-base">
