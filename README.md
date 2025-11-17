@@ -106,6 +106,52 @@ Example output:
 
 `11.6.1`
 
+## Cloning the repository
+
+1. In the GitLab repository (on the main branch), copy the HTTPS url.
+
+2. In an appropriate directory on your machine, open the terminal and run the following:
+
+`git clone https://git.cardiff.ac.uk/c23003474/react-project.git`
+
+3. Change directory into the repo to ensure the files are there
+
+`cd react-project`
+
+`ls -a`
+
+You should see the following files in the output:
+
+`.			..			.git			.vscode			AccessibleGamesWebsite	README.md`
+
+Clone successful!
+
+## Installing packages / dependencies
+
+1. Navigate to the .client folder
+
+`cd accessiblegameswebsite.client`
+
+2. Install npm in this folder
+
+`npm install`
+
+3. Install Tailwind CSS
+
+`npm install tailwindcss @tailwindcss/vite`
+
+4. Install React Icons
+
+`npm install react-icons --save`
+
+5. Run just the frontend to make sure everythings good
+
+`npm run dev`
+
+This should provide you with a URL to view the project in localhost on a given port. Follow the link to view in browser. 
+
+If everything checks out you can proceed to build the project WITH the Server.
+
 
 ## Building the project
 

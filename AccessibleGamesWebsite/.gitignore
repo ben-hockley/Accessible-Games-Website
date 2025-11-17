@@ -1,0 +1,19 @@
+# Ignore build outputs
+bin/
+obj/
+# Ignore Visual Studio temporary files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# Ignore NuGet packages
+*.nupkg
+*.nuget.props
+*.nuget.targets
+
+# Ignore Rider/VSCode temporary files
+.idea/
+.vscode/
+
+# Ignore logs
+*.log

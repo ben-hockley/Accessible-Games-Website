@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+
 import Navbar from './components/Navbar';
+import Footer from './footer';
 
 function App() {
     const [forecasts, setForecasts] = useState();
@@ -10,7 +12,7 @@ function App() {
     }, []);
 
     const contents = forecasts === undefined
-        ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
+        ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details. fsfysigfauyfguy</em></p>
         : <table className="table table-striped" aria-labelledby="tableLabel">
             <thead>
                 <tr>
@@ -33,16 +35,60 @@ function App() {
         </table>;
 
     return (
-        <div>
-            <Navbar />
-            <div className="app-content">
-                <h1 id="tableLabel">Weather forecast</h1>
-                <p>This component demonstrates fetching data from the server.</p>
-                {contents}
-            </div>
-        </div>
-    );
+        <div className="min-h-screen flex flex-col">
+        <Navbar />
 
+      <main className="flex-grow px-4">
+          <h1 id="tableLabel">Weather forecast</h1>
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          <p>This component demonstrates fetching data from the server.</p>
+          {contents}<p>This component demonstrates fetching data from the server.</p>
+          {contents}
+          
+      </main>
+
+      <Footer />
+
+  </div>
+        
+    );
+    
     async function populateWeatherData() {
         const response = await fetch('weatherforecast');
         if (response.ok) {
