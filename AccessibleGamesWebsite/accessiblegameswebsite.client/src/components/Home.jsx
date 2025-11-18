@@ -111,6 +111,54 @@ function Home() {
       </div>
       
     </section>
+
+    <section className="space-y-8">
+        <div className="text-center space-y-2 mb-15">
+          <h2 className="text-3xl sm:text-4xl">How It Works</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Getting started with Appcessible is easy. Follow these simple steps to find your next favorite accessible game.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3 px-8">
+          <Card className="border-2">
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 text-white">
+                <span className="font-bold">1</span>
+              </div>
+              <CardTitle>Create an Account</CardTitle>
+              <CardDescription>
+                Sign up for a free account to unlock features like favorites, wishlists, reviews, and personalized accessibility preferences.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card className="border-2">
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 text-white">
+                <span className="font-bold">2</span>
+              </div>
+              <CardTitle>Set Your Preferences</CardTitle>
+              <CardDescription>
+                Tell us about your accessibility needs. We'll automatically show you games that match your requirements every time you browse.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card className="border-2">
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 text-white">
+                <span className="font-bold">3</span>
+              </div>
+              <CardTitle>Discover Games</CardTitle>
+              <CardDescription>
+                Browse our curated collection of accessible games. Filter by genre, play mode, and accessibility features to find the perfect game.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+    </section>
+    
     </div>
     
   );
