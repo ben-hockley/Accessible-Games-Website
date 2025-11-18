@@ -158,6 +158,25 @@ function Home() {
           </Card>
         </div>
     </section>
+
+    <section className="rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-700 dark:to-blue-700 p-12 text-center text-white space-y-4">
+        <h2 className="text-3xl sm:text-4xl">Ready to Get Started?</h2>
+        <p className="text-lg text-white/90 max-w-2xl mx-auto">
+          Join our community of gamers and discover mobile games that are designed to be accessible for everyone.
+        </p>
+        <div className="flex flex-wrap gap-4 justify-center pt-4">
+          <div className="relative">
+            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+              <LuSearch className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="relative">
+            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+              <LuUsers className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      </section>
     
     </div>
     
