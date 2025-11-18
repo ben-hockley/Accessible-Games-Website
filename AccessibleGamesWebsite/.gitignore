@@ -1,19 +1,118 @@
-# Ignore build outputs
+# -----------------------------
+# OS Files
+# -----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------
+# Editor / IDE
+# -----------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# -----------------------------
+# Node (React / Vite)
+# -----------------------------
+node_modules/
+dist/
+dist-ssr/
+build/
+*.local
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp/
+.pnp.js
+.pnpm-store/
+
+# -----------------------------
+# ASP.NET Core / .NET
+# -----------------------------
 bin/
 obj/
-# Ignore Visual Studio temporary files
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-# Ignore NuGet packages
-*.nupkg
-*.nuget.props
-*.nuget.targets
+[Bb]uild/
+[Rr]elease/
+publish/
+artifacts/
 
-# Ignore Rider/VSCode temporary files
+project.lock.json
+project.fragment.lock.json
+*.dbmdl
+*.snk
+*.pfx
+*.vsix
+
+# EF Core
+Migrations/*/*.Designer.cs
+__EFMigrationsHistory*
+
+# IIS
+IISExpress/
+iisexpress/
+
+# -----------------------------
+# Environment
+# -----------------------------
+.env
+.env.*
+.env.local
+.env.*.local
+local.env
+
+# -----------------------------
+# Frontend Build
+# -----------------------------
+tmp/
+.cache/
+.next/
+.out/
+public/build/
+*.map
+
+# -----------------------------
+# Testing / Coverage
+# -----------------------------
+TestResults/
+coverage/
+coverage-*.xml
+coverage-final.json
+.nyc_output/
+
+# -----------------------------
+# Rider / JetBrains
+# -----------------------------
 .idea/
-.vscode/
+*.sln.iml
+*.iml
+out/
 
-# Ignore logs
-*.log
+# -----------------------------
+# Docker
+# -----------------------------
+.docker/
+docker-compose.override.yml
+docker-compose*.yml
+
+# -----------------------------
+# Certificates / Keys
+# -----------------------------
+*.key
+*.pem
+*.crt
+
+# -----------------------------
+# Database Files
+# -----------------------------
+*.db
+*.db-shm
+*.db-wal
+
+# -----------------------------
+# Do NOT ignore lockfiles
+# -----------------------------
+!package-lock.json
