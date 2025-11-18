@@ -4,11 +4,11 @@ import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx'
 
 function Home() {
   return (
-    <div className='space-y-16 pb-16'>
+    <div className='space-y-16 pb-16 mx-10'>
       <section className='text-center space-y-6 py-12'>
 
         <h1 className='text-5x1 sm:text-6x1 bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400 bg-clip-text text-transparent'>
-          Welcome to AccFindr
+          Welcome to AccessiPlay
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
         Your accessible mobile game discovery platform designed for users with hearing and dexterity impairments.
@@ -16,12 +16,12 @@ function Home() {
 
         <div className="flex flex-wrap gap-4 justify-center pt-4">
           <div className="relative">
-            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="button-dark gap-2 inline-flex items-center">
+            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
               <LuSearch className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
           <div className="relative">
-            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="button-light gap-2 inline-flex items-center">
+            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
               <LuUsers className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
@@ -29,30 +29,87 @@ function Home() {
     </section>
 
     <section className='space-y-8'>
-      <div className="text-center space-y-2">
+      <div className="text-center space-y-2 mb-15">
         <h2 className="text-3xl sm:text-4xl">Built for Accessibility</h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
           Appcessible is designed from the ground up to be fully accessible through multiple input methods and clear visual feedback.
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 px-8">
         <Card>
-        <CardHeader className="pb-6">
+        <CardHeader className="pb-6 text-left">
               <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-950">
                 <LuMic className="h-6 w-6 text-purple-600 dark:text-purple-400" aria-hidden="true" />
               </div>
-              <CardTitle>Voice Commands</CardTitle>
+              <CardTitle className="text-white">Voice Commands</CardTitle>
               <CardDescription>
                 Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free.
               </CardDescription>
-        </CardHeader>
-      </Card>
+          </CardHeader>
+        </Card>
+
+        <Card>
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-950">
+                <LuKeyboard className="h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              </div>
+              <CardTitle className="text-white">Keyboard Navigation</CardTitle>
+              <CardDescription>
+                Full keyboard support with clear focus indicators. Navigate through games, filters, and forms using only your keyboard.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 dark:bg-green-950">
+                <LuEar className="h-6 w-6 text-green-600 dark:text-green-400" aria-hidden="true" />
+              </div>
+              <CardTitle>Visual Alternatives</CardTitle>
+              <CardDescription>
+                All audio content has visual equivalents. Every sound, notification, and audio cue is accompanied by clear visual feedback.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-950">
+                <LuHand className="h-6 w-6 text-orange-600 dark:text-orange-400" aria-hidden="true" />
+              </div>
+              <CardTitle>Dexterity-Friendly</CardTitle>
+              <CardDescription>
+                Large click targets, generous spacing, and forgiving interaction areas make the platform easy to use with limited hand mobility.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-pink-100 dark:bg-pink-950">
+                <LuSettings className="h-6 w-6 text-pink-600 dark:text-pink-400" aria-hidden="true" />
+              </div>
+              <CardTitle>Personalized Preferences</CardTitle>
+              <CardDescription>
+                Set your accessibility preferences once, and we'll automatically filter games to match your needs every time you browse.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-6 text-left">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-red-100 dark:bg-red-950">
+                <LuHeart className="h-6 w-6 text-red-600 dark:text-red-400" aria-hidden="true" />
+              </div>
+              <CardTitle>Community Reviews</CardTitle>
+              <CardDescription>
+                Read reviews from other users with similar accessibility needs and share your own experiences with the community.
+              </CardDescription>
+            </CardHeader>
+          </Card>
       </div>
-
       
-
-        
     </section>
     </div>
     
