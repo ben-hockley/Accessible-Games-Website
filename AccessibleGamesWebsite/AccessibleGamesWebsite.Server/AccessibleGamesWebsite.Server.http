@@ -1,6 +1,92 @@
-@AccessibleGamesWebsiteServer_HostAddress = http://localhost:5290
+// Games Endpoints
 
-GET {{AccessibleGamesWebsiteServer_HostAddress}}/weatherforecast/
-Accept: application/json
+### GET all games.
+GET http://localhost:5290/api/games
+### GET a specific game by ID.
+GET http://localhost:5290/api/games/1
+### POST a new game.
+POST http://localhost:5290/api/games
+Content-Type: application/json
 
-###
+{
+  "gameName": "New Accessible Game",
+  "description": "An exciting new game with great accessibility features.",
+  "releaseDate": "2024-12-01",
+  "accessibilitiesIds": 1,
+  "categoryId": 2
+}
+### PUT to update an existing game.
+PUT http://localhost:5290/api/games/1
+Content-Type: application/json
+
+{
+  "gameName": "Updated Game Name",
+  "description": "Updated description with more details.",
+  "releaseDate": "2024-11-15",
+  "accessibilitiesIds": 2,
+  "categoryId": 3
+}
+### DELETE a game by ID.
+DELETE http://localhost:5290/api/games/3
+
+// Reviews Endpoints
+
+### GET all reviews.
+GET http://localhost:5290/api/reviews
+
+### GET a review by ID.
+GET http://localhost:5290/api/reviews/1
+### POST a new review.
+POST http://localhost:5290/api/reviews
+Content-Type: application/json
+
+{
+  "reviewdate": "2024-10-01",
+  "rating": 2,
+  "description": "I was dissapointed with this game!",
+  "userId": 1,
+  "gameId": 1
+}
+### PUT to update an existing review.
+PUT http://localhost:5290/api/reviews/1
+Content-Type: application/json
+
+{
+  "reviewdate": "2024-10-05",
+  "rating": 4,
+  "description": "Great game but could improve in some areas.",
+  "userId": 1,
+  "gameId": 1
+}
+### DELETE a review by ID.
+DELETE http://localhost:5290/api/reviews/1
+
+// Users Endpoints
+### GET all users.
+GET http://localhost:5290/api/users
+### GET a user by ID.
+GET http://localhost:5290/api/users/2
+### POST a new user.
+POST http://localhost:5290/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "username": "alicesmith",
+  "password": "securepassword",
+  "email": "alice.smith@example.com"
+}
+### PUT to update an existing user.
+PUT http://localhost:5290/api/users/2
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "username": "alicejohnson",
+  "password": "newsecurepassword",
+  "email": "alice.johnson@example.com"
+}
+### DELETE a user by ID.
+DELETE http://localhost:5290/api/users/1

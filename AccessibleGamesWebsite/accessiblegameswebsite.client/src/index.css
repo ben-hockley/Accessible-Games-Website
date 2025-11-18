@@ -8,7 +8,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #1C2636;
 
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -33,7 +33,7 @@ a:hover {
 }
 
 h1 {
-  font-size: 3.2em;
+  font-size: 4em;
   line-height: 1.1;
 }
 

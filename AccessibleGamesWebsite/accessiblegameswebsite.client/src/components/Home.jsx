@@ -4,7 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx'
 
 function Home() {
   return (
-    <div className='space-y-16 pb-16 mx-10'>
+    <div className='space-y-16 pt-20 pb-16 mx-10'>
       <section className='text-center space-y-6 py-12'>
 
         <h1 className='text-5x1 sm:text-6x1 bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400 bg-clip-text text-transparent'>
