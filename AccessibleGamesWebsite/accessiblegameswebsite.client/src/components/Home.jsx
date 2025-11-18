@@ -16,12 +16,12 @@ function Home() {
 
         <div className="flex flex-wrap gap-4 justify-center pt-4">
           <div className="relative">
-            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-white text-black">
               <LuSearch className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
           <div className="relative">
-            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-white text-black">
               <LuUsers className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
@@ -166,12 +166,12 @@ function Home() {
         </p>
         <div className="flex flex-wrap gap-4 justify-center pt-4">
           <div className="relative">
-            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-black">
               <LuSearch className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
           <div className="relative">
-            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center">
+            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-black">
               <LuUsers className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
