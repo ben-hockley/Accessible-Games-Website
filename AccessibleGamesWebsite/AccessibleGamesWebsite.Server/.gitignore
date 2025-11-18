@@ -131,6 +131,11 @@ serviceFabricLocalCluster/
 # VS Code workspace files (optional - ignore local workspace files)
 *.code-workspace
 
+#Database Files
+*.db
+*.db-shm
+*.db-wal
+
 # Misc
 *.bak
 *.backup
