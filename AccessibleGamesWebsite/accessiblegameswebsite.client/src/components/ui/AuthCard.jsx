@@ -5,8 +5,8 @@ function AuthCard({ active = 'register', children }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
       <div className="w-full max-w-md bg-white shadow-lg rounded-lg p-8">
-        <h1 className="text-center text-2xl font-semibold">Welcome to AccessiPlay</h1>
-        <p className="text-center text-sm text-muted-foreground mt-2 mb-4">
+        <h1 className="text-center text-2xl font-semibold bg-white text-black">Welcome to AccessiPlay</h1>
+        <p className="text-center text-sm text-muted-foreground mt-2 mb-4 bg-white text-black">
           Login or create an account to save your favourites and leave reviews
         </p>
 
