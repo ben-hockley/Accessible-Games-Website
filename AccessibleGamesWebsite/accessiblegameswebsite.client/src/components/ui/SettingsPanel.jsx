@@ -1,7 +1,23 @@
-import React from "react";
-import { LuMoon, LuPalette } from "react-icons/lu";
+// javascript
+import React, { useState, useEffect } from "react";
 
-export default function SettingsPanel({ isOpen, onClose }) {
+export default function SettingsPanel({ isOpen, onClose, onSaveUser }) {
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+
+    useEffect(() => {
+        if (isOpen) {
+            setUsername("");
+            setPassword("");
+        }
+    }, [isOpen]);
+
+    // No backend submission — just close the panel locally
+    const handleSave = () => {
+        console.log("Local save (no backend) — username:", username);
+        onClose();
+    };
+
     return (
         <>
             <div
@@ -42,45 +58,7 @@ export default function SettingsPanel({ isOpen, onClose }) {
                         Customize your accessibility preferences
                     </p>
                 </div>
-                <div className="p-4 space-y-6 text-gray-800 dark:text-gray-200">
-                    <div className="flex items-center justify-between">
-                        <label
-                            htmlFor="dark-mode-toggle"
-                            className="font-medium flex items-center gap-2"
-                        >
-                            <LuMoon aria-hidden="true" className="text-indigo-600 dark:text-indigo-400" />
-                            Dark Mode
-                        </label>
-                        <input
-                            id="dark-mode-toggle"
-                            type="checkbox"
-                            className="w-5 h-5"
-                            disabled={false}
-                        />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <label
-                            htmlFor="colourblind-mode"
-                            className="font-medium flex items-center gap-2"
-                        >
-                            <LuPalette aria-hidden="true" className="text-pink-600 dark:text-pink-400" />
-                            Colourblind Mode
-                        </label>
-                        <select
-                            id="colourblind-mode"
-                            className="border border-gray-300 dark:border-gray-700 rounded px-2 py-1 bg-white dark:bg-neutral-900"
-                            defaultValue="none"
-                        >
-                            <option value="none">None</option>
-                            <option value="protanopia">Protanopia</option>
-                            <option value="deuteranopia">Deuteranopia</option>
-                            <option value="tritanopia">Tritanopia</option>
-                        </select>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
-                            Selection does not apply yet.
-                        </p>
-                    </div>
-                </div>
+                
             </div>
         </>
     );
