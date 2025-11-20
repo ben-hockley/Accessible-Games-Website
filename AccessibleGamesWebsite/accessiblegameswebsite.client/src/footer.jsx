@@ -17,7 +17,7 @@ export default function Footer() {
         </p>
 
         <div className="mt-4 space-x-6">
-          <button className="text-primary hover:underline dark:text-blue-400 text-sm">  <FaWpforms className="inline-block mr-1" />  Privacy Policy</button>
+          
           <button className="text-primary hover:underline dark:text-blue-400 text-sm"> <FaWpforms className="inline-block mr-1" /> Accessibility Statement</button>
           <button className="text-primary hover:underline dark:text-blue-400 text-sm">
             <GrContact className="inline-block mr-1" />
