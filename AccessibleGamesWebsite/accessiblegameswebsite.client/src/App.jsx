@@ -1,21 +1,22 @@
-import { useEffect, useState } from 'react';
 import './App.css';
 import './index.css';
 import Home from './components/Home';
 import Footer from './footer';
 import Navbar from './components/navbar';
+import Register from './components/Register';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
-
-
     return (
-
-        <>
+        <BrowserRouter>
             <Navbar />
-            <Home />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/register" element={<Register />} />
+            </Routes>
             <Footer />
-        </>
-);
+        </BrowserRouter>
+    );
 }
 
 export default App;
