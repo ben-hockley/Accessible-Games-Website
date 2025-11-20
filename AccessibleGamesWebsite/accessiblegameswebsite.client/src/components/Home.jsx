@@ -1,8 +1,10 @@
 import Button from './ui/Button.jsx';
+import { useNavigate } from 'react-router-dom';
 import { LuMic, LuKeyboard, LuUsers, LuHeart, LuEar, LuHand, LuSettings, LuSearch } from 'react-icons/lu';
 import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx';
 
 function Home() {
+  const navigate = useNavigate();
   return (
     <div className='space-y-16 pt-20 pb-16 mx-10'>
       <section className='text-center space-y-6 py-12'>
@@ -21,7 +23,7 @@ function Home() {
             </Button>
           </div>
           <div className="relative">
-            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-white text-black">
+            <Button buttonText="Register" onClick={() => { navigate('/register'); }} className="gap-2 inline-flex items-center bg-white text-black">
               <LuUsers className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
@@ -171,7 +173,7 @@ function Home() {
             </Button>
           </div>
           <div className="relative">
-            <Button buttonText="Register" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-black">
+            <Button buttonText="Register" onClick={() => { navigate('/register'); }} className="gap-2 inline-flex items-center bg-black">
               <LuUsers className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
