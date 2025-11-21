@@ -12,10 +12,12 @@ var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsi
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 
 // Configure Identity for user authentication, without roles.
-builder.Services.AddIdentityApiEndpoints<IdentityUser>();
+builder.Services.AddIdentityApiEndpoints<IdentityUser>()
+    .AddEntityFrameworkStores<AccessibleGamesWebsiteContext>();
 
 // Configuring CORS For React SPA 
 // This allows the SPA to call endpoints. 
+// https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
