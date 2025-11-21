@@ -5,6 +5,7 @@ import Footer from './footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
+import PrivacyPolicyPage from './components/PrivacyPage';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>

@@ -1,8 +1,10 @@
 import React from "react";
 import {GrContact} from 'react-icons/gr';
 import { FaWpforms } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
 export default function Footer() {
+  const navigate = useNavigate();
   return (
     <footer 
     className=" bottom-0 left-0 w-screen ml-[calc(50%-50vw)] bg-background text-foreground dark:bg-[#1C2636] py-6 border-t " role ="contentinfo">
@@ -17,7 +19,12 @@ export default function Footer() {
         </p>
 
         <div className="mt-4 space-x-6">
-          <button className="text-primary hover:underline dark:text-blue-400 text-sm">  <FaWpforms className="inline-block mr-1" />  Privacy Policy</button>
+          <button onClick={() => navigate("/privacy-policy")} 
+          className="text-primary hover:underline dark:text-blue-400 text-sm"> 
+          <FaWpforms className="inline-block mr-1" />
+          Privacy Policy
+          </button>
+
           <button className="text-primary hover:underline dark:text-blue-400 text-sm"> <FaWpforms className="inline-block mr-1" /> Accessibility Statement</button>
           <button className="text-primary hover:underline dark:text-blue-400 text-sm">
             <GrContact className="inline-block mr-1" />
