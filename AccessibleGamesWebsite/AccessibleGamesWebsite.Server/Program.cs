@@ -29,7 +29,6 @@ builder.Services.AddCors(options =>
 
 );
 
-
 var app = builder.Build();
 
 app.UseCors();
@@ -43,7 +42,7 @@ app.UseAuthorization();
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
 
-// Map for Identity Users
+// Map Identity API Endpoints.
 app.MapIdentityApi<IdentityUser>();
 
 app.MigrateDb();
