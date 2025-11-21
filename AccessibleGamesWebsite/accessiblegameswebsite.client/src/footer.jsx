@@ -25,7 +25,12 @@ export default function Footer() {
           Privacy Policy
           </button>
 
-          <button className="text-primary hover:underline dark:text-blue-400 text-sm"> <FaWpforms className="inline-block mr-1" /> Accessibility Statement</button>
+          <button onClick={() => navigate("/accessibility-statement")}
+          className="text-primary hover:underline dark:text-blue-400 text-sm"> 
+          <FaWpforms className="inline-block mr-1" /> 
+          Accessibility Statement
+          </button>
+          
           <button className="text-primary hover:underline dark:text-blue-400 text-sm">
             <GrContact className="inline-block mr-1" />
             Contact Us 
