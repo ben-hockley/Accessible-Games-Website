@@ -1,10 +1,15 @@
 using AccessibleGamesWebsite.Server.Data;
 using AccessibleGamesWebsite.Server.Endpoints;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddControllers();
+
+// Configuring SQLlite DbContext
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
+
 
 var app = builder.Build();
 
