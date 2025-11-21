@@ -26,8 +26,8 @@ export default function ContactUsPage() {
           <PageCardSection>
             <PageCardTitle>Contact Options</PageCardTitle>
             <PageCardList>
-              <li><strong>Email us directly:</strong> support@accessiplay.com</li>
-              <li><strong>For accessibility issues:</strong>  accessibility@accessiplay.co.uk</li>
+              <li><strong>Email us directly:</strong> <a href="mailto:support@accessiplay.com">support@accessiplay.com</a></li>
+              <li><strong>For accessibility issues:</strong>  <a href="mailto:accessibility@accessiplay.co.uk">accessibility@accessiplay.co.uk</a></li>
 
               {/* Conditionally change this section based on user sign-in status */}
               <li><strong>In-app contact form:</strong> available once you sign in</li>
