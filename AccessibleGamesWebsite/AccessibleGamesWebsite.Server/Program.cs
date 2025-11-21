@@ -1,5 +1,6 @@
 using AccessibleGamesWebsite.Server.Data;
 using AccessibleGamesWebsite.Server.Endpoints;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,13 +11,40 @@ builder.Services.AddControllers();
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 
+// Configure Identity for user authentication, without roles.
+builder.Services.AddIdentityApiEndpoints<IdentityUser>();
+
+// Configuring CORS For React SPA 
+// This allows the SPA to call endpoints. 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("https://localhost:60952")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+}
+
+);
+
 
 var app = builder.Build();
+
+app.UseCors();
+
+// Identify Users
+app.UseAuthentication();
+// Enabel authorization attributes
+app.UseAuthorization();
 
 // Map API endpoints
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
-app.MapUsersEndpoints();
+
+// Map for Identity Users
+app.MapIdentityApi<IdentityUser>();
 
 app.MigrateDb();
 app.Run();
