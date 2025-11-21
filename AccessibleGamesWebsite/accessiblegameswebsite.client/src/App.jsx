@@ -5,18 +5,21 @@ import Footer from './footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
+import UseDarkMode from './hooks/useDarkMode';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
+    const [dark, setDark] = UseDarkMode();
+    
     return (
         <BrowserRouter>
-            <Navbar />
+            <Navbar dark={dark} setDark={setDark} />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
             </Routes>
-            <Footer />
+            <Footer dark={dark} />
         </BrowserRouter>
     );
 }
