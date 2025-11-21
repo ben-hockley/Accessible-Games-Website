@@ -1,8 +1,15 @@
 import { FaEnvelope, FaPhone } from "react-icons/fa";
+import { useEffect } from "react";
 import { PageCard, PageCardSection, PageCardTitle, PageCardText, PageCardList } from "./ui/PageCard";
 
 export default function ContactUsPage() {
 
+// Scroll to the top of the page when accessed (e.g. through the link in the footer)
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
   return (
     <main className="w-full flex justify-center px-4 pt-20 pb-10">
       <div className="w-full max-w-4xl">
