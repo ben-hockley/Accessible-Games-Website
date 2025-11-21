@@ -17,18 +17,19 @@ export default function ContactUsPage() {
         <PageCard>
 
           <PageCardSection>
-            <PageCardTitle>Get in touch</PageCardTitle>
+            <PageCardTitle>Get in Touch</PageCardTitle>
             <PageCardText>
-              We’re here to help. If you have questions, feedback, or need assistance with accessibility features,
-              please reach out and we’ll respond as soon as we can.
+              Have a question, feedback, or accessibility concern? We'd love to hear from you.
             </PageCardText>
           </PageCardSection>
 
           <PageCardSection>
             <PageCardTitle>Contact Options</PageCardTitle>
             <PageCardList>
-              <li><strong>Email:</strong> support@accessiplay.com</li>
-              <li><strong>Phone:</strong> <FaPhone className="inline-block ml-1 mr-1" /> +1 (555) 123-4567 (Mon–Fri, 9am–5pm)</li>
+              <li><strong>Email us directly:</strong> support@accessiplay.com</li>
+              <li><strong>For accessibility issues:</strong>  accessibility@accessiplay.co.uk</li>
+
+              {/* Conditionally change this section based on user sign-in status */}
               <li><strong>In-app contact form:</strong> available once you sign in</li>
             </PageCardList>
           </PageCardSection>
@@ -49,6 +50,17 @@ export default function ContactUsPage() {
             </PageCardText>
             <PageCardText className="text-sm text-gray-400 pt-6 border-t border-gray-700 mt-8">
               Last updated: 21 November 2025
+            </PageCardText>
+          </PageCardSection>
+
+          {/* IMPORTANT: Make this section ONLY visible when the user is signed in */}
+          <PageCardSection>
+            <PageCardTitle>Contact Form</PageCardTitle>
+            <PageCardText>
+                <input type="text" placeholder="Your Name" className="w-full mb-4 p-2 border border-gray-300 rounded" />
+                <input type="text" placeholder="Subject" className="w-full mb-4 p-2 border border-gray-300 rounded" />
+                <textarea placeholder="Your Message" className="w-full mb-4 p-2 border border-gray-300 rounded h-32"></textarea>
+                <button className="bg-white text-black px-4 py-2 rounded hover:bg-gray-200">Send Message</button>    
             </PageCardText>
           </PageCardSection>
 
