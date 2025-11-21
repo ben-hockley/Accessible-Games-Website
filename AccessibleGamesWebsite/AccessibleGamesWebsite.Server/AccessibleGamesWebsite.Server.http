@@ -1,5 +1,7 @@
 // Games Endpoints
 
+###GET all GameCards
+GET http://localhost:5290/api/GameCard
 ### GET all games.
 GET http://localhost:5290/api/games
 ### GET a specific game by ID.
@@ -27,7 +29,7 @@ Content-Type: application/json
   "categoryId": 3
 }
 ### DELETE a game by ID.
-DELETE http://localhost:5290/api/games/3
+DELETE http://localhost:5290/api/games/6
 
 // Reviews Endpoints
 

@@ -6,9 +6,25 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+// Configuring CORS For React SPA
+// This allows the SPA to call endpoints.
+builder.Services.AddCors(options =>
+    {
+        options.AddDefaultPolicy(policy =>
+        {
+            policy.WithOrigins("https://localhost:60952")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    }
+ 
+);
+
 // Configuring SQLlite DbContext
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
+builder.Services.AddHttpClient();
+builder.Services.AddControllers();
 
 
 var app = builder.Build();
@@ -17,6 +33,8 @@ var app = builder.Build();
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
 app.MapUsersEndpoints();
+app.MapControllers();
+app.UseCors();
 
 app.MigrateDb();
 app.Run();
