@@ -10,7 +10,8 @@ import {
 } from "../components/ui/PageCard";
 
 export default function AccessibilityStatementPage() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+
   return (
     <main className="w-full flex justify-center px-4 pt-24 pb-12">
       <div className="w-full max-w-4xl space-y-8">
@@ -97,7 +98,6 @@ export default function AccessibilityStatementPage() {
             </PageCardList>
           </PageCardSection>
 
-        
           <PageCardSection>
             <PageCardTitle>Technical Specifications</PageCardTitle>
 
@@ -118,7 +118,6 @@ export default function AccessibilityStatementPage() {
             </PageCardList>
           </PageCardSection>
 
-          
           <PageCardSection>
             <PageCardTitle>Feedback and Contact</PageCardTitle>
             <PageCardText>
@@ -134,17 +133,14 @@ export default function AccessibilityStatementPage() {
             </div>
           </PageCardSection>
 
-          
-          <div className="text-center pt-6">
-            <button
-              onClick={() => navigate(-1)}
-              className=" px-6 py-3 rounded-lg font-semibold text-white 
-                bg-black hover:bg-gray-900 dark:bg-blue-600 dark:hover:bg-blue-500
-                transition-colors"
-            >
-              Back to Home
+          <div className="text-center pt-6 not-prose">
+            <button onClick={() => navigate("/")}
+            className="text-primary hover:underline dark:text-blue-400 text-sm">
+                Back to Home
             </button>
-          </div>
+        </div>
+
+
         </PageCard>
 
       </div>
