@@ -27,8 +27,8 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
             {/* PANEL */}
             <div
                 className={`fixed top-0 right-0 h-full max-w-sm w-full shadow-2xl transform transition-transform duration-300 z-50 
-        ${isOpen ? "translate-x-0" : "translate-x-full"} 
-        ${panelBg}`}
+                ${isOpen ? "translate-x-0" : "translate-x-full"} 
+                ${panelBg}`}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="settings-title"
@@ -43,12 +43,13 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                             onClick={onClose}
                             aria-label="Close settings panel"
                             className={`absolute right-0 top-0 ${iconText} hover:text-black dark:hover:text-white text-2xl leading-none`}
-                        >
-                            ×
+                        > 
+                            × 
                         </button>
+                        
                     </div>
                     <p className={`${smallText} text-sm text-center`}>
-                        Customize your accessibility preferences
+                        Customize your accessibility preferences 
                     </p>
                 </div>
 
@@ -60,11 +61,11 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                             <div className="flex items-center">
                                 <LuMoon className={`mr-2 ${iconText}`} size={20} />
                                 <span className={`text-sm font-medium ${headingText}`}>
-                  Dark Mode
-                </span>
+                                Dark Mode 
+                                </span>
                             </div>
                             <p className={`mt-1 text-xs ${smallText}`}>
-                                Switch between light and dark themes
+                                Switch between light and dark themes 
                             </p>
                         </div>
 
@@ -75,13 +76,12 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                             aria-label="Toggle dark mode"
                             className={`relative inline-flex h-6 w-11 rounded-full transition-colors ${
                                 dark ? "bg-indigo-600" : "bg-gray-300"
-                            } focus:outline-none focus:ring-2 focus:ring-indigo-500`}
-                        >
-              <span
-                  className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
-                      dark ? "translate-x-5" : "translate-x-0"
-                  }`}
-              />
+                            } focus:outline-none focus:ring-2 focus:ring-indigo-500`}>
+                          <span
+                              className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                                  dark ? "translate-x-5" : "translate-x-0"
+                              }`}
+                          /> 
                         </button>
                     </div>
 
@@ -90,8 +90,8 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                         <div className="flex items-center">
                             <LuPalette className={`mr-2 ${iconText}`} size={20} />
                             <span className={`text-sm font-medium ${headingText}`}>
-                Colourblind Mode
-              </span>
+                            Colourblind Mode 
+                            </span>
                         </div>
 
                         <p className={`mt-1 text-xs ${smallText}`}>
@@ -106,8 +106,9 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                                 id="colourblind-select"
                                 value={colorBlind}
                                 onChange={(e) => setColorBlind(e.target.value)}
-                                className={`w-full ${selectBg} border ${selectBorder} text-sm p-2 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500`}
-                            >
+                                className={`w-full ${selectBg} border ${selectBorder} text-sm p-2 rounded focus:outline-none 
+                                focus:ring-2 focus:ring-indigo-500`}>
+                                
                                 <option value="none">Default</option>
                                 <option value="protanopia">Protanopia</option>
                                 <option value="deuteranopia">Deuteranopia</option>

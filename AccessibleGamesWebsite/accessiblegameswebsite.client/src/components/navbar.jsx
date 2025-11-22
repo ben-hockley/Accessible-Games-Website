@@ -8,8 +8,7 @@ export default function Navbar({ dark, setDark }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
-
-    // These replicate your original colour scheme
+    
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
     const homeBg = dark ? "bg-white text-black" : "bg-black text-white";
     const loginBg = dark ? "bg-white text-black" : "bg-black text-white";

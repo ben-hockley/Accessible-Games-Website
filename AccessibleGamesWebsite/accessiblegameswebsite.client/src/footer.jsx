@@ -4,7 +4,6 @@ import { FaWpforms } from "react-icons/fa6";
 
 export default function Footer({ dark }) {
 
-  // computed theme classes
   const footerBg = dark ? "bg-[#2A364B] text-white" : "bg-gray-100 text-gray-900";
   const borderTop = dark ? "border-gray-700" : "border-gray-300";
   const mutedText = dark ? "text-gray-400" : "text-muted-foreground";
