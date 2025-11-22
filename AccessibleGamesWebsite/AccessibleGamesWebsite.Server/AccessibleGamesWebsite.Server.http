@@ -88,6 +88,13 @@ Content-Type: application/json
   "Password": "Password123!"
 }
 
+### Get User Logged in
+GET http://localhost:5290/me
+
+###
+POST http://localhost:5290/logout
+
+
 ### PUT to update an existing user.
 PUT http://localhost:5290/api/users/2
 Content-Type: application/json

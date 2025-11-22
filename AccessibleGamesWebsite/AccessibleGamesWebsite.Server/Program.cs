@@ -47,6 +47,27 @@ app.MapReviewsEndpoints();
 // Map Identity API Endpoints.
 app.MapIdentityApi<IdentityUser>();
 
+// Maps Log Out functionality
+app.MapPost("/logout", async (SignInManager<IdentityUser> signInManager) =>
+{
+    await signInManager.SignOutAsync();
+    return Results.Ok();
+});
+
+// Maps to see if user logged in
+app.MapGet("/me", (HttpContext ctx) =>
+{
+    if (ctx.User.Identity?.IsAuthenticated == true)
+    {
+        return Results.Ok(new
+        {
+            username = ctx.User.Identity
+        });
+    }
+
+    return Results.Unauthorized();
+});
+
 app.MigrateDb();
 app.Run();
 

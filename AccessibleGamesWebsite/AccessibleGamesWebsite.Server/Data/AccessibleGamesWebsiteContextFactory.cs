@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace AccessibleGamesWebsite.Server.Data;
 
 // Design-time factory for creating the AccessibleGamesWebsiteContext.
+// https://learn.microsoft.com/en-us/ef/core/cli/dbcontext-creation?tabs=dotnet-core-cli
 public class AccessibleGamesWebsiteContextFactory : IDesignTimeDbContextFactory<AccessibleGamesWebsiteContext>
 {
     // Creates a new instance of AccessibleGamesWebsiteContext with the proper database configuration.
