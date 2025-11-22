@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using AccessibleGamesWebsite.Server.Data;
 using AccessibleGamesWebsite.Server.Endpoints;
+using AccessibleGamesWebsite.Server.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,8 +13,10 @@ builder.Services.AddControllers();
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 
+builder.Services.AddAuthorization();
+
 // Configure Identity for user authentication, without roles.
-builder.Services.AddIdentityApiEndpoints<IdentityUser>()
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
     .AddEntityFrameworkStores<AccessibleGamesWebsiteContext>();
 
 // Configuring CORS For React SPA 
@@ -37,7 +41,7 @@ app.UseCors();
 
 // Identify Users
 app.UseAuthentication();
-// Enabel authorization attributes
+// Enable authorization attributes
 app.UseAuthorization();
 
 // Map API endpoints
@@ -45,28 +49,21 @@ app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
 
 // Map Identity API Endpoints.
-app.MapIdentityApi<IdentityUser>();
+app.MapIdentityApi<ApplicationUser>();
 
 // Maps Log Out functionality
-app.MapPost("/logout", async (SignInManager<IdentityUser> signInManager) =>
+app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager) =>
 {
     await signInManager.SignOutAsync();
     return Results.Ok();
-});
+}).RequireAuthorization();
 
 // Maps to see if user logged in
-app.MapGet("/me", (HttpContext ctx) =>
+app.MapGet("/pingAuthentication", (ClaimsPrincipal user ) =>
 {
-    if (ctx.User.Identity?.IsAuthenticated == true)
-    {
-        return Results.Ok(new
-        {
-            username = ctx.User.Identity
-        });
-    }
-
-    return Results.Unauthorized();
-});
+    var username = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    return Results.Json(new { Username = username });
+}).RequireAuthorization();
 
 app.MigrateDb();
 app.Run();
