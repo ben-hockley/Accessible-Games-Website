@@ -1,5 +1,6 @@
 import { FaCheckCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import {
   PageCard,
   PageCardSection,
@@ -11,6 +12,11 @@ import {
 
 export default function AccessibilityStatementPage() {
   const navigate = useNavigate();
+  useEffect(() => {
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, []);
 
   return (
     <main className="w-full flex justify-center px-4 pt-24 pb-12">

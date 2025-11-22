@@ -1,9 +1,15 @@
-import { FaShieldAlt, FaArrowLeft } from "react-icons/fa";
+import { FaShieldAlt } from "react-icons/fa";
 import { PageCard, PageCardSection, PageCardTitle, PageCardSubtitle, PageCardText, PageCardList } from "./ui/PageCard";
-
+import { useEffect } from "react";
 
 export default function PrivacyPolicyPage() {
 
+
+  useEffect(() => {
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, []);
 
   return (
     <main className="w-full flex justify-center px-4 pt-20 pb-10">
