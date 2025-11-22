@@ -6,6 +6,8 @@ import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
 import UseDarkMode from './hooks/useDarkMode';
+import PrivacyPolicyPage from './components/PrivacyPage';
+import ContactUsPage from './components/ContactUsPage';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/contact-us" element={<ContactUsPage />} />
             </Routes>
             <Footer dark={dark} />
         </BrowserRouter>
