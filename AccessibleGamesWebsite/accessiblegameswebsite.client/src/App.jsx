@@ -6,6 +6,7 @@ import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
 import PrivacyPolicyPage from './components/PrivacyPage';
+import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/contact-us" element={<ContactUsPage />} />
                 <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
             </Routes>
             <Footer />

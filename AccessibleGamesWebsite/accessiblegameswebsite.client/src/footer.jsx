@@ -31,10 +31,12 @@ export default function Footer() {
           Accessibility Statement
           </button>
           
-          <button className="text-primary hover:underline dark:text-blue-400 text-sm">
+          <button onClick={() => navigate("/contact-us")} className="text-primary hover:underline dark:text-blue-400 text-sm">
             <GrContact className="inline-block mr-1" />
+
             Contact Us 
             </button>
+
         </div>
       </div>
     </footer>
