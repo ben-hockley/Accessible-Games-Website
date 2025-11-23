@@ -23,7 +23,7 @@ export default function AccessibilityStatementPage() {
       <div className="w-full max-w-4xl space-y-8">
 
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl font-bold dark:text-white">
             Accessibility Statement
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mt-2">
