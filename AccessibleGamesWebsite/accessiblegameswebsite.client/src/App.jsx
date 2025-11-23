@@ -5,6 +5,7 @@ import Footer from './footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
+import UseDarkMode from './hooks/useDarkMode';
 import PrivacyPolicyPage from './components/PrivacyPage';
 import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
@@ -12,9 +13,11 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
+    const [dark, setDark] = UseDarkMode();
+    
     return (
         <BrowserRouter>
-            <Navbar />
+            <Navbar dark={dark} setDark={setDark} />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
@@ -23,7 +26,7 @@ function App() {
                 <Route path="/contact-us" element={<ContactUsPage />} />
                 <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
             </Routes>
-            <Footer />
+            <Footer dark={dark} />
         </BrowserRouter>
     );
 }

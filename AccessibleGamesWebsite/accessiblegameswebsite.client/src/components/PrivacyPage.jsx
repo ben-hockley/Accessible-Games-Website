@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
         
         <div className="flex items-center gap-3 mb-8">
           <FaShieldAlt className="w-8 h-8 text-blue-500" />
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+          <h1 className="text-4xl font-bold tracking-tight dark:text-white">
             Privacy Policy
           </h1>
         </div>
