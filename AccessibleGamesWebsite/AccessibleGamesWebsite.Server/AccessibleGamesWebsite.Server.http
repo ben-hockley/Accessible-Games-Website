@@ -29,7 +29,7 @@ Content-Type: application/json
   "categoryId": 3
 }
 ### DELETE a game by ID.
-DELETE http://localhost:5290/api/games/6
+DELETE http://localhost:5290/api/games/11
 
 // Reviews Endpoints
 

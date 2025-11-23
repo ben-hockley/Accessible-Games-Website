@@ -6,6 +6,7 @@ import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import BrowseGames from './components/BrowseGames';
 import GameCard from './components/ui/GameCard';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/browse" element={<BrowseGames />} />
             </Routes>
             <GameCard />
             <Footer />

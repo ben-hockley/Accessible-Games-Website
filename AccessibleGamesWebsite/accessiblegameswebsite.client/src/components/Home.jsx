@@ -18,7 +18,7 @@ function Home() {
 
         <div className="flex flex-wrap gap-4 justify-center pt-4">
           <div className="relative">
-            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-white text-black">
+            <Button buttonText="Browse" onClick={() => { navigate('/browse'); }} className="gap-2 inline-flex items-center bg-white text-black">
               <LuSearch className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
