@@ -16,7 +16,7 @@ export default function ContactUsPage() {
 
         <div className="flex items-center gap-3 mb-8">
           <FaEnvelope className="w-8 h-8 text-blue-500" />
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+          <h1 className="text-4xl font-bold tracking-tight dark:text-white">
             Contact Us
           </h1>
         </div>
