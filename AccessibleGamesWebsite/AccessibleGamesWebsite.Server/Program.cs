@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using AccessibleGamesWebsite.Server;
 using AccessibleGamesWebsite.Server.Data;
 using AccessibleGamesWebsite.Server.Endpoints;
 using AccessibleGamesWebsite.Server.Entities;
@@ -59,10 +60,17 @@ app.MapPost("/logout", async (SignInManager<ApplicationUser> signInManager) =>
 }).RequireAuthorization();
 
 // Maps to see if user logged in
-app.MapGet("/pingAuthentication", (ClaimsPrincipal user ) =>
+app.MapGet("/pingAuthentication", async (UserManager<ApplicationUser> userManager, ClaimsPrincipal user) =>
 {
-    var username = user.FindFirstValue(ClaimTypes.NameIdentifier);
-    return Results.Json(new { Username = username });
+    var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+    if (userId == null)
+        return Results.Unauthorized();
+
+    var appUser = await userManager.FindByIdAsync(userId);
+    if (appUser == null)
+        return Results.Unauthorized();
+
+    return Results.Json(new { Username = appUser.UserName });
 }).RequireAuthorization();
 
 app.MigrateDb();

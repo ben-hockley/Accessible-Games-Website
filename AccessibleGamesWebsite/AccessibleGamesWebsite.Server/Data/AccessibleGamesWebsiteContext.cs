@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AccessibleGamesWebsite.Server.Data;
 
-public class AccessibleGamesWebsiteContext : IdentityDbContext<IdentityUser>
+public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
 {
 
     public AccessibleGamesWebsiteContext(DbContextOptions<AccessibleGamesWebsiteContext> options) : base(options)

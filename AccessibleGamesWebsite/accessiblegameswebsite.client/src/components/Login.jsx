@@ -48,8 +48,11 @@ function Login() {
             localStorage.setItem("accessToken", data.accessToken);
             localStorage.setItem("refreshToken", data.refreshToken);
             setForm({ email: "", password: "" });
-            
-            window.location.href = "/";
+
+            console.log("Login successful");
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 100);
             
         } catch (err) {
             setError("Unable to connect to the server.");

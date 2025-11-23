@@ -55,14 +55,6 @@ export default defineConfig({
             '^/pingAuthentication': {
                 target,
                 secure: false
-            },
-            '^/register': {
-                target,
-                secure: false
-            },
-            '^/login': {
-                target,
-                secure: false
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '60952'),

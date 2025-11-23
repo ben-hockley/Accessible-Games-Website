@@ -3,7 +3,7 @@ import { BiHomeAlt, BiCog, BiUser } from "react-icons/bi";
     import { useAuth } from './AuthenticationProvider.jsx';
 
 export default function Navbar() {
-    const { isLoggedIn, logout } = useAuth();
+    const { isLoggedIn, user, logout } = useAuth();
     
     return (
         <nav className="fixed top-0 left-0 w-full flex justify-between items-center bg-gray-100 dark:bg-[#1C2636] px-0 py-2.5 z-50 shadow-md font-sans font-bold">
@@ -42,18 +42,22 @@ export default function Navbar() {
 
                 {isLoggedIn ? (
                     <a
-                        href="/logout"
+                        href="#"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            logout();
+                        }}
                         className="flex items-center justify-center gap-2 h-12 min-w-[3rem] px-3 rounded-lg 
-                     bg-black dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-200 transition duration-200 md:h-10 md:text-lg md:px-2"
+             bg-black dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-200 transition duration-200 md:h-10 md:text-lg md:px-2"
                     >
                         <BiUser className="text-white dark:text-black text-xl md:text-lg" />
-                        <span className="text-white dark:text-black">Logout</span>
+                        <span className="text-white dark:text-black">{user?.username}</span>
                     </a>
                 ) : (
                     <a
                         href="/login"
                         className="flex items-center justify-center gap-2 h-12 min-w-[3rem] px-3 rounded-lg 
-                     bg-black dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-200 transition duration-200 md:h-10 md:text-lg md:px-2"
+             bg-black dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-200 transition duration-200 md:h-10 md:text-lg md:px-2"
                     >
                         <BiUser className="text-white dark:text-black text-xl md:text-lg" />
                         <span className="text-white dark:text-black">Login</span>
