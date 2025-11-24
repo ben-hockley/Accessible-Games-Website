@@ -5,6 +5,7 @@ import Footer from './footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
+import {AuthenticationProvider} from './components/AuthenticationProvider.jsx';
 import UseDarkMode from './hooks/useDarkMode';
 import PrivacyPolicyPage from './components/PrivacyPage';
 import ContactUsPage from './components/ContactUsPage';
@@ -16,18 +17,21 @@ function App() {
     const [dark, setDark] = UseDarkMode();
     
     return (
-        <BrowserRouter>
-            <Navbar dark={dark} setDark={setDark} />
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-                <Route path="/contact-us" element={<ContactUsPage />} />
-                <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
-            </Routes>
-            <Footer dark={dark} />
-        </BrowserRouter>
+        <AuthenticationProvider>
+            <BrowserRouter>
+                <Navbar dark={dark} setDark={setDark} />
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                    <Route path="/contact-us" element={<ContactUsPage />} />
+                    <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+                </Routes>
+                <Footer dark={dark} />
+            </BrowserRouter>
+
+        </AuthenticationProvider>
     );
 }
 

@@ -1,13 +1,16 @@
-import { useState } from "react";
 import { IoLogoGameControllerB } from "react-icons/io";
+import { useAuth } from './AuthenticationProvider.jsx';
+import { useState } from "react";
 import { BiHomeAlt, BiCog, BiUser } from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
+
 
 export default function Navbar({ dark, setDark }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
+    const { isLoggedIn, user, logout } = useAuth();
     
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
     const homeBg = dark ? "bg-white text-black" : "bg-black text-white";
@@ -50,13 +53,27 @@ export default function Navbar({ dark, setDark }) {
                         <BiCog className={`w-5 h-5 ${dark ? "text-white" : "text-black"}`} />
                     </Button>
 
-                    <a
-                        href="/login"
-                        className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${loginBg}`}
-                    >
-                        <BiUser className={`text-xl md:text-lg ${iconColor}`} />
-                        <span className={iconColor}>Login</span>
-                    </a>
+                    {isLoggedIn ? (
+                        <a
+                            href="#"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                logout();
+                            }}
+                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${loginBg}`}
+                        >
+                            <BiUser className={`text-xl md:text-lg ${iconColor}`} />
+                            <span className={iconColor}>{user?.username}</span>
+                        </a>
+                    ) : (
+                        <a
+                            href="/login"
+                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${loginBg}`}
+                        >
+                            <BiUser className={`text-xl md:text-lg ${iconColor}`} />
+                            <span className={iconColor}>Login</span>
+                        </a>
+                    )}
                 </div>
             </nav>
 
