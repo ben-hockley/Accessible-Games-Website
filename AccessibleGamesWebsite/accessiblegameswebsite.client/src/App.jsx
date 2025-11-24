@@ -15,10 +15,11 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
 import VoiceStatus from './components/VoiceStatus.jsx';
+import VoiceTranscript from './components/VoiceTranscript.jsx';
 
 function App() {
 
-  const { redirectUrl, isAwake, transcript } = useVoiceAssistant();
+  const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant();
 
   // redirect mapping
   const urls = {
@@ -63,6 +64,7 @@ function App() {
         </Routes>
 
         <Footer dark={dark} />
+        <VoiceTranscript text={displayTranscript || transcript} />
         <VoiceStatus isAwake={isAwake} />
       </BrowserRouter>
     </AuthenticationProvider>

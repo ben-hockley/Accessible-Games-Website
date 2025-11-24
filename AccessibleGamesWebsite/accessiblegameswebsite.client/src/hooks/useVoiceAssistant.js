@@ -6,6 +6,11 @@ export default function useVoiceAssistant() {
   const [redirectUrl, setRedirectUrl] = useState("");
   const [isAwake, setIsAwake] = useState(false);
   const [lastCommandTime, setLastCommandTime] = useState(Date.now());
+  const [displayTranscript, setDisplayTranscript] = useState("");
+
+  function clearDisplayTranscript() {
+    setDisplayTranscript("");
+  }
 
   function handleVoiceNavigation(spokenPage) {
     const cleaned = spokenPage.toLowerCase().trim();
@@ -35,6 +40,8 @@ export default function useVoiceAssistant() {
       callback: () => {
         setIsAwake(true);
         setLastCommandTime(Date.now());
+        setDisplayTranscript("Assistant is now awake.");
+        resetTranscript();
       }
     },
     {
@@ -42,7 +49,9 @@ export default function useVoiceAssistant() {
       callback: (spokenPage) => {
         if (!isAwake) return;
         setLastCommandTime(Date.now());
+        setDisplayTranscript(`Navigating to ${spokenPage}`);
         handleVoiceNavigation(spokenPage);
+        resetTranscript();
       }
     },
     {
@@ -50,7 +59,9 @@ export default function useVoiceAssistant() {
       callback: () => {
         if (!isAwake) return;
         setLastCommandTime(Date.now());
+        setDisplayTranscript("Scroll up");
         window.scrollBy({ top: -400, behavior: "smooth" });
+        resetTranscript();
       }
     },
     {
@@ -58,17 +69,20 @@ export default function useVoiceAssistant() {
       callback: () => {
         if (!isAwake) return;
         setLastCommandTime(Date.now());
+        setDisplayTranscript("Scroll down");
         window.scrollBy({ top: 400, behavior: "smooth" });
+        resetTranscript();
       }
     }
   ];
 
-  const { transcript } = useSpeechRecognition({ commands });
+  const { transcript, resetTranscript } = useSpeechRecognition({ commands });
 
   useEffect(() => {
     SpeechRecognition.startListening({ continuous: true });
   }, []);
 
+  // Auto-sleep after 30 seconds of inactivity
   useEffect(() => {
     const interval = setInterval(() => {
       if (isAwake && Date.now() - lastCommandTime > 30000) {
@@ -79,5 +93,20 @@ export default function useVoiceAssistant() {
     return () => clearInterval(interval);
   }, [isAwake, lastCommandTime]);
 
-  return { redirectUrl, isAwake, transcript };
+
+  // Clear display transcript after 2 seconds
+  useEffect(() => {
+    if (!displayTranscript) return;
+    const timeout = setTimeout(() => {
+        clearDisplayTranscript();
+    }, 2000);
+    return () => clearTimeout(timeout);
+    }, [displayTranscript]);
+
+    useEffect(() => {
+        if(!displayTranscript) return;
+        resetTranscript();
+    }, [displayTranscript]);
+
+  return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript };
 }
