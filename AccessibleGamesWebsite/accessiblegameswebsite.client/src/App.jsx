@@ -16,6 +16,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
 import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
+import VoiceHelpButton from './components/ui/VoiceHelpButton.jsx';
 
 function App() {
 
@@ -64,8 +65,13 @@ function App() {
         </Routes>
 
         <Footer dark={dark} />
+
+        {/* UI Components for Voice Assistant */}
+
+        <VoiceHelpButton />
         <VoiceTranscript text={displayTranscript || transcript} />
         <VoiceStatus isAwake={isAwake} />
+        
       </BrowserRouter>
     </AuthenticationProvider>
   );
