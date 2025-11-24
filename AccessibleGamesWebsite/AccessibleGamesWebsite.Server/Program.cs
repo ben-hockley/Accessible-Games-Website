@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-// Configuring SQLlite DbContext
+// Configuring SQLite DBcontext
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 

@@ -35,7 +35,7 @@ function CardTitle({ className, ...props }) {
   return (
     <h4
       data-slot="card-title"
-      className={cn("leading-none text-white pb-1 font-bold", className)}
+      className={cn("leading-none pb-1 font-bold", className)}
       {...props}
     />
   );
