@@ -14,6 +14,7 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
+import VoiceStatus from './components/VoiceStatus.jsx';
 
 function App() {
 
@@ -52,15 +53,6 @@ function App() {
         {redirect}
 
         <Navbar dark={dark} setDark={setDark} />
-
-        <p style={{ padding: "10px", fontStyle: "italic" }}>
-          You said: {transcript}
-        </p>
-
-        <p style={{ padding: "10px" }}>
-          Assistant is: <strong>{isAwake ? "AWAKE" : "SLEEPING"}</strong>
-        </p>
-
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
@@ -71,6 +63,7 @@ function App() {
         </Routes>
 
         <Footer dark={dark} />
+        <VoiceStatus isAwake={isAwake} />
       </BrowserRouter>
     </AuthenticationProvider>
   );
