@@ -12,6 +12,8 @@ import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import BrowseGames from './components/BrowseGames';
+import GameCard from './components/ui/GameCard';
 
 function App() {
     const [dark, setDark] = UseDarkMode();
@@ -24,14 +26,15 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/browse" element={<BrowseGames />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                     <Route path="/contact-us" element={<ContactUsPage />} />
                     <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
                 </Routes>
                 <Footer dark={dark} />
             </BrowserRouter>
-
         </AuthenticationProvider>
+
     );
 }
 
