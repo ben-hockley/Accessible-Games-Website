@@ -15,6 +15,8 @@ import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import BrowseGames from './components/BrowseGames';
+import GameCard from './components/ui/GameCard';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
 import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
@@ -59,6 +61,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/browse" element={<BrowseGames />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
