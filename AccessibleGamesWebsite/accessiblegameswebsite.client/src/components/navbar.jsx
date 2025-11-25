@@ -27,7 +27,7 @@ export default function Navbar({ dark, setDark }) {
                 {/* Left side */}
                 <div className="flex items-center gap-2 ml-[8%] md:ml-[5%]">
                     <NavLink
-                        to="/games"
+                        to="/browse"
                         className="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200 md:w-10 md:h-10"
                     >
                         <IoLogoGameControllerB className="text-white text-xl md:text-lg" />

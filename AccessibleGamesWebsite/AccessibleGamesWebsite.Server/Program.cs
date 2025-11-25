@@ -13,6 +13,8 @@ builder.Services.AddControllers();
 // Configuring SQLite DBcontext
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
+builder.Services.AddHttpClient();
+builder.Services.AddControllers();
 
 builder.Services.AddAuthorization();
 
@@ -38,8 +40,6 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-app.UseCors();
-
 // Identify Users
 app.UseAuthentication();
 // Enable authorization attributes
@@ -48,6 +48,8 @@ app.UseAuthorization();
 // Map API endpoints
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
+app.MapControllers();
+app.UseCors();
 
 // Map Identity API Endpoints.
 app.MapIdentityApi<ApplicationUser>();
@@ -75,39 +77,3 @@ app.MapGet("/pingAuthentication", async (UserManager<ApplicationUser> userManage
 
 app.MigrateDb();
 app.Run();
-
-
-
-
-
-
-
-
-// Add services to the container.
-/* Default configuration : Revisit later.
-
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-app.UseDefaultFiles();
-app.MapStaticAssets();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.MapFallbackToFile("/index.html");
-
-app.Run();
-*/
