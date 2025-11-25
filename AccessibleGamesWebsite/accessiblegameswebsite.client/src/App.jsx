@@ -69,7 +69,7 @@ function App() {
         {/* UI Components for Voice Assistant */}
 
         <VoiceHelpButton />
-        <VoiceTranscript text={displayTranscript || transcript} />
+        <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""} />
         <VoiceStatus isAwake={isAwake} />
         
       </BrowserRouter>
