@@ -13,7 +13,7 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
-import GameCard from './components/ui/GameCard';
+import FavouritesPage from "@/components/FavouritesPage.jsx";
 
 function App() {
     const [dark, setDark] = UseDarkMode();
@@ -30,6 +30,7 @@ function App() {
                     <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                     <Route path="/contact-us" element={<ContactUsPage />} />
                     <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+                    <Route path="/favourites" element={<FavouritesPage />} />
                 </Routes>
                 <Footer dark={dark} />
             </BrowserRouter>
