@@ -44,7 +44,7 @@ function Home() {
               <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-950">
                 <LuMic className="h-6 w-6 text-purple-600 dark:text-purple-400" aria-hidden="true" />
               </div>
-              <CardTitle className="text-white">Voice Commands</CardTitle>
+              <CardTitle className="">Voice Commands</CardTitle>
               <CardDescription>
                 Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free.
               </CardDescription>
@@ -56,7 +56,7 @@ function Home() {
               <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-950">
                 <LuKeyboard className="h-6 w-6 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               </div>
-              <CardTitle className="text-white">Keyboard Navigation</CardTitle>
+              <CardTitle className="">Keyboard Navigation</CardTitle>
               <CardDescription>
                 Full keyboard support with clear focus indicators. Navigate through games, filters, and forms using only your keyboard.
               </CardDescription>

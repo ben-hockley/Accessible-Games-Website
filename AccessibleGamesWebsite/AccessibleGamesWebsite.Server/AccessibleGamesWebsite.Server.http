@@ -69,16 +69,34 @@ GET http://localhost:5290/api/users
 ### GET a user by ID.
 GET http://localhost:5290/api/users/2
 ### POST a new user.
-POST http://localhost:5290/api/users
+
+### Register a new user
+POST http://localhost:5290/register
 Content-Type: application/json
 
 {
-  "firstName": "Alice",
-  "lastName": "Smith",
-  "username": "alicesmith",
-  "password": "securepassword",
-  "email": "alice.smith@example.com"
+  "username": "alice",
+  "email": "alice@example.com",
+  "password": "Password123!"
 }
+
+### Log in a User
+
+POST http://localhost:5290/login
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "Password": "Password123!"
+}
+
+### Get User Logged in
+GET http://localhost:5290/me
+
+###
+POST http://localhost:5290/logout
+
+
 ### PUT to update an existing user.
 PUT http://localhost:5290/api/users/2
 Content-Type: application/json

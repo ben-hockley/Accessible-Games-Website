@@ -1,4 +1,5 @@
 using System;
+
 namespace AccessibleGamesWebsite.Server.Entities;
 
 public class Game
