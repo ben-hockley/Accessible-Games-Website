@@ -1,4 +1,6 @@
-﻿import React from 'react';
+﻿// javascript
+// AccessibleGamesWebsite/accessiblegameswebsite.client/src/components/ui/GameCard.jsx
+import React from 'react';
 import { FaStar } from 'react-icons/fa';
 
 export async function populateGameData() {
@@ -59,12 +61,25 @@ function formatDateIfPossible(value) {
     }
 }
 
-export default function GameCard({ game }) {
+export default function GameCard({ game, index = 0, imageUrls = null }) {
     if (!game) return null;
 
     const id = game.gameId ?? game.id;
     const title = game.title ?? game.gameName ?? 'Untitled';
     const thumbnail = game.thumbnail ?? null;
+
+    // Determine image source:
+    // priority: imageUrls prop (array or string) -> game.thumbnail (array or string) -> null
+    let imageSource = null;
+    if (Array.isArray(imageUrls) && imageUrls.length) {
+        imageSource = imageUrls[0];
+    } else if (typeof imageUrls === 'string' && imageUrls) {
+        imageSource = imageUrls;
+    } else if (Array.isArray(thumbnail) && thumbnail.length) {
+        imageSource = thumbnail[0];
+    } else if (typeof thumbnail === 'string' && thumbnail) {
+        imageSource = thumbnail;
+    }
 
     const categoryText = game.genre ?? mapCategories(game.categoryId);
     const accessibilityText = mapAccessibilities(game.accessibilitiesIds);
@@ -74,15 +89,16 @@ export default function GameCard({ game }) {
 
     return (
         <article
-            className="bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col"
+            className="bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10"
             role="article"
             aria-labelledby={`game-title-${id}`}
+            style={{ willChange: 'transform, box-shadow' }}
         >
             <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
-                {thumbnail ? (
+                {imageSource ? (
                     <img
-                        src={thumbnail}
-                        alt={`${title} thumbnail`}
+                        src={imageSource}
+                        alt={`${title} image`}
                         className="w-full h-full object-cover"
                         draggable="false"
                     />

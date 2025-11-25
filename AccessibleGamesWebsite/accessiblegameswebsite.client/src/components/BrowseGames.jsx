@@ -18,7 +18,7 @@ function BrowseGames({ initialGames = [] }) {
             const data = await populateGameData();
             if (mounted) setGames(data.length ? data : initialGames);
             if (!loggedRef.current) {
-                // console.log(data);
+                console.log(data);
                 loggedRef.current = true;
             }
         })();
@@ -68,7 +68,7 @@ function BrowseGames({ initialGames = [] }) {
         'Exploration', 'Memory', 'Music', 'Puzzle', 'Racing', 'Rhythm',
         'Simulation', 'Story', 'Strategy', 'Turn\-Based', 'Word'
     ];
-
+    
     return (
         <div className="BrowseBody pt-20 mx-0 px-0 min-h-screen overflow-x-hidden">
             <p className="text-2xl font-semibold mb-2">Discover Accessible Mobile Games</p>
@@ -160,7 +160,11 @@ function BrowseGames({ initialGames = [] }) {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {Array.isArray(games) && games.length > 0
                                 ? games.map((game, idx) => (
-                                    <GameCard key={game?.gameId ?? game?.id ?? idx} game={game} />
+                                    <GameCard
+                                        key={game?.gameId ?? game?.id ?? idx}
+                                        game={game}
+                                        imageUrls={game.imageUrls ?? game.imageURLs ?? game.thumbnail ?? null}
+                                    />
                                 ))
                                 : <p className="text-gray-400">No games found.</p>
                             }
