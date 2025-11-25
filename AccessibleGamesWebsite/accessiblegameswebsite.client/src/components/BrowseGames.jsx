@@ -18,13 +18,43 @@ function BrowseGames({ initialGames = [] }) {
             const data = await populateGameData();
             if (mounted) setGames(data.length ? data : initialGames);
             if (!loggedRef.current) {
-                console.log(data);
+                // console.log(data);
                 loggedRef.current = true;
             }
         })();
         return () => { mounted = false; };
-    }, []); // run once on mount
+    }, []);
+    
+    function getTitle(g) {
+        return String(g.gameName);
+    }
 
+    function sortAlphabetical(list, desc = false) {
+        const sorted = [...list].sort((a, b) => {
+            const A = getTitle(a).toUpperCase();
+            const B = getTitle(b).toUpperCase();
+            if (A < B) return -1;
+            if (A > B) return 1;
+            return 0;
+        });
+        return desc ? sorted.reverse() : sorted;
+    }
+    
+    function handleSort(option) {
+        if (!Array.isArray(games)) return;
+        let sorted = [...games];
+        switch (option) {
+            case 'az':
+                sorted = sortAlphabetical(games, false);
+                break;
+            case 'za':
+                sorted = sortAlphabetical(games, true);
+                break;
+            default:
+                sorted = [...games];
+        }
+        setGames(sorted);
+    }    
     const accessibilityOptions = [
         { id: 1, label: 'Hearing Impairment' },
         { id: 2, label: 'Dexterity Impairment' },
@@ -36,7 +66,7 @@ function BrowseGames({ initialGames = [] }) {
     const genres = [
         'Action', 'Adventure', 'Arcade', 'Card', 'Casual', 'Educational',
         'Exploration', 'Memory', 'Music', 'Puzzle', 'Racing', 'Rhythm',
-        'Simulation', 'Story', 'Strategy', 'Turn\\-Based', 'Word'
+        'Simulation', 'Story', 'Strategy', 'Turn\-Based', 'Word'
     ];
 
     return (
@@ -115,13 +145,8 @@ function BrowseGames({ initialGames = [] }) {
                         <div className="SortByFilter w-auto bg-gray-800 text-white p-3 rounded-lg flex items-center gap-3">
                             <label htmlFor="sort-select" className="sr-only">Sort by</label>
                             <span className="hidden md:inline-block text-sm font-medium">Sort</span>
-                            <select
-                                id="sort-select"
-                                defaultValue="az"
-                                className="ml-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm py-1 px-2 focus:outline-none"
-                                aria-label="Sort games"
-                            >
-                                <option value="az" className="text-black">A - Z</option>
+                            <select id="sort-select" defaultValue="az" onChange={e => handleSort(e.target.value)} className="ml-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm py-1 px-2 focus:outline-none" aria-label="Sort games">
+                                <option value="az" className="text-black" >A - Z</option>
                                 <option value="za" className="text-black">Z - A</option>
                                 <option value="rating-desc" className="text-black">Highest rating</option>
                                 <option value="rating-asc" className="text-black">Lowest rating</option>
