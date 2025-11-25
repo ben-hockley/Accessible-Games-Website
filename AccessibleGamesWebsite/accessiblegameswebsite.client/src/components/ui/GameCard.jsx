@@ -1,6 +1,6 @@
 ﻿import React from 'react';
 import { FaStar } from 'react-icons/fa';
-import { BiHeart, BiSolidHeart} from 'react-icons/bi';
+import { IoHeartDislikeOutline, IoHeart } from "react-icons/io5";
 
 export async function populateGameData() {
     try {
@@ -82,12 +82,12 @@ export default function GameCard({ game, isFavourite = false, onToggleFavourite 
             {onToggleFavourite && (
                 <button
                     onClick={() => onToggleFavourite(id)}
-                    className="absolute top-2 right-2 z-10 p-1 rounded-full bg-black/40 hover:bg-black/60 transition"
+                    className="absolute top-2 right-2 z-10 w-12! h-12! p-0! flex items-center justify-center rounded-full! bg-black/40 hover:bg-black/60 transition"
                 >
                     {isFavourite ? (
-                        <BiSolidHeart size={22} className="text-red-500" />
+                        <IoHeart size={22} className="text-red-500" />
                     ) : (
-                        <BiHeart size={22} className="text-white" />
+                        <IoHeartDislikeOutline size={22} className="text-white" />
                     )}
                 </button>
             )}
