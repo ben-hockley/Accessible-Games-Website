@@ -1,6 +1,8 @@
 import './App.css';
 import './index.css';
 
+import React, { useState } from 'react';
+
 import Home from './components/Home';
 import Footer from './footer';
 import Navbar from './components/navbar';
@@ -20,7 +22,11 @@ import VoiceHelpButton from './components/ui/VoiceHelpButton.jsx';
 
 function App() {
 
-  const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant();
+  // turning the microphone on/off
+  const [micEnabled, setMicEnabled] = useState(true);
+
+  // voice assistant hook
+  const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant(micEnabled);
 
   // redirect mapping
   const urls = {
@@ -35,15 +41,9 @@ function App() {
   // redirect component
   let redirect = null;
   if (redirectUrl) {
-    if (urls[redirectUrl]) {
-      redirect = <Navigate to={urls[redirectUrl]} />;
-    } else {
-      redirect = (
-        <p style={{ padding: "10px" }}>
-          Could not find page: {redirectUrl}
-        </p>
-      );
-    }
+    redirect = urls[redirectUrl]
+      ? <Navigate to={urls[redirectUrl]} />
+      : <p style={{ padding: "10px" }}>Could not find page: {redirectUrl}</p>;
   }
 
   const [dark, setDark] = UseDarkMode();
@@ -54,7 +54,7 @@ function App() {
 
         {redirect}
 
-        <Navbar dark={dark} setDark={setDark} />
+        <Navbar dark={dark} setDark={setDark} micEnabled={micEnabled} setMicEnabled={setMicEnabled}/>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
@@ -67,11 +67,10 @@ function App() {
         <Footer dark={dark} />
 
         {/* UI Components for Voice Assistant */}
-
         <VoiceHelpButton />
-        <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""} />
+        <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""}/>
         <VoiceStatus isAwake={isAwake} />
-        
+
       </BrowserRouter>
     </AuthenticationProvider>
   );

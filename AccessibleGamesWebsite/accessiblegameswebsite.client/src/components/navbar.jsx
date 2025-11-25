@@ -5,8 +5,7 @@ import { BiHomeAlt, BiCog, BiUser } from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
 
-
-export default function Navbar({ dark, setDark }) {
+export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
@@ -83,6 +82,8 @@ export default function Navbar({ dark, setDark }) {
                 onClose={() => setSettingsOpen(false)}
                 dark={dark}
                 setDark={setDark}
+                micEnabled={micEnabled}
+                setMicEnabled={setMicEnabled}
             />
         </>
     );

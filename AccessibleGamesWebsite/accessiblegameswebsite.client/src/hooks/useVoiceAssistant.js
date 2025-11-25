@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
 
-export default function useVoiceAssistant() {
+export default function useVoiceAssistant(micEnabled) {
 
   const [redirectUrl, setRedirectUrl] = useState("");
   const [isAwake, setIsAwake] = useState(false);
@@ -38,6 +38,7 @@ export default function useVoiceAssistant() {
     {
       command: ["wake up", "hello", "hi"],
       callback: () => {
+        if (!micEnabled) return;
         setIsAwake(true);
         setLastCommandTime(Date.now());
         setDisplayTranscript("Assistant is now awake.");
@@ -47,7 +48,7 @@ export default function useVoiceAssistant() {
     {
       command: ["open *", "go to *", "navigate to *", "take me to *"],
       callback: (spokenPage) => {
-        if (!isAwake) return;
+        if (!micEnabled || !isAwake) return;
         setLastCommandTime(Date.now());
         setDisplayTranscript(`Navigating to ${spokenPage}`);
         handleVoiceNavigation(spokenPage);
@@ -57,7 +58,7 @@ export default function useVoiceAssistant() {
     {
       command: ["scroll up"],
       callback: () => {
-        if (!isAwake) return;
+        if (!micEnabled || !isAwake) return;
         setLastCommandTime(Date.now());
         setDisplayTranscript("Scroll up");
         window.scrollBy({ top: -400, behavior: "smooth" });
@@ -67,7 +68,7 @@ export default function useVoiceAssistant() {
     {
       command: ["scroll down"],
       callback: () => {
-        if (!isAwake) return;
+        if (!micEnabled || !isAwake) return;
         setLastCommandTime(Date.now());
         setDisplayTranscript("Scroll down");
         window.scrollBy({ top: 400, behavior: "smooth" });
@@ -98,15 +99,24 @@ export default function useVoiceAssistant() {
   useEffect(() => {
     if (!displayTranscript) return;
     const timeout = setTimeout(() => {
-        clearDisplayTranscript();
+    clearDisplayTranscript();
     }, 2000);
     return () => clearTimeout(timeout);
     }, [displayTranscript]);
 
     useEffect(() => {
-        if(!displayTranscript) return;
-        resetTranscript();
+      if(!displayTranscript) return;
+      resetTranscript();
     }, [displayTranscript]);
+
+    useEffect(() => {
+      if (!micEnabled) {
+      SpeechRecognition.stopListening();
+      resetTranscript();
+      return;
+      }
+      SpeechRecognition.startListening({ continuous: true });
+    }, [micEnabled]);
 
   return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript };
 }
