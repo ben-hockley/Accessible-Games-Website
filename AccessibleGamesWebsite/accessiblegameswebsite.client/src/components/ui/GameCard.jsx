@@ -1,71 +1,146 @@
-﻿// javascript
-import { useEffect, useState, useRef } from 'react';
+﻿import React from 'react';
+import { FaStar } from 'react-icons/fa';
 
-function GameCard() {
-    const [gameData, setGameData] = useState([]);
-    const fetchedRef = useRef(false);
-
-    useEffect(() => {
-        if (fetchedRef.current) return;
-        fetchedRef.current = true;
-        populateGameData();
-    }, []);
-
-    const accessibilityLabels = new Map([
-        [1, 'Hearing Impairment'],
-        [2, 'Dexterity Impairment'],
-        [3, 'Visual Impairment'],
-        [4, 'Cognitive Impairment'],
-        [5, 'Speech Impairment']
-    ]);
-
-    const categoryLabels = new Map([
-        [1, 'Action'],
-        [2, 'Adventure'],
-        [3, 'RPG'],
-        [4, 'Simulation'],
-        [5, 'Strategy'],
-        [6, 'Sports']
-    ]);
-
-    const mapAccessibilities = (ids) => {
-        if (ids == null) return '';
-        const arr = Array.isArray(ids) ? ids : [ids];
-        return arr
-            .map(id => accessibilityLabels.get(Number(id)))
-            .filter(Boolean)
-            .join(', ');
-    };
-
-    const mapCategories = (ids) => {
-        if (ids == null) return '';
-        const arr = Array.isArray(ids) ? ids : [ids];
-        return arr
-            .map(id => categoryLabels.get(Number(id)))
-            .filter(Boolean)
-            .join(', ');
-    };
-
-    return (
-        <div>
-            <h3>Game Cards</h3>
-            {gameData.map(game => (
-                <div className="GameCard" key={game.gameId}>
-                    <p>Game Name: {game.gameName}</p>
-                    <p>Game Description: {game.description}</p>
-                    <p>Release Date: {game.releaseDate}</p>
-                    <p>Accessibilities: {mapAccessibilities(game.accessibilitiesIds)}</p>
-                    <p>Categories: {mapCategories(game.categoryId)}</p>
-                </div>
-            ))}
-        </div>
-    );
-
-    async function populateGameData() {
+export async function populateGameData() {
+    try {
         const response = await fetch('http://localhost:5290/api/games');
+        if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
-        setGameData(data);
+        return Array.isArray(data) ? data : [];
+    } catch (err) {
+        console.error('populateGameData error:', err);
+        return [];
     }
 }
 
-export default GameCard;
+const accessibilityLabels = new Map([
+    [1, 'Hearing Impairment'],
+    [2, 'Dexterity Impairment'],
+    [3, 'Visual Impairment'],
+    [4, 'Cognitive Impairment'],
+    [5, 'Speech Impairment']
+]);
+
+const categoryLabels = new Map([
+    [1, 'Action'],
+    [2, 'Adventure'],
+    [3, 'RPG'],
+    [4, 'Simulation'],
+    [5, 'Strategy'],
+    [6, 'Sports']
+]);
+
+function mapAccessibilities(ids) {
+    if (ids == null) return '';
+    const arr = Array.isArray(ids) ? ids : [ids];
+    return arr
+        .map(id => accessibilityLabels.get(Number(id)))
+        .filter(Boolean)
+        .join(', ');
+}
+
+function mapCategories(ids) {
+    if (ids == null) return '';
+    const arr = Array.isArray(ids) ? ids : [ids];
+    return arr
+        .map(id => categoryLabels.get(Number(id)))
+        .filter(Boolean)
+        .join(', ');
+}
+
+function formatDateIfPossible(value) {
+    if (!value) return '';
+    try {
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return String(value);
+        return d.toLocaleDateString();
+    } catch {
+        return String(value);
+    }
+}
+
+export default function GameCard({ game }) {
+    if (!game) return null;
+
+    const id = game.gameId ?? game.id;
+    const title = game.title ?? game.gameName ?? 'Untitled';
+    const thumbnail = game.thumbnail ?? null;
+
+    const categoryText = game.genre ?? mapCategories(game.categoryId);
+    const accessibilityText = mapAccessibilities(game.accessibilitiesIds);
+
+    const releaseRaw = game.releaseDate ?? game.released ?? game.release ?? null;
+    const releaseText = formatDateIfPossible(releaseRaw);
+
+    return (
+        <article
+            className="bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col"
+            role="article"
+            aria-labelledby={`game-title-${id}`}
+        >
+            <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
+                {thumbnail ? (
+                    <img
+                        src={thumbnail}
+                        alt={`${title} thumbnail`}
+                        className="w-full h-full object-cover"
+                        draggable="false"
+                    />
+                ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-400">
+                        No image
+                    </div>
+                )}
+            </div>
+
+            <div className="p-3 flex-1 flex flex-col">
+                <h3 id={`game-title-${id}`} className="text-lg font-semibold truncate">
+                    {title}
+                </h3>
+
+                {(game.genre || game.categoryId) && (
+                    <p className="text-sm text-gray-300 mt-1">
+                        {game.genre ?? mapCategories(game.categoryId)}
+                    </p>
+                )}
+
+                {releaseText && (
+                    <p className="text-sm text-gray-400 mt-1">
+                        Released: {releaseText}
+                    </p>
+                )}
+
+                {game.description && (
+                    <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
+                        {game.description}
+                    </p>
+                )}
+
+                <div className="mt-3 flex items-center gap-2">
+                    <FaStar className="text-yellow-400" aria-hidden="true" />
+                    <span className="text-sm text-gray-200" aria-hidden="true">
+                        Stars go here
+                    </span>
+                    <span className="text-sm text-gray-400 ml-2" aria-hidden="true">
+                        Review count goes here
+                    </span>
+                </div>
+
+                {(categoryText || accessibilityText) && (
+                    <div className="mt-auto space-y-1">
+                        {categoryText && (
+                            <span className="inline-block text-xs bg-white/10 text-gray-200 px-2 py-1 rounded-full">
+                                {categoryText}
+                            </span>
+                        )}
+                        {accessibilityText && (
+                            <span className="inline-block text-xs bg-white/5 text-gray-300 px-2 py-1 rounded-full">
+                                {accessibilityText}
+                            </span>
+                        )}
+                    </div>
+                )}
+            </div>
+        </article>
+    );
+}

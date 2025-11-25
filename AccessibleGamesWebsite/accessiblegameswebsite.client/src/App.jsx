@@ -19,7 +19,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/browse" element={<BrowseGames />} />
             </Routes>
-            <GameCard />
+            <BrowseGames/>
             <Footer />
         </BrowserRouter>
     );
