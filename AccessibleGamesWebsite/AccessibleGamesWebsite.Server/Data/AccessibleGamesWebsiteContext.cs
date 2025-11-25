@@ -32,7 +32,16 @@ public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
             new Category { CategoryId = 3, CategoryTitle = "RPG" },
             new Category { CategoryId = 4, CategoryTitle = "Simulation" },
             new Category { CategoryId = 5, CategoryTitle = "Strategy" },
-            new Category { CategoryId = 6, CategoryTitle = "Sports" }
+            new Category { CategoryId = 6, CategoryTitle = "Sports" },
+            new Category { CategoryId = 7, CategoryTitle = "Exploration" },
+            new Category { CategoryId = 8, CategoryTitle = "Memory" },
+            new Category { CategoryId = 9, CategoryTitle = "Music" },
+            new Category { CategoryId = 10, CategoryTitle = "Puzzle"},
+            new Category { CategoryId = 11, CategoryTitle = "Racing" },
+            new Category { CategoryId = 12, CategoryTitle = "Rhythm" },
+            new Category { CategoryId = 13, CategoryTitle = "Story" },
+            new Category { CategoryId = 14, CategoryTitle = "Turn-Based" },
+            new Category { CategoryId = 15, CategoryTitle = "Word" }
         );
         modelBuilder.Entity<Accessibility>().HasData(
             new Accessibility { AccessibilityId = 1, AccessibilityTitle = "Visual", AccessibilityDescription = "Features that assist users with visual impairments, such as screen reader support, high contrast modes, and customizable text sizes." },

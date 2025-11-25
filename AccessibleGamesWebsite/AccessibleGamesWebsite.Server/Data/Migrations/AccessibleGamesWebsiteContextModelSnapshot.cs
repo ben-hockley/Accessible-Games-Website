@@ -176,6 +176,51 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                         {
                             CategoryId = 6,
                             CategoryTitle = "Sports"
+                        },
+                        new
+                        {
+                            CategoryId = 7,
+                            CategoryTitle = "Exploration"
+                        },
+                        new
+                        {
+                            CategoryId = 8,
+                            CategoryTitle = "Memory"
+                        },
+                        new
+                        {
+                            CategoryId = 9,
+                            CategoryTitle = "Music"
+                        },
+                        new
+                        {
+                            CategoryId = 10,
+                            CategoryTitle = "Puzzle"
+                        },
+                        new
+                        {
+                            CategoryId = 11,
+                            CategoryTitle = "Racing"
+                        },
+                        new
+                        {
+                            CategoryId = 12,
+                            CategoryTitle = "Rhythm"
+                        },
+                        new
+                        {
+                            CategoryId = 13,
+                            CategoryTitle = "Story"
+                        },
+                        new
+                        {
+                            CategoryId = 14,
+                            CategoryTitle = "Turn-Based"
+                        },
+                        new
+                        {
+                            CategoryId = 15,
+                            CategoryTitle = "Word"
                         });
                 });
 

@@ -13,6 +13,7 @@ function BrowseGames({ initialGames = [] }) {
     const loggedRef = useRef(false);
 
     const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
+    const [selectedGenres, setSelectedGenres] = useState([]);
 
 
     useEffect(() => {
@@ -67,15 +68,33 @@ function BrowseGames({ initialGames = [] }) {
     ];
 
     const genres = [
-        'Action', 'Adventure', 'Arcade', 'Card', 'Casual', 'Educational',
-        'Exploration', 'Memory', 'Music', 'Puzzle', 'Racing', 'Rhythm',
-        'Simulation', 'Story', 'Strategy', 'Turn\-Based', 'Word'
+        { id: 1, label: 'Action' },
+        { id: 2, label: 'Adventure' },
+        { id: 3, label: 'RPG' },
+        { id: 4, label: 'Simulation' },
+        { id: 5, label: 'Strategy' },
+        { id: 6, label: 'Sports' },
+        { id: 7, label: 'Exploration' },
+        { id: 8, label: 'Memory' },
+        { id: 9, label: 'Music' },
+        { id: 10, label: 'Puzzle' },
+        { id: 11, label: 'Racing' },
+        { id: 12, label: 'Rhythm' },
+        { id: 13, label: 'Story' },
+        { id: 14, label: 'Turn-Based' },
+        { id: 15, label: 'Word' }
     ];
 
     const filteredGames = games.filter(game => {
-        if (selectedAccessibilities.length === 0) return true;
-        const gameAccessibilities = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
-        return selectedAccessibilities.every(id => gameAccessibilities.includes(id));
+        const gameAccess = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
+
+        const gameGenres = Array.isArray(game.categoryId) ? game.categoryId : [game.categoryId];
+
+        const matchesAccess = selectedAccessibilities.length === 0 || selectedAccessibilities.every(id => gameAccess.includes(id));
+
+        const matchesGenres = selectedGenres.length === 0 || selectedGenres.every(id => gameGenres.includes(id));
+
+        return matchesAccess && matchesGenres;
     }); 
     
     return (
@@ -132,19 +151,22 @@ function BrowseGames({ initialGames = [] }) {
                     </div>
 
                     <div id="genres-section" className={`${genresOpen ? 'block' : 'hidden'} mb-4 space-y-2`}>
-                        {genres.map((genre, idx) => (
-                            <label key={`${genre}-${idx}`} className="flex items-center">
-                                <input
-                                    type="checkbox"
-                                    value={genre}
-                                    className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
-                                />
-                                <span className="text-base sm:text-lg text-gray-300 leading-snug">
-                                    {genre}
-                                </span>
-                            </label>
-                        ))}
-                    </div>
+                        {genres.map(genre => ( <label key={genre.id} className="flex items-center">
+                            <input 
+                            type="checkbox"
+                            value={genre.id}
+                            onChange={(e) => {const id = Number(e.target.value);
+                                setSelectedGenres(prev => e.target.checked ? [...prev, id] : prev.filter(x => x !== id)
+                    );
+                }}
+                className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
+                />
+                <span className="text-base sm:text-lg text-gray-300 leading-snug">
+                    {genre.label}
+                    </span>
+                    </label>
+                ))}
+                </div>
                 </aside>
 
                 <main className="w-full md:flex-1 flex flex-col items-stretch">
