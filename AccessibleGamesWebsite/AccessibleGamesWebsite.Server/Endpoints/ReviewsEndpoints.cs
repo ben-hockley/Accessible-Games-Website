@@ -1,6 +1,8 @@
 using System;
 using AccessibleGamesWebsite.Server.Data;
 using AccessibleGamesWebsite.Server.Entities;
+using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace AccessibleGamesWebsite.Server.Endpoints;
 
@@ -11,45 +13,106 @@ public static class ReviewsEndpoints
         var group = app.MapGroup("/api/reviews").WithParameterValidation();
 
         // GET /api/reviews = Get all reviews
-        group.MapGet("/", (AccessibleGamesWebsiteContext dbContext) => dbContext.Reviews);
+        group.MapGet("/", (AccessibleGamesWebsiteContext dbContext) => 
+            dbContext.Reviews
+                .Include(r => r.User)
+                .Select(r => new
+                {
+                    r.ReviewId,
+                    r.ReviewDate,
+                    r.Rating,
+                    r.Description,
+                    r.GameId,
+                    Username = r.User != null ? r.User.UserName : "Unknown"
+                })
+                .ToList()
+            );
 
-        // GET /api/reviews/1 = Get review by ID
-        group.MapGet("/{id}", (int id, AccessibleGamesWebsiteContext dbContext) =>
+        // GET /api/reviews/game/{gameId} = Get review by game ID
+        group.MapGet("/game/{gameId}", (int gameId, AccessibleGamesWebsiteContext dbContext) =>
         {
-            Review? review = dbContext.Reviews.Find(id);
+            var review = dbContext.Reviews
+                .Include(r => r.User)
+                .Where(r => r.GameId == gameId)
+                .Select(r => new
+                {
+                    r.ReviewId,
+                    r.ReviewDate,
+                    r.Rating,
+                    r.Description,
+                    r.GameId,
+                    r.UserId,
+                    Username = r.User != null ? r.User.UserName : "Unknown"
+                })
+                .ToList();
 
-            return review is null ? Results.NotFound() : Results.Ok(review);
+            return review.Count == 0 ? Results.NotFound() : Results.Ok(review);
         });
 
-        // POST /api/reviews = Add a new review
-        group.MapPost("/", (Review review, AccessibleGamesWebsiteContext dbContext) =>
+        // GET /api/reviews/user/ = Get reviews by current logged in user. 
+        group.MapGet("/user/", (AccessibleGamesWebsiteContext dbContext, ClaimsPrincipal user) =>
         {
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Results.Unauthorized();
+
+            var reviews = dbContext.Reviews
+                .Include(r => r.User)
+                .Where(r => r.UserId == userId)
+                .Select(r => new
+                {
+                    r.ReviewId,
+                    r.ReviewDate,
+                    r.Rating,
+                    r.Description,
+                    r.GameId,
+                    r.UserId,
+                    Username = r.User != null ? r.User.UserName : "Unknown"
+                })
+                .ToList();
+
+            return reviews.Count == 0 ? Results.NotFound() : Results.Ok(reviews);
+        }).RequireAuthorization();
+
+
+        // POST /api/reviews = Add a new review (Requires Authorization and sets UserId from token)
+        group.MapPost("/", (Review review, AccessibleGamesWebsiteContext dbContext, ClaimsPrincipal user) =>
+        {
+
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Results.Unauthorized();
+
+            review.UserId = userId;
             dbContext.Reviews.Add(review);
             dbContext.SaveChanges();
 
             return Results.Created($"/api/reviews/{review.ReviewId}", review);
-        });
+        }).RequireAuthorization();
 
         // PUT /api/reviews/1 = Update a review by ID
-        group.MapPut("/{id}", (int id, Review updatedReview, AccessibleGamesWebsiteContext dbContext) =>
+        group.MapPut("/{id}", (int id, Review updatedReview, AccessibleGamesWebsiteContext dbContext, ClaimsPrincipal user) =>
         {
-            Review? review = dbContext.Reviews.Find(id);
-
+            // Find existing review
+            var review = dbContext.Reviews.Find(id);
             if (review is null)
             {
                 return Results.NotFound();
             }
+            // Ensure the user is the owner of the review
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null || review.UserId != userId)
+                return Results.Unauthorized();
 
+            // Update review properties
             review.ReviewDate = updatedReview.ReviewDate;
             review.Rating = updatedReview.Rating;
             review.Description = updatedReview.Description;
-            review.UserId = updatedReview.UserId;
             review.GameId = updatedReview.GameId;
 
             dbContext.SaveChanges();
-
             return Results.Ok(updatedReview);
-        });
+        }).RequireAuthorization();
 
         // DELETE /api/reviews/1 = Delete a review by ID
         group.MapDelete("/{id}", (int id, AccessibleGamesWebsiteContext dbContext) =>

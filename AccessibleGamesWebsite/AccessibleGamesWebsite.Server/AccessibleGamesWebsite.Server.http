@@ -29,38 +29,6 @@ Content-Type: application/json
 ### DELETE a game by ID.
 DELETE http://localhost:5290/api/games/3
 
-// Reviews Endpoints
-
-### GET all reviews.
-GET http://localhost:5290/api/reviews
-
-### GET a review by ID.
-GET http://localhost:5290/api/reviews/1
-### POST a new review.
-POST http://localhost:5290/api/reviews
-Content-Type: application/json
-
-{
-  "reviewdate": "2024-10-01",
-  "rating": 2,
-  "description": "I was dissapointed with this game!",
-  "userId": 1,
-  "gameId": 1
-}
-### PUT to update an existing review.
-PUT http://localhost:5290/api/reviews/1
-Content-Type: application/json
-
-{
-  "reviewdate": "2024-10-05",
-  "rating": 4,
-  "description": "Great game but could improve in some areas.",
-  "userId": 1,
-  "gameId": 1
-}
-### DELETE a review by ID.
-DELETE http://localhost:5290/api/reviews/1
-
 // Users Endpoints
 ### GET all users.
 GET http://localhost:5290/api/users
@@ -88,23 +56,34 @@ Content-Type: application/json
   "Password": "Password123!"
 }
 
-### Get User Logged in
-GET http://localhost:5290/me
-
 ###
 POST http://localhost:5290/logout
 
+// Reviews Endpoints
 
-### PUT to update an existing user.
-PUT http://localhost:5290/api/users/2
+### Create a new review for a game. 
+// Create a new review for a game. (Must use a valid JWT token in the Authorization header)
+// Log in a user with the request above and copy the token from the response.
+// Then use that token in the Authorization header below.
+POST http://localhost:5290/api/reviews
 Content-Type: application/json
-
+Authorization: Bearer <Replace this with JWT token from login response here>
 {
-  "firstName": "Alice",
-  "lastName": "Johnson",
-  "username": "alicejohnson",
-  "password": "newsecurepassword",
-  "email": "alice.johnson@example.com"
+  "reviewDate": "2025-11-25",
+  "gameId": 1,
+  "rating": 5,
+  "description": "This game is fantastic and very accessible!"
 }
-### DELETE a user by ID.
-DELETE http://localhost:5290/api/users/1
+
+### Get all reviews from logged in user
+// Create a new review for a game. (Must use a valid JWT token in the Authorization header)
+// Log in a user with the request above and copy the token from the response.
+// Then use that token in the Authorization header below.
+GET http://localhost:5290/api/reviews/user
+Content-Type: application/json
+Authorization: Bearer <Replace this with JWT token from login response here>
+
+
+### Get reviews for a specific game
+GET http://localhost:5290/api/reviews/game/1
+
