@@ -11,7 +11,7 @@ POST http://localhost:5290/api/games
 Content-Type: application/json
 
 {
-  "gameName": "New Accessible Game",
+  "gameName": "ZNew Accessible Game",
   "description": "An exciting new game with great accessibility features.",
   "releaseDate": "2024-12-01",
   "accessibilitiesIds": 1,
