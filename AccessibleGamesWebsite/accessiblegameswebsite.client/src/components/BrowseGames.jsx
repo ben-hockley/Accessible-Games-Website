@@ -12,6 +12,9 @@ function BrowseGames({ initialGames = [] }) {
     const [genresOpen, setGenresOpen] = useState(true);
     const loggedRef = useRef(false);
 
+    const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
+
+
     useEffect(() => {
         let mounted = true;
         (async () => {
@@ -68,6 +71,12 @@ function BrowseGames({ initialGames = [] }) {
         'Exploration', 'Memory', 'Music', 'Puzzle', 'Racing', 'Rhythm',
         'Simulation', 'Story', 'Strategy', 'Turn\-Based', 'Word'
     ];
+
+    const filteredGames = games.filter(game => {
+        if (selectedAccessibilities.length === 0) return true;
+        const gameAccessibilities = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
+        return selectedAccessibilities.every(id => gameAccessibilities.includes(id));
+    }); 
     
     return (
         <div className="BrowseBody pt-20 mx-0 px-0 min-h-screen overflow-x-hidden">
@@ -95,8 +104,14 @@ function BrowseGames({ initialGames = [] }) {
                                 <input
                                     type="checkbox"
                                     value={opt.id}
+                                    onChange={(e) => {
+                                        const id = Number(e.target.value);
+                                        setSelectedAccessibilities(prev =>
+                                            e.target.checked ? [...prev,id] : prev.filter(x=> x !== id)
+                                        );
+                                    }}
                                     className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
-                                />
+                                    />
                                 <span className="text-base sm:text-lg text-gray-300 leading-snug">
                                     {opt.label}
                                 </span>
@@ -158,16 +173,17 @@ function BrowseGames({ initialGames = [] }) {
                         <h2 className="text-xl font-semibold mb-4">Results</h2>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {Array.isArray(games) && games.length > 0
-                                ? games.map((game, idx) => (
+                            {filteredGames.length > 0 ? (
+                                filteredGames.map((game, idx) => (
                                     <GameCard
-                                        key={game?.gameId ?? game?.id ?? idx}
+                                        key={game?.gameId ?? idx}
                                         game={game}
-                                        imageUrls={game.imageUrls ?? game.imageURLs ?? game.thumbnail ?? null}
+                                        imageUrls={game.imageUrls ?? game.thumbnail}
                                     />
                                 ))
-                                : <p className="text-gray-400">No games found.</p>
-                            }
+                            ) : (
+                                <p className="text-gray-400">No games match the selected filters.</p>
+                            )}
                         </div>
                     </section>
                 </main>
