@@ -21,7 +21,8 @@ export default function useVoiceAssistant(micEnabled) {
       register: ["register", "sign up", "sign-up", "create account"],
       "privacy policy": ["privacy policy", "privacy", "policy"],
       "contact us": ["contact", "contact us", "support"],
-      "accessibility statement": ["accessibility", "accessibility statement"]
+      "accessibility statement": ["accessibility", "accessibility statement"],
+      "browse": ["browse", "browse games", "game browser", "games"]
     };
 
     for (const page in synonyms) {

@@ -38,6 +38,7 @@ function App() {
     "privacy policy": "/privacy-policy",
     "contact us": "/contact-us",
     "accessibility statement": "/accessibility-statement",
+    "browse": "/browse"
   };
 
   // redirect component
