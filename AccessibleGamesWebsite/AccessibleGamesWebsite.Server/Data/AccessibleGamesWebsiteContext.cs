@@ -1,16 +1,11 @@
 using AccessibleGamesWebsite.Server.Entities;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace AccessibleGamesWebsite.Server.Data;
 
-public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
+public class AccessibleGamesWebsiteContext(DbContextOptions<AccessibleGamesWebsiteContext> options) : DbContext(options)
 {
-
-    public AccessibleGamesWebsiteContext(DbContextOptions<AccessibleGamesWebsiteContext> options) : base(options)
-    {
-    }
+    public DbSet<User> Users => Set<User>();
 
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Favourite> Favourites => Set<Favourite>();
@@ -22,10 +17,6 @@ public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
     // Seed initial Accessibilities and categories
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Must call the base method to ensure Identity tables are created
-        base.OnModelCreating(modelBuilder);
-
-
         modelBuilder.Entity<Category>().HasData(
             new Category { CategoryId = 1, CategoryTitle = "Action" },
             new Category { CategoryId = 2, CategoryTitle = "Adventure" },

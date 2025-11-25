@@ -4,23 +4,23 @@
 
 ## Getting started
 
-### Installing .NET 10.0
+### Installing .NET 9.0
 
 This project requires .NET SDK 9.0, specifically version 9.0.306 at the time of development.
 You can download and install the latest version of the .NET SDK from the official Microsoft website:
 
-🔗https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+🔗 https://dotnet.microsoft.com/en-us/download
 
 🪟 Windows Installation
 
 1. Visit the .NET download page.
-2. Download the .NET SDK 10.0 (x64) installer for Windows.
+2. Download the .NET SDK 9.0 (x64) installer for Windows.
 3. Run the installer and follow the setup instructions.
 
 🍎 macOS Installation
 
 1. Go to the .NET download page.
-2. Download the .NET SDK 10.0 (macOS x64 or ARM64) installer.
+2. Download the .NET SDK 9.0 (macOS x64 or ARM64) installer.
 3. Run the installer package (.pkg) and follow the prompts.
 
 Confirming the Installation
@@ -31,7 +31,7 @@ After installation, open Terminal, PowerShell or Command Prompt and verify your 
 
 Example output
 
-`10.0.100`
+`9.0.306`
 
 You can view detailed environment and SDK information with:
 
@@ -57,16 +57,16 @@ Runtime Environment:
  Example output (Windows)
 
 ```
-.NET SDK:
- Version:           10.0.100
- Commit:            b0f34d51fc
+ .NET SDK:
+ Version:   9.0.306
+ Commit:    2b5a3c01f1
 
 Runtime Environment:
  OS Name:     Windows
- OS Version:  10.0.26200
+ OS Version:  10.0.22631
  OS Platform: Windows
- RID:         win-x64
- Base Path:   C:\Program Files\dotnet\sdk\10.0.100\
+ RID:         win10-x64
+ Base Path:   C:\Program Files\dotnet\sdk\9.0.306\
 ```
 
 ### Installing Node.js 24.11.0

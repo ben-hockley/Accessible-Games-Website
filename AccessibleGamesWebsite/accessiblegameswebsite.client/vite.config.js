@@ -48,11 +48,7 @@ export default defineConfig({
     },
     server: {
         proxy: {
-            '^/logout': {
-                target,
-                secure: false
-            },
-            '^/pingAuthentication': {
+            '^/weatherforecast': {
                 target,
                 secure: false
             }

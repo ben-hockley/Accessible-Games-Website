@@ -1,7 +1,5 @@
 // Games Endpoints
 
-###GET all GameCards
-GET http://localhost:5290/api/GameCard
 ### GET all games.
 GET http://localhost:5290/api/games
 ### GET a specific game by ID.
@@ -29,7 +27,7 @@ Content-Type: application/json
   "categoryId": 3
 }
 ### DELETE a game by ID.
-DELETE http://localhost:5290/api/games/11
+DELETE http://localhost:5290/api/games/3
 
 // Reviews Endpoints
 
@@ -69,34 +67,16 @@ GET http://localhost:5290/api/users
 ### GET a user by ID.
 GET http://localhost:5290/api/users/2
 ### POST a new user.
-
-### Register a new user
-POST http://localhost:5290/register
+POST http://localhost:5290/api/users
 Content-Type: application/json
 
 {
-  "username": "alice",
-  "email": "alice@example.com",
-  "password": "Password123!"
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "username": "alicesmith",
+  "password": "securepassword",
+  "email": "alice.smith@example.com"
 }
-
-### Log in a User
-
-POST http://localhost:5290/login
-Content-Type: application/json
-
-{
-  "email": "alice@example.com",
-  "Password": "Password123!"
-}
-
-### Get User Logged in
-GET http://localhost:5290/me
-
-###
-POST http://localhost:5290/logout
-
-
 ### PUT to update an existing user.
 PUT http://localhost:5290/api/users/2
 Content-Type: application/json
