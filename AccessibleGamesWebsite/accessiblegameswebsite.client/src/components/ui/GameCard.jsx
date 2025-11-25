@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import { FaStar } from 'react-icons/fa';
+import { BiHeart, BiSolidHeart} from 'react-icons/bi';
 
 export async function populateGameData() {
     try {
@@ -59,7 +60,7 @@ function formatDateIfPossible(value) {
     }
 }
 
-export default function GameCard({ game }) {
+export default function GameCard({ game, isFavourite = false, onToggleFavourite }) {
     if (!game) return null;
 
     const id = game.gameId ?? game.id;
@@ -71,13 +72,26 @@ export default function GameCard({ game }) {
 
     const releaseRaw = game.releaseDate ?? game.released ?? game.release ?? null;
     const releaseText = formatDateIfPossible(releaseRaw);
-
+    
     return (
         <article
-            className="bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col"
+            className="relative bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col"
             role="article"
             aria-labelledby={`game-title-${id}`}
         >
+            {onToggleFavourite && (
+                <button
+                    onClick={() => onToggleFavourite(id)}
+                    className="absolute top-2 right-2 z-10 p-1 rounded-full bg-black/40 hover:bg-black/60 transition"
+                >
+                    {isFavourite ? (
+                        <BiSolidHeart size={22} className="text-red-500" />
+                    ) : (
+                        <BiHeart size={22} className="text-white" />
+                    )}
+                </button>
+            )}
+            
             <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
                 {thumbnail ? (
                     <img

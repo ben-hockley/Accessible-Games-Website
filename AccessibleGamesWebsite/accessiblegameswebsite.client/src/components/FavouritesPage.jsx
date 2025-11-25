@@ -1,38 +1,32 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BiHeart } from 'react-icons/bi';
 import { useAuth } from "@/components/AuthenticationProvider.jsx";
-import GameCard from './ui/GameCard.jsx';
+import GameCard, { populateGameData } from './ui/GameCard.jsx';
+import { useFavourites } from "@/hooks/useFavourites.js";
 
 function FavouritesPage() {
-    const [favourites, setFavourites] = useState([]);
     const { token, isLoggedIn } = useAuth();
+    const { favourites, handleToggleFavourite } = useFavourites([], token, isLoggedIn);
+    const [games, setGames] = useState([]);
 
+    // Fetch all games on mount
     useEffect(() => {
-        if (!isLoggedIn) return;
-
-        const fetchFavourites = async () => {
-            try {
-                const response = await fetch('http://localhost:5290/api/favourites', {
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                });
-
-                if (!response.ok) throw new Error('Network response was not ok');
-
-                const data = await response.json();
-                setFavourites(Array.isArray(data) ? data : []);
-            } catch (err) {
-                console.error("Error fetching favourites:", err);
-            }
-        };
-
-        fetchFavourites();
-    }, [isLoggedIn, token]);
+        let mounted = true;
+        (async () => {
+            const data = await populateGameData();
+            if (mounted) setGames(data);
+        })();
+        return () => { mounted = false; };
+    }, []);
 
     if (!isLoggedIn) {
         return <p className="p-4">Please log in to see your favourite games.</p>;
     }
+
+    // Filter games to only favourites
+    const favouriteGames = games.filter(game =>
+        favourites.some(f => f.gameId === game.gameId)
+    );
 
     return (
         <div className="FavouritesPage pt-20 px-4 min-h-screen text-left">
@@ -45,11 +39,17 @@ function FavouritesPage() {
                 You have {favourites.length} favourite games
             </p>
 
-            {/* Use same grid styling as the Games list */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-                {favourites.map(fav => (
-                    <GameCard key={fav.favouriteId} game={fav.game} />
-                ))}
+                {favouriteGames.length > 0 ? favouriteGames.map((game, idx) => (
+                    <GameCard
+                        key={game?.gameId ?? idx}
+                        game={game}
+                        isFavourite={true} // All here are favourites
+                        onToggleFavourite={handleToggleFavourite}
+                    />
+                )) : (
+                    <p className="text-gray-400">No favourite games found.</p>
+                )}
             </div>
         </div>
     );

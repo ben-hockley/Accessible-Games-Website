@@ -45,7 +45,24 @@ public static class FavouritesEndpoints
 
             return Results.Created($"/api/favourites/{favourite.FavouriteId}", favourite);
         });
+        
+        group.MapDelete("/{gameId:int}", async (int gameId, AccessibleGamesWebsiteContext dbContext, HttpContext httpContext) =>
+        {
+            var userId = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Results.Unauthorized();
 
+            var favourite = await dbContext.Favourites
+                .FirstOrDefaultAsync(f => f.UserId == userId && f.GameId == gameId);
+
+            if (favourite == null)
+                return Results.NotFound();
+
+            dbContext.Favourites.Remove(favourite);
+            await dbContext.SaveChangesAsync();
+
+            return Results.NoContent();
+        });
         
         return group;
 
