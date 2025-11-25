@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { LuPalette, LuMoon } from "react-icons/lu";
+import { CiMicrophoneOn, CiMicrophoneOff } from "react-icons/ci";
 
-export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
+
+export default function SettingsPanel({ isOpen, onClose, dark, setDark, micEnabled, setMicEnabled }) {
     const [colorBlind, setColorBlind] = useState("none");
 
     // compute classes from the dark prop
@@ -121,6 +123,45 @@ export default function SettingsPanel({ isOpen, onClose, dark, setDark }) {
                             Selected: {colorBlind}
                         </div>
                     </div>
+
+
+                    {/* VOICE ASSISTANT */}
+
+                    <div className={`flex justify-between items-start p-3 rounded-md border ${borderClass}`}>
+                        <div className="min-w-0">
+                            <div className="flex items-center">
+                                {micEnabled ? (
+                                <CiMicrophoneOn className={`mr-2 ${iconText}`} size={20} />
+                                ) : (
+                                <CiMicrophoneOff className={`mr-2 ${iconText}`} size={20} />
+                                )}
+
+                                <span className={`text-sm font-medium ${headingText}`}>
+                                    Microphone Access
+                                </span>
+                            </div>
+                            <p className ={`mt-1 text-xs ${smallText}`}>
+                                Enable or disable microphone access for voice commands
+                            </p>
+                        </div>
+
+                        <button type="button"
+                            onClick={() => setMicEnabled(v => !v)}
+                            aria-pressed={micEnabled}
+                            aria-label="Toggle microphone access"
+                            className={`relative inline-flex h-6 w-11 rounded-full transition-colors ${
+                                micEnabled ? "bg-indigo-600" : "bg-gray-300"
+                            } focus:outline-none focus:ring-2 focus:ring-indigo-500`}>
+                          <span
+                              className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                                  micEnabled ? "translate-x-5" : "translate-x-0"
+                              }`}
+                          /> 
+                        </button>
+                    </div>
+
+
+
                 </div>
             </div>
         </>
