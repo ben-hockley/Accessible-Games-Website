@@ -1,0 +1,150 @@
+﻿// javascript
+import React, { useState, useEffect, useRef } from 'react';
+import GameCard, { populateGameData } from './ui/GameCard';
+import { FaMicrophone } from "react-icons/fa";
+import { CiSearch } from "react-icons/ci";
+import { IoIosArrowUp } from "react-icons/io";
+import { IoIosArrowDown } from "react-icons/io";
+
+function BrowseGames({ initialGames = [] }) {
+    const [games, setGames] = useState(initialGames);
+    const [accessOpen, setAccessOpen] = useState(true);
+    const [genresOpen, setGenresOpen] = useState(true);
+    const loggedRef = useRef(false);
+
+    useEffect(() => {
+        let mounted = true;
+        (async () => {
+            const data = await populateGameData();
+            if (mounted) setGames(data.length ? data : initialGames);
+            if (!loggedRef.current) {
+                console.log(data);
+                loggedRef.current = true;
+            }
+        })();
+        return () => { mounted = false; };
+    }, []); // run once on mount
+
+    const accessibilityOptions = [
+        { id: 1, label: 'Hearing Impairment' },
+        { id: 2, label: 'Dexterity Impairment' },
+        { id: 3, label: 'Visual Impairment' },
+        { id: 4, label: 'Cognitive Impairment' },
+        { id: 5, label: 'Speech Impairment' }
+    ];
+
+    const genres = [
+        'Action', 'Adventure', 'Arcade', 'Card', 'Casual', 'Educational',
+        'Exploration', 'Memory', 'Music', 'Puzzle', 'Racing', 'Rhythm',
+        'Simulation', 'Story', 'Strategy', 'Turn\\-Based', 'Word'
+    ];
+
+    return (
+        <div className="BrowseBody pt-20 mx-0 px-0 min-h-screen overflow-x-hidden">
+            <p className="text-2xl font-semibold mb-2">Discover Accessible Mobile Games</p>
+            <p className="text-gray-400 mb-4">Find mobile games designed with accessibility in mind. Filter by your needs and discover <br/>games that work for you.</p>
+
+            <div className="flex flex-col md:flex-row items-start justify-start w-full gap-6">
+                <aside className="FiltersBox flex-none w-full md:w-[280px] min-w-[220px] sticky top-20 left-0 bg-gray-800 text-white backdrop-blur-sm border border-white/10 p-4 rounded-lg shadow-sm">
+                    <h3 className="text-white font-semibold mb-3 text-left text-xl">Filters</h3>
+
+                    <div className="flex items-center justify-between mb-2">
+                        <h4 className="text-white font-semibold">Accessibility Features</h4>
+                        <button type="button" onClick={() => setAccessOpen(prev => !prev)} aria-expanded={accessOpen} aria-controls="accessibility-section" className="p-1 rounded hover:bg-gray-700">
+                            {accessOpen ? (
+                                <IoIosArrowUp className="h-4 w-4 text-gray-300 transition-transform duration-200" aria-hidden="true" />
+                            ) : (
+                                <IoIosArrowDown className="h-4 w-4 text-gray-300 transition-transform duration-200" aria-hidden="true" />
+                            )}
+                        </button>
+                    </div>
+
+                    <div id="accessibility-section" className={`${accessOpen ? 'block' : 'hidden'} mb-4 space-y-2`}>
+                        {accessibilityOptions.map(opt => (
+                            <label key={opt.id} className="flex items-center">
+                                <input
+                                    type="checkbox"
+                                    value={opt.id}
+                                    className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
+                                />
+                                <span className="text-base sm:text-lg text-gray-300 leading-snug">
+                                    {opt.label}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+
+                    <div className="flex items-center justify-between mb-2">
+                        <h4 className="text-white font-semibold">Genres</h4>
+                        <button type="button" onClick={() => setGenresOpen(prev => !prev)} aria-expanded={genresOpen} aria-controls="genres-section" className="p-1 rounded hover:bg-gray-700"
+                        >
+                            {genresOpen ? (
+                                <IoIosArrowUp className="h-4 w-4 text-gray-300 transition-transform duration-200" aria-hidden="true" />
+                            ) : (
+                                <IoIosArrowDown className="h-4 w-4 text-gray-300 transition-transform duration-200" aria-hidden="true" />
+                            )}
+                        </button>
+                    </div>
+
+                    <div id="genres-section" className={`${genresOpen ? 'block' : 'hidden'} mb-4 space-y-2`}>
+                        {genres.map((genre, idx) => (
+                            <label key={`${genre}-${idx}`} className="flex items-center">
+                                <input
+                                    type="checkbox"
+                                    value={genre}
+                                    className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
+                                />
+                                <span className="text-base sm:text-lg text-gray-300 leading-snug">
+                                    {genre}
+                                </span>
+                            </label>
+                        ))}
+                    </div>
+                </aside>
+
+                <main className="w-full md:flex-1 flex flex-col items-stretch">
+                    <div className="w-full flex items-center justify-between gap-4 mb-6">
+                        <div className="SearchBarMicButton flex-1 bg-white/70 dark:bg-white/10 backdrop-blur-sm border border-white/20 dark:border-white/5 py-2 px-3 rounded-full shadow-sm flex items-center">
+                            <CiSearch className="text-gray-400 dark:text-gray-300 mr-3" />
+                            <input type="text" placeholder="Search Games..." aria-label="Search games" className="flex-1 bg-transparent text-sm text-gray-800 dark:text-white placeholder-gray-400 outline-none px-2 py-1"/>
+                            <button className="ml-2 p-1.5 rounded-full bg-white/20 hover:bg-white/30 dark:bg-gray-700 dark:hover:bg-gray-600 flex items-center justify-center">
+                                <FaMicrophone />
+                            </button>
+                        </div>
+
+                        <div className="SortByFilter w-auto bg-gray-800 text-white p-3 rounded-lg flex items-center gap-3">
+                            <label htmlFor="sort-select" className="sr-only">Sort by</label>
+                            <span className="hidden md:inline-block text-sm font-medium">Sort</span>
+                            <select
+                                id="sort-select"
+                                defaultValue="az"
+                                className="ml-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm py-1 px-2 focus:outline-none"
+                                aria-label="Sort games"
+                            >
+                                <option value="az" className="text-black">A - Z</option>
+                                <option value="za" className="text-black">Z - A</option>
+                                <option value="rating-desc" className="text-black">Highest rating</option>
+                                <option value="rating-asc" className="text-black">Lowest rating</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <section className="w-full">
+                        <h2 className="text-xl font-semibold mb-4">Results</h2>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {Array.isArray(games) && games.length > 0
+                                ? games.map((game, idx) => (
+                                    <GameCard key={game?.gameId ?? game?.id ?? idx} game={game} />
+                                ))
+                                : <p className="text-gray-400">No games found.</p>
+                            }
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    );
+}
+
+export default BrowseGames;
