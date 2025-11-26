@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-function AuthCard({ active = 'register', children }) {
+function AuthCard({ children }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-transparent-50">
       <div className="w-full max-w-md bg-white shadow-lg rounded-lg p-8">
