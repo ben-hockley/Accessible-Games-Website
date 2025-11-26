@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useNavigate } from 'react-router-dom';
+import { BiUser, BiUpload, BiStar } from 'react-icons/bi';
 
 export default function ProfilePage() {
   const { user, logout } = useAuth();
@@ -11,12 +12,79 @@ export default function ProfilePage() {
     navigate('/');
   }
 
+  const memberSince = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+
   return (
-    <div className="min-h-screen pt-24 px-4">
-      <h1>Profile Page</h1>
-      <p className="mt-4">Logged in as: {user?.username}</p>
-      <div className="mt-6">
-        <button onClick={handleLogout} className="px-4 py-2 bg-red-600 text-white rounded">Logout</button>
+    <div className="min-h-screen pt-24 px-6 md:px-12 lg:px-24">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-white mb-6">
+          <h1 className="text-2xl font-semibold flex items-center gap-3"><BiUser className="w-6 h-6" /> My Profile</h1>
+          <p className="text-sm text-slate-400">Manage your profile information and preferences</p>
+        </div>
+
+        <div className="bg-slate-900 border border-slate-700 rounded-xl p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Left column: avatar + upload */}
+            <div className="flex flex-col items-start gap-4">
+              <div className="w-28 h-28 rounded-full bg-slate-800 flex items-center justify-center text-3xl text-white">
+                {user?.username ? user.username.charAt(0).toUpperCase() : 'B'}
+              </div>
+
+              <button className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white hover:bg-slate-800/90">
+                <BiUpload className="w-4 h-4" />
+                Upload Picture
+              </button>
+
+              <div className="text-xs text-slate-400">Recommended: Square image, at least 200x200 pixels</div>
+            </div>
+
+            {/* Right column: details */}
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-between items-start">
+                <div className="w-1/2">
+                  <div className="text-xs text-slate-400">Username</div>
+                  <input type="text" value={user?.username ?? ''} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                </div>
+
+                <div className="w-1/2 text-right">
+                  <div className="text-xs text-slate-400">Email</div>
+                  <input type="text" value={user?.email ?? ''} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                </div>
+              </div>
+
+              <div className="flex gap-6">
+                <div>
+                  <div className="text-xs text-slate-400">Member Since</div>
+                  <div className="mt-1 text-white">{memberSince}</div>
+                </div>
+
+                <div>
+                  <div className="text-xs text-slate-400">Total Reviews</div>
+                  <div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> 0 reviews</div>
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <button className="text-sm text-sky-400">Edit</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <div className="flex items-center justify-between">
+              <div className="text-sm font-semibold text-white">About Me</div>
+              <button className="text-sm text-sky-400">Edit</button>
+            </div>
+
+            <div className="mt-3 bg-slate-800 rounded-md p-4 text-slate-300 min-h-[120px]">
+              No description yet. Click Edit to add one.
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-5xl mx-auto mt-6 flex justify-end">
+          <button onClick={handleLogout} className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Logout</button>
+        </div>
       </div>
     </div>
   );
