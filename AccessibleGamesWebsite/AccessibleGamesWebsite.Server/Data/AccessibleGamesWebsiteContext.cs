@@ -25,6 +25,13 @@ public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
         // Must call the base method to ensure Identity tables are created
         base.OnModelCreating(modelBuilder);
 
+        // one-to-many relationship between ApplicationUser and Review
+        modelBuilder.Entity<Review>()
+            .HasOne(r => r.User)
+            .WithMany(u => u.Reviews)
+            .HasForeignKey(r => r.UserId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Category>().HasData(
             new Category { CategoryId = 1, CategoryTitle = "Action" },

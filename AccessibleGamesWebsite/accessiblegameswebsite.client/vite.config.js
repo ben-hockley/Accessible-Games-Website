@@ -55,6 +55,10 @@ export default defineConfig({
             '^/pingAuthentication': {
                 target,
                 secure: false
+            },
+            '^/api/reviews': {
+                target,
+                secure: false
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '60952'),

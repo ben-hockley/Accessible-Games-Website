@@ -13,6 +13,7 @@ import UseDarkMode from './hooks/useDarkMode';
 import PrivacyPolicyPage from './components/PrivacyPage';
 import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
+import SandboxPage from './components/SandboxPage';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
@@ -67,6 +68,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
           <Route path="/favourites" element={<FavouritesPage />} />
+          <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
         </Routes>
 
         <Footer dark={dark} />

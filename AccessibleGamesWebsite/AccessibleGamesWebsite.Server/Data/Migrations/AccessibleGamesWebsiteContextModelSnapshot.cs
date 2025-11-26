@@ -582,7 +582,7 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Review", b =>
                 {
                     b.HasOne("AccessibleGamesWebsite.Server.Entities.ApplicationUser", "User")
-                        .WithMany()
+                        .WithMany("Reviews")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -639,6 +639,11 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.ApplicationUser", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }
