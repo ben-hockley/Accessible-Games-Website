@@ -31,38 +31,6 @@ Content-Type: application/json
 ### DELETE a game by ID.
 DELETE http://localhost:5290/api/games/11
 
-// Reviews Endpoints
-
-### GET all reviews.
-GET http://localhost:5290/api/reviews
-
-### GET a review by ID.
-GET http://localhost:5290/api/reviews/1
-### POST a new review.
-POST http://localhost:5290/api/reviews
-Content-Type: application/json
-
-{
-  "reviewdate": "2024-10-01",
-  "rating": 2,
-  "description": "I was dissapointed with this game!",
-  "userId": 1,
-  "gameId": 1
-}
-### PUT to update an existing review.
-PUT http://localhost:5290/api/reviews/1
-Content-Type: application/json
-
-{
-  "reviewdate": "2024-10-05",
-  "rating": 4,
-  "description": "Great game but could improve in some areas.",
-  "userId": 1,
-  "gameId": 1
-}
-### DELETE a review by ID.
-DELETE http://localhost:5290/api/reviews/1
-
 // Users Endpoints
 ### GET all users.
 GET http://localhost:5290/api/users
@@ -90,23 +58,78 @@ Content-Type: application/json
   "Password": "Password123!"
 }
 
-### Get User Logged in
-GET http://localhost:5290/me
 
-###
-POST http://localhost:5290/logout
+// Reviews Endpoints
+
+### Create a new review for a game. 
+// Create a new review for a game. (Must use a valid JWT token in the Authorization header)
+// Log in a user with the request above and copy the token from the response.
+// Then use that token in the Authorization header below.
+POST http://localhost:5290/api/reviews
+Content-Type: application/json
+Authorization: Bearer <Replace this with JWT token from login response here>
+{
+  "reviewDate": "2025-11-25",
+  "gameId": 1,
+  "rating": 5,
+  "description": "This game is fantastic and very accessible!"
+}
+
+### Get all reviews from logged in user
+// Create a new review for a game. (Must use a valid JWT token in the Authorization header)
+// Log in a user with the request above and copy the token from the response.
+// Then use that token in the Authorization header below.
+GET http://localhost:5290/api/reviews/user
+Content-Type: application/json
+Authorization: Bearer <Replace this with JWT token from login response here>
 
 
-### PUT to update an existing user.
-PUT http://localhost:5290/api/users/2
+### Get reviews for a specific game
+GET http://localhost:5290/api/reviews/game/1
+
+### DELETE a user by ID.
+DELETE http://localhost:5290/api/users/1
+
+### POST to register a new test user.
+POST http://localhost:5290/register
 Content-Type: application/json
 
 {
-  "firstName": "Alice",
-  "lastName": "Johnson",
-  "username": "alicejohnson",
-  "password": "newsecurepassword",
-  "email": "alice.johnson@example.com"
+  "username": "testuser",
+  "email": "testuser@example.com",
+  "password": "Password123!"
 }
-### DELETE a user by ID.
-DELETE http://localhost:5290/api/users/1
+
+### POST a new game.
+POST http://localhost:5290/api/games
+Content-Type: application/json
+
+{
+  "gameName": "Fun Accessible Game",
+  "description": "A fun game that everyone can enjoy.",
+  "releaseDate": "2024-10-20",
+  "accessibilitiesIds": 1,
+  "categoryId": 2
+}
+
+### Log in test user
+POST http://localhost:5290/login
+Content-Type: application/json
+
+{
+"email": "testuser@example.com",
+"Password": "Password123!"
+}
+
+### Favourite a game
+POST http://localhost:5290/api/favourites
+Content-Type: application/json
+// Replace the below token with the actual token received from the login response
+Authorization: Bearer CfDJ8McInNbTOZBJqMULWYUxY_d9bID1nan-6yKM9f82JZ4c1cYuxOzk_TPtIgvESbwSh5kR4aQiQkQycbECgWhU6QdkwRJ79DCuXLkHmTc82mYbDKyPZHKVv5V6dUrFgFl4xnaQMJGYc8nWT6Xcq-jpA8JMLJ85PvL9JyQ5ZzVIPb52KmAK5vb0P6XQ-3ju9s4Zo-L6fBwyCZu7br68ws4k148n7GoY6g3PlBQLVYb8_RpN8h49zNCXcLqNrETw6hI_QJhdX_FNsdBb_nW4T_-FAqhgxbAHE6xUQYdNIFXCcC6Qp4rVT7W0o7WEOgBhNfCsHHM5LcjfiXDCQGWx5flKEh-U9j1JpFeIiqlSPziv_HHuHeLnuQv131YKWmDmKZSQo24QRTk6ivuhlLK274-_CnhVNybvshe7tanGtI17yn1JNT3q_7O7U6y66eU8YE4UBB6pSJhfWzGQkUCSrZbf3cOgqhW-vQEI1czklo_NVFRLJTB5mCPFAd016dgMlUcm-WYLoMu9iTJc-a7khpgfMWF5pLwGmRp0FDnmXyvHV8nXaZWoSF6-O8clUijkeqFUtqLxtGdDfAxncarsOVbBXpiZx1lYUDWljGnBqVC387HYMLRaoVsMWYSKJK1fJlqdjovSzJk575IyLUlzkbQmxlWu2Lk4Q_d0SBpMuMcfxAI_Cj9zYFMx4KSi2qSnq0dz8s5DXKSl1t80wP2aZdFQZTE
+
+
+{
+  "gameId": 1
+}
+
+### Unfavourite a game
