@@ -1,6 +1,7 @@
+import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import Login from './Login';
+import Login from '../../src/components/Login.jsx';
 
 describe('Login component', () => {
   test('renders email, password and login button and accepts input', () => {
