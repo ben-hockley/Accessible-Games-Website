@@ -21,14 +21,22 @@ import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
 import VoiceHelpButton from './components/ui/VoiceHelpButton.jsx';
 import FavouritesPage from "@/components/FavouritesPage.jsx";
+import VoiceHelp from './components/VoiceHelp.jsx';
 
 function App() {
 
   // turning the microphone on/off
   const [micEnabled, setMicEnabled] = useState(true);
 
+  // voice help modal
+  const [showVoiceHelp, setShowVoiceHelp] = useState(false);
+  const [helpTab, setHelpTab] = useState("navigation");
+
   // voice assistant hook
-  const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant(micEnabled);
+  const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant(micEnabled, {
+    setShowVoiceHelp,
+    setHelpTab
+  });
 
   // redirect mapping
   const urls = {
@@ -72,7 +80,15 @@ function App() {
         <Footer dark={dark} />
 
         {/* UI Components for Voice Assistant */}
-        <VoiceHelpButton />
+        <VoiceHelpButton setShowVoiceHelp={setShowVoiceHelp} />
+        
+        {showVoiceHelp && (
+          <VoiceHelp
+            onClose={() => setShowVoiceHelp(false)}
+            tab={helpTab}
+            setTab={setHelpTab}
+          />
+        )}
         <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""}/>
         <VoiceStatus isAwake={isAwake} />
 

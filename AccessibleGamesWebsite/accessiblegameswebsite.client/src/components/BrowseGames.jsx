@@ -9,7 +9,6 @@ import { IoIosArrowUp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import LoginModal from "@/components/LoginModal.jsx";
 import useVoiceAssistant from '../hooks/useVoiceAssistant';
-
 function BrowseGames({ initialGames = [], dark }) {
     const { token, isLoggedIn } = useAuth();
     const loggedRef = useRef(false);
@@ -20,6 +19,8 @@ function BrowseGames({ initialGames = [], dark }) {
     const [accessOpen, setAccessOpen] = useState(true);
     const [genresOpen, setGenresOpen] = useState(true);
     const [showLoginModal, setShowLoginModal] = useState(false);
+
+
 
     const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
     const [selectedGenres, setSelectedGenres] = useState([]);

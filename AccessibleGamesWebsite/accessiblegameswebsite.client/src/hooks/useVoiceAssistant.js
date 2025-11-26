@@ -1,7 +1,15 @@
 import { useState, useEffect } from "react";
 import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
 
-export default function useVoiceAssistant(micEnabled, { setSelectedGenres, setSelectedAccessibilities, genreMap, accessibilityMap } = {}) {
+export default function useVoiceAssistant(micEnabled, { 
+  setSelectedGenres,
+  setSelectedAccessibilities,
+  genreMap,
+  accessibilityMap,
+  setShowVoiceHelp,
+  setHelpTab
+ } = {}
+) {
 
   const [redirectUrl, setRedirectUrl] = useState("");
   const [isAwake, setIsAwake] = useState(false);
@@ -61,18 +69,67 @@ export default function useVoiceAssistant(micEnabled, { setSelectedGenres, setSe
       }
     },
 
+    // show voice help modal
+    {
+      command: ["help", "voice commands", "help me", "show voice commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("help");
+        setDisplayTranscript("Opening voice commands");
+        resetTranscript();
+      }
+    },
+
+    // close voice help modal
+    {
+      command: ["close help", "close voice help", "close voice commands", "exit help"],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        setShowVoiceHelp?.(false);
+        setDisplayTranscript("Closing voice help");
+        resetTranscript();
+      }
+    },
+
+    // show navigation commands
+    {
+      command: ["navigation commands", "show navigation commands", "open navigation commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("navigation");
+        setDisplayTranscript("Opening navigation commands");
+        resetTranscript();
+      }
+    },
+
+    // show filtering commands
+    {
+      command: ["filtering commands", "show filtering commands", "open filtering commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("filtering");
+        setDisplayTranscript("Opening filtering commands");
+        resetTranscript();
+      }
+    },
+
+    // show accessibility commands
+    {
+      command: ["accessibility commands", "show accessibility commands", "open accessibility commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("accessibility");
+        setDisplayTranscript("Opening accessibility commands");
+        resetTranscript();
+      }
+    },
+
     // filtering commands
     {
       command: [
         "filter *",
         "filter by *",
-        "show *",
-        "show me *",
-        "set genre to *",
-        "add *",
-        "add filter *",
         "select * filter",
-        "filter games with *",
       ],
       callback: (phrase) => {
         const cleaned = phrase.toLowerCase().trim();

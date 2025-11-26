@@ -1,111 +1,135 @@
 import React from "react";
 import { FiX } from "react-icons/fi";
 
-export default function VoiceHelp({ onClose }) {
+export default function VoiceHelp({ onClose, tab, setTab }) {
 
-  const overlayStyle = {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    width: "100vw",
-    height: "100vh",
-    backgroundColor: "rgba(0,0,0,0.6)",
-    zIndex: 30000,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center"
-  };
+  const tabs = [
+    { id: "help", label: "Help" },
+    { id: "navigation", label: "Navigation" },
+    { id: "filtering", label: "Category filtering" },
+    
+  ];
 
-  const modalStyle = {
-    width: "90%",
-    maxWidth: "600px",
-    backgroundColor: "#0f172a",
-    borderRadius: "12px",
-    padding: "25px",
-    color: "white",
-    boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-    maxHeight: "80vh",
-    overflowY: "auto"
-  };
+  const TabHeader = () => (
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: `repeat(${tabs.length}, auto)`,
+      gap: "10px",
+      marginBottom: "20px"
+    }}>
+      {tabs.map(t => (
+        <button
+          key={t.id}
+          onClick={() => setTab(t.id)}
+          style={{
+            padding: "8px 14px",
+            borderRadius: "8px",
+            border: "none",
+            cursor: "pointer",
+            backgroundColor: tab === t.id ? "#334155" : "#1e293b",
+            color: "white",
+            fontWeight: tab === t.id ? "600" : "400"
+          }}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
 
-  const headerStyle = {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: "15px"
-  };
+  const Card = ({ children }) => (
+    <div style={{
+      backgroundColor: "#1e293b",
+      padding: "12px 15px",
+      borderRadius: "10px",
+      marginBottom: "10px",
+      fontSize: "15px"
+    }}>
+      {children}
+    </div>
+  );
 
-  const commandCardStyle = {
-    backgroundColor: "#1e293b",
-    padding: "12px 15px",
-    borderRadius: "10px",
-    marginBottom: "12px",
-    fontSize: "15px"
-  };
 
-  const titleStyle = {
-    fontSize: "22px",
-    fontWeight: "600",
-    marginBottom: "10px"
-  };
+  const renderContent = () => {
+    switch (tab) {
 
-  const subtitleStyle = {
-    fontSize: "15px",
-    color: "#cbd5e1",
-    marginBottom: "20px"
+      case "help":
+        return (
+          <>
+          <Card><strong>"Wake up"</strong> — Activate assistant</Card>
+          <Card><strong>"Show navigation commands"</strong></Card>
+          <Card><strong>"Show filtering commands"</strong></Card>
+          <Card><strong>"Close Help"</strong>- closes this help modal</Card>
+          </>
+        );
+
+      case "navigation":
+        return (
+          <>
+          <Card><strong>"Scroll up / down"</strong> — Scroll page</Card>
+          <Card><strong>"Go to [page] "</strong> - go to a specific page</Card>
+          <Card><strong>"Open [page]"</strong> - opens a specific page </Card>
+          <Card><strong>"Navigate to [page]"</strong> - navigates to a specific page</Card>
+          <Card><strong>"Take me to [page]"</strong> - takes you to a specific page</Card>
+          </>
+        );
+
+      case "filtering":
+        return (
+          <>
+          <Card><strong>"Filter [category]"</strong></Card>
+          <Card><strong>"Filter by [category]"</strong></Card>
+          <Card><strong>"Select [category] filter"</strong></Card>
+          <Card><strong>"Clear the [category] filter"</strong>- clears one filter</Card>
+          <Card><strong>"Clear all filters"</strong>- clears all filters</Card>
+          </>
+        );
+
+      default:
+      return null;
+    }
   };
 
   return (
-    <div style={overlayStyle} onClick={onClose}>
-      <div style={modalStyle} onClick={(e) => e.stopPropagation()}>
-
-        <div style={headerStyle}>
-          <h2 style={titleStyle}>Voice Commands</h2>
+    <div style={{
+      position: "fixed",
+      top: 0, left: 0,
+      width: "100vw",
+      height: "100vh",
+      backgroundColor: "rgba(0,0,0,0.6)",
+      zIndex: 30000,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center"
+    }} onClick={onClose}>
+      
+      <div style={{
+        width: "90%",
+        maxWidth: "600px",
+        backgroundColor: "#0f172a",
+        borderRadius: "12px",
+        padding: "25px",
+        color: "white",
+        boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
+        maxHeight: "80vh",
+        overflowY: "auto"
+      }} onClick={(e) => e.stopPropagation()}>
+        
+        <div style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "15px"
+        }}>
+          <h2 style={{ fontSize: "22px", fontWeight: "600" }}>Voice Commands</h2>
           <FiX size={28} onClick={onClose} style={{ cursor: "pointer" }} />
         </div>
 
-        <p style={subtitleStyle}>
-          Say any of the commands below after waking the voice assistant.
-        </p>
+        <TabHeader />
 
-        {/* List of commands */}
-        <div style={commandCardStyle}>
-          <strong>“Wake up” / “Hello” / “Hi”</strong> — Activate the assistant
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open home” / “Go to home”</strong> — Navigate to home page
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open login” / “Go to login”</strong> — Navigate to login
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open register” / “Go to register”</strong> — Navigate to registration
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open privacy policy”</strong> — View privacy policy
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open contact us”</strong> — View contact page
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Open accessibility statement”</strong> — View accessibility page
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Scroll up”</strong> — Scroll the page upward
-        </div>
-
-        <div style={commandCardStyle}>
-          <strong>“Scroll down”</strong> — Scroll the page downward
-        </div>
-
+        {renderContent()}
       </div>
+
     </div>
   );
 }

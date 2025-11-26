@@ -34,7 +34,7 @@ function Home() {
       <div className="text-center space-y-2 mb-15">
         <h2 className="text-3xl sm:text-4xl">Built for Accessibility</h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          Appcessible is designed from the ground up to be fully accessible through multiple input methods and clear visual feedback.
+          AccessiPlay is designed from the ground up to be fully accessible through multiple input methods and clear visual feedback.
         </p>
       </div>
 
@@ -46,7 +46,8 @@ function Home() {
               </div>
               <CardTitle className="">Voice Commands</CardTitle>
               <CardDescription>
-                Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free.
+                Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free. 
+                Say "Wake up" and then "help me" to get started.
               </CardDescription>
           </CardHeader>
         </Card>
@@ -118,7 +119,7 @@ function Home() {
         <div className="text-center space-y-2 mb-15">
           <h2 className="text-3xl sm:text-4xl">How It Works</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Getting started with Appcessible is easy. Follow these simple steps to find your next favorite accessible game.
+            Getting started with AccessiPlay is easy. Follow these simple steps to find your next favorite accessible game.
           </p>
         </div>
 
