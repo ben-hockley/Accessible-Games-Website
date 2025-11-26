@@ -210,8 +210,8 @@ function BrowseGames({ initialGames = [], dark }) {
                     <section className="w-full">
                         <h2 className="text-xl font-semibold mb-4">Results</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {Array.isArray(games) && games.length > 0 ? 
-                                games.map((game, idx) => (
+                            {Array.isArray(filteredGames) && filteredGames.length > 0 ? 
+                                filteredGames.map((game, idx) => (
                                     <GameCard
                                         key={game?.gameId ?? idx}
                                         game={game}
