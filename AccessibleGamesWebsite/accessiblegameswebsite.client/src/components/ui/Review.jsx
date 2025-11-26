@@ -1,6 +1,6 @@
 import { FaStar, FaRegStar } from "react-icons/fa";
 
-function Review({ review, dark }) {
+function GameReview({ review, dark }) {
     const { username, reviewDate, rating, description } = review;
 
     // compute classes from the dark prop
@@ -28,4 +28,4 @@ function Review({ review, dark }) {
   );
 }
 
-export default Review;
+export default GameReview;
