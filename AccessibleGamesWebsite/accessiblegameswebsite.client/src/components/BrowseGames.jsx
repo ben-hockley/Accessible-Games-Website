@@ -8,6 +8,7 @@ import { CiSearch } from "react-icons/ci";
 import { IoIosArrowUp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import LoginModal from "@/components/LoginModal.jsx";
+import useVoiceAssistant from '../hooks/useVoiceAssistant';
 
 function BrowseGames({ initialGames = [], dark }) {
     const { token, isLoggedIn } = useAuth();
@@ -22,7 +23,6 @@ function BrowseGames({ initialGames = [], dark }) {
 
     const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
     const [selectedGenres, setSelectedGenres] = useState([]);
-
 
     const onToggleFavourite = (gameId) => {
         if (!isLoggedIn) {
@@ -101,6 +101,24 @@ function BrowseGames({ initialGames = [], dark }) {
         { id: 15, label: 'Word' }
     ];
 
+
+    const genreMap = Object.fromEntries(
+        genres.map(genre => [genre.label.toLowerCase(), genre.id])
+    );
+
+    const accessibilityMap = Object.fromEntries(
+        accessibilityOptions.map(opt => [opt.label.toLowerCase(), opt.id])
+    );
+
+    useVoiceAssistant(true, {
+        setSelectedAccessibilities,
+        setSelectedGenres,
+        genreMap,
+        accessibilityMap,
+    });
+
+
+
     const filteredGames = games.filter(game => {
         const gameAccess = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
 
@@ -139,6 +157,7 @@ function BrowseGames({ initialGames = [], dark }) {
                                 <input
                                     type="checkbox"
                                     value={opt.id}
+                                    checked={selectedAccessibilities.includes(opt.id)}
                                     onChange={(e) => {
                                         const id = Number(e.target.value);
                                         setSelectedAccessibilities(prev =>
@@ -171,6 +190,7 @@ function BrowseGames({ initialGames = [], dark }) {
                             <input 
                             type="checkbox"
                             value={genre.id}
+                            checked={selectedGenres.includes(genre.id)}
                             onChange={(e) => {const id = Number(e.target.value);
                                 setSelectedGenres(prev => e.target.checked ? [...prev, id] : prev.filter(x => x !== id)
                     );
@@ -206,6 +226,8 @@ function BrowseGames({ initialGames = [], dark }) {
                             </select>
                         </div>
                     </div>
+
+                    
 
                     <section className="w-full">
                         <h2 className="text-xl font-semibold mb-4">Results</h2>

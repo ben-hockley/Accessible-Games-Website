@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
 
-export default function useVoiceAssistant(micEnabled) {
+export default function useVoiceAssistant(micEnabled, { setSelectedGenres, setSelectedAccessibilities, genreMap, accessibilityMap } = {}) {
 
   const [redirectUrl, setRedirectUrl] = useState("");
   const [isAwake, setIsAwake] = useState(false);
@@ -36,6 +36,8 @@ export default function useVoiceAssistant(micEnabled) {
   }
 
   const commands = [
+
+    // Waking up the voice assistant
     {
       command: ["wake up", "hello", "hi"],
       callback: () => {
@@ -46,6 +48,8 @@ export default function useVoiceAssistant(micEnabled) {
         resetTranscript();
       }
     },
+
+    // page navigation
     {
       command: ["open *", "go to *", "navigate to *", "take me to *"],
       callback: (spokenPage) => {
@@ -56,6 +60,45 @@ export default function useVoiceAssistant(micEnabled) {
         resetTranscript();
       }
     },
+
+    // filtering commands
+    {
+      command: [
+        "filter *",
+        "filter by *",
+        "show *",
+        "show me *",
+        "set genre to *",
+        "add *",
+        "add filter *",
+        "select * filter",
+        "filter games with *",
+      ],
+      callback: (phrase) => {
+        const cleaned = phrase.toLowerCase().trim();
+
+        // genre filters
+        Object.keys(genreMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedGenres?.(prev => [
+              ...new Set([...prev, genreMap[label]])
+            ]);
+          }
+        });
+
+        // accessibility filters
+        Object.keys(accessibilityMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedAccessibilities?.(prev => [
+              ...new Set([...prev, accessibilityMap[label]])
+            ]);
+          }
+        });
+        resetTranscript();
+      }
+    },
+
+    // scroll up
     {
       command: ["scroll up"],
       callback: () => {
@@ -66,6 +109,8 @@ export default function useVoiceAssistant(micEnabled) {
         resetTranscript();
       }
     },
+
+    // scroll down
     {
       command: ["scroll down"],
       callback: () => {
@@ -76,10 +121,12 @@ export default function useVoiceAssistant(micEnabled) {
         resetTranscript();
       }
     }
-  ];
+
+  ]; 
 
   const { transcript, resetTranscript } = useSpeechRecognition({ commands });
 
+ 
   useEffect(() => {
     SpeechRecognition.startListening({ continuous: true });
   }, []);
@@ -91,33 +138,34 @@ export default function useVoiceAssistant(micEnabled) {
         setIsAwake(false);
       }
     }, 1000);
-
     return () => clearInterval(interval);
   }, [isAwake, lastCommandTime]);
-
 
   // Clear display transcript after 2 seconds
   useEffect(() => {
     if (!displayTranscript) return;
     const timeout = setTimeout(() => {
-    clearDisplayTranscript();
+      clearDisplayTranscript();
     }, 2000);
     return () => clearTimeout(timeout);
-    }, [displayTranscript]);
+  }, [displayTranscript]);
 
-    useEffect(() => {
-      if(!displayTranscript) return;
-      resetTranscript();
-    }, [displayTranscript]);
+  
+  useEffect(() => {
+    if (!displayTranscript) return;
+    resetTranscript();
+  }, [displayTranscript]);
 
-    useEffect(() => {
-      if (!micEnabled) {
+  
+  useEffect(() => {
+    if (!micEnabled) {
       SpeechRecognition.stopListening();
       resetTranscript();
       return;
-      }
-      SpeechRecognition.startListening({ continuous: true });
-    }, [micEnabled]);
+    }
+    SpeechRecognition.startListening({ continuous: true });
+  }, [micEnabled]);
+
 
   return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript };
 }
