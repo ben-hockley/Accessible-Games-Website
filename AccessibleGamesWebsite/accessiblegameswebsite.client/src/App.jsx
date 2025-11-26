@@ -16,11 +16,11 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
-import GameCard from './components/ui/GameCard';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
 import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
 import VoiceHelpButton from './components/ui/VoiceHelpButton.jsx';
+import FavouritesPage from "@/components/FavouritesPage.jsx";
 
 function App() {
 
@@ -38,7 +38,7 @@ function App() {
     "privacy policy": "/privacy-policy",
     "contact us": "/contact-us",
     "accessibility statement": "/accessibility-statement",
-    "browse": "/browse"
+    "browse": "/browse", "favourites": "/favourites"
   };
 
   // redirect component
@@ -62,10 +62,11 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/browse" element={<BrowseGames />} />
+          <Route path="/browse" element={<BrowseGames dark={dark} />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+          <Route path="/favourites" element={<FavouritesPage />} />
         </Routes>
 
         <Footer dark={dark} />

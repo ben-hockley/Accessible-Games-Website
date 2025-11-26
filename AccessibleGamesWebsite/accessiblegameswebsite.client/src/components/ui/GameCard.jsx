@@ -1,7 +1,6 @@
-﻿// javascript
-// AccessibleGamesWebsite/accessiblegameswebsite.client/src/components/ui/GameCard.jsx
-import React from 'react';
+﻿import React from 'react';
 import { FaStar } from 'react-icons/fa';
+import { IoHeartDislikeOutline, IoHeart } from "react-icons/io5";
 
 export async function populateGameData() {
     try {
@@ -61,7 +60,7 @@ function formatDateIfPossible(value) {
     }
 }
 
-export default function GameCard({ game, index = 0, imageUrls = null }) {
+export default function GameCard({ game, index = 0, imageUrls = null, isFavourite = false, onToggleFavourite }) {
     if (!game) return null;
 
     const id = game.gameId ?? game.id;
@@ -86,14 +85,27 @@ export default function GameCard({ game, index = 0, imageUrls = null }) {
 
     const releaseRaw = game.releaseDate ?? game.released ?? game.release ?? null;
     const releaseText = formatDateIfPossible(releaseRaw);
-
+    
     return (
         <article
-            className="bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10"
+            className="relative bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10"
             role="article"
             aria-labelledby={`game-title-${id}`}
             style={{ willChange: 'transform, box-shadow' }}
         >
+            {onToggleFavourite && (
+                <button
+                    onClick={() => onToggleFavourite(id)}
+                    className="absolute top-2 right-2 z-10 w-12! h-12! p-0! flex items-center justify-center rounded-full! bg-black/40 hover:bg-black/60 transition"
+                >
+                    {isFavourite ? (
+                        <IoHeart size={22} className="text-red-500" />
+                    ) : (
+                        <IoHeartDislikeOutline size={22} className="text-white" />
+                    )}
+                </button>
+            )}
+            
             <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
                 {imageSource ? (
                     <img

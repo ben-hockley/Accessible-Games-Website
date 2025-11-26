@@ -1,17 +1,33 @@
 ﻿// javascript
 import React, { useState, useEffect, useRef } from 'react';
 import GameCard, { populateGameData } from './ui/GameCard';
+import { useAuth } from "@/components/AuthenticationProvider.jsx";
+import { useFavourites} from "@/hooks/useFavourites.js";
 import { FaMicrophone } from "react-icons/fa";
 import { CiSearch } from "react-icons/ci";
 import { IoIosArrowUp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
+import LoginModal from "@/components/LoginModal.jsx";
 
-function BrowseGames({ initialGames = [] }) {
-    const [games, setGames] = useState(initialGames);
-    const [accessOpen, setAccessOpen] = useState(true);
-    const [genresOpen, setGenresOpen] = useState(true);
+function BrowseGames({ initialGames = [], dark }) {
+    const { token, isLoggedIn } = useAuth();
     const loggedRef = useRef(false);
 
+    const [games, setGames] = useState(initialGames);
+    const { favourites, handleToggleFavourite } = useFavourites([], token, isLoggedIn);
+
+    const [accessOpen, setAccessOpen] = useState(true);
+    const [genresOpen, setGenresOpen] = useState(true);
+    const [showLoginModal, setShowLoginModal] = useState(false);
+
+    const onToggleFavourite = (gameId) => {
+        if (!isLoggedIn) {
+            setShowLoginModal(true);
+            return;
+        }
+        handleToggleFavourite(gameId);
+    };
+    
     useEffect(() => {
         let mounted = true;
         (async () => {
@@ -156,19 +172,24 @@ function BrowseGames({ initialGames = [] }) {
 
                     <section className="w-full">
                         <h2 className="text-xl font-semibold mb-4">Results</h2>
-
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {Array.isArray(games) && games.length > 0
-                                ? games.map((game, idx) => (
+                            {Array.isArray(games) && games.length > 0 ? 
+                                games.map((game, idx) => (
                                     <GameCard
-                                        key={game?.gameId ?? game?.id ?? idx}
+                                        key={game?.gameId ?? idx}
                                         game={game}
                                         imageUrls={game.imageUrls ?? game.imageURLs ?? game.thumbnail ?? null}
+                                        isFavourite={favourites.some(f => f.gameId === game.gameId)}
+                                        onToggleFavourite={onToggleFavourite}
                                     />
-                                ))
-                                : <p className="text-gray-400">No games found.</p>
-                            }
+
+                            )) : (
+                                <p className="text-gray-400">No games found.</p>
+                            )}
                         </div>
+                        <LoginModal show={showLoginModal} 
+                                    onClose={() => setShowLoginModal(false)} 
+                                    dark={dark}/>
                     </section>
                 </main>
             </div>

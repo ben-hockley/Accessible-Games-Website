@@ -1,9 +1,10 @@
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
-import { BiHomeAlt, BiCog, BiUser } from "react-icons/bi";
+import { BiHomeAlt, BiCog, BiUser, BiHeart} from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
+import { NavLink } from 'react-router-dom';
 
 export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
@@ -12,9 +13,10 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const { isLoggedIn, user, logout } = useAuth();
     
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
-    const homeBg = dark ? "bg-white text-black" : "bg-black text-white";
-    const loginBg = dark ? "bg-white text-black" : "bg-black text-white";
-    const iconColor = dark ? "text-black" : "text-white";
+    const activeBg = dark ? "bg-white text-black" : "bg-black text-white";
+    const inactiveBg = dark ? "bg-clear text-white" : "bg-clear text-black";
+    const activeText = dark ? "text-black" : "text-white";
+    const inactiveText = dark ? "text-white" : "text-black";
 
     return (
         <>
@@ -23,20 +25,46 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
             >
                 {/* Left side */}
                 <div className="flex items-center gap-2 ml-[8%] md:ml-[5%]">
-                    <a
-                        href="/browse"
+                    <NavLink
+                        to="/browse"
                         className="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200 md:w-10 md:h-10"
                     >
                         <IoLogoGameControllerB className="text-white text-xl md:text-lg" />
-                    </a>
+                    </NavLink>
 
-                    <a
-                        href="/"
-                        className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${homeBg}`}
+                    <NavLink
+                        to="/"
+                        className={({ isActive }) =>
+                            `flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${
+                                isActive ? activeBg : inactiveBg
+                            }`
+                        }
                     >
-                        <BiHomeAlt className={`text-xl md:text-lg ${iconColor}`} />
-                        <span className={iconColor}>Home</span>
-                    </a>
+                        {({ isActive }) => (
+                            <>
+                                <BiHomeAlt className={`text-xl md:text-lg ${isActive ? activeText : inactiveText}`} />
+                                <span className={`${isActive ? activeText : inactiveText}`}>Home</span>
+                            </>
+                        )}
+                    </NavLink>
+
+                    {isLoggedIn && (
+                        <NavLink
+                            to="/favourites"
+                            className={({ isActive }) =>
+                                `flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${
+                                    isActive ? activeBg : inactiveBg
+                                }`
+                            }
+                        >
+                            {({ isActive }) => (
+                                <>
+                                    <BiHeart className={`text-xl md:text-lg ${isActive ? activeText : inactiveText}`} />
+                                    <span className={`${isActive ? activeText : inactiveText}`}>Favourites</span>
+                                </>
+                            )}
+                        </NavLink>
+                        )}
                 </div>
 
                 {/* Right side */}
@@ -59,18 +87,18 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                 e.preventDefault();
                                 logout();
                             }}
-                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${loginBg}`}
+                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
                         >
-                            <BiUser className={`text-xl md:text-lg ${iconColor}`} />
-                            <span className={iconColor}>{user?.username}</span>
+                            <BiUser className={`text-xl md:text-lg ${activeText}`} />
+                            <span className={activeText}>{user?.username}</span>
                         </a>
                     ) : (
                         <a
                             href="/login"
-                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${loginBg}`}
+                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
                         >
-                            <BiUser className={`text-xl md:text-lg ${iconColor}`} />
-                            <span className={iconColor}>Login</span>
+                            <BiUser className={`text-xl md:text-lg ${activeText}`} />
+                            <span className={activeText}>Login</span>
                         </a>
                     )}
                 </div>

@@ -194,6 +194,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
                     b.HasKey("FavouriteId");
 
+                    b.HasIndex("GameId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("Favourites");
@@ -515,11 +517,19 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Favourite", b =>
                 {
+                    b.HasOne("AccessibleGamesWebsite.Server.Entities.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("AccessibleGamesWebsite.Server.Entities.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
 
                     b.Navigation("User");
                 });
