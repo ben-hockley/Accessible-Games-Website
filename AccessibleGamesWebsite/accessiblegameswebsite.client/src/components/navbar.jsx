@@ -4,13 +4,16 @@ import { useState } from "react";
 import { BiHomeAlt, BiCog, BiUser, BiHeart} from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
     const { isLoggedIn, user, logout } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
     
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
     const activeBg = dark ? "bg-white text-black" : "bg-black text-white";
@@ -81,13 +84,42 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                     </Button>
 
                     {isLoggedIn ? (
-                        <NavLink
-                            to="/profile-page"
-                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
-                        >
-                            <BiUser className={`text-xl md:text-lg ${activeText}`} />
-                            <span className={activeText}>{user?.username}</span>
-                        </NavLink>
+                        <div className="relative">
+                            <button
+                                type="button"
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                onClick={() => setMenuOpen(prev => !prev)}
+                                className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
+                            >
+                                <BiUser className={`text-xl md:text-lg ${activeText}`} />
+                                <span className={activeText}>{user?.username}</span>
+                            </button>
+
+                            {menuOpen && (
+                                <div role="menu" aria-label="My Account" className="absolute right-0 mt-2 w-44 bg-white rounded shadow-lg z-50">
+                                    <NavLink
+                                        to="/profile-page"
+                                        role="menuitem"
+                                        onClick={() => setMenuOpen(false)}
+                                        className="w-full text-left block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100"
+                                    >
+                                        My Profile
+                                    </NavLink>
+                                    <button
+                                        role="menuitem"
+                                        onClick={() => { 
+                                            setMenuOpen(false); 
+                                            logout(); 
+                                            if (location?.pathname === '/profile-page') navigate('/');
+                                        }}
+                                        className="w-full text-left block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100"
+                                    >
+                                        Logout
+                                    </button>
+                                </div>
+                            )}
+                        </div>
                     ) : (
                         <NavLink
                             to="/login"
