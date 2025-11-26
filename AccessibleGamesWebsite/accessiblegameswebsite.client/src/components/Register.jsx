@@ -102,7 +102,7 @@ function Register() {
         </div>
 
           <div>
-          <button type="submit" aria-label="Create account" className="w-full py-2 bg-white text-black rounded-md">Create account</button>
+          <button type="submit" aria-label="Create account" className="w-full text-white px-4 py-2 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200">Create account</button>
         </div>
       </form>
     </AuthCard>
