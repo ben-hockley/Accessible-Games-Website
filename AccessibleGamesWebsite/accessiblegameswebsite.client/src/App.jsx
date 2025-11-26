@@ -10,8 +10,8 @@ import UseDarkMode from './hooks/useDarkMode';
 import PrivacyPolicyPage from './components/PrivacyPage';
 import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import SandboxPage from './components/SandboxPage.jsx';
 
 function App() {
     const [dark, setDark] = UseDarkMode();
@@ -27,6 +27,7 @@ function App() {
                     <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                     <Route path="/contact-us" element={<ContactUsPage />} />
                     <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+                    <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
                 </Routes>
                 <Footer dark={dark} />
             </BrowserRouter>

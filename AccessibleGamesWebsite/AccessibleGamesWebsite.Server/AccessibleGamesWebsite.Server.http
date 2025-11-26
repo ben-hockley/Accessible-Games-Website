@@ -56,8 +56,6 @@ Content-Type: application/json
   "Password": "Password123!"
 }
 
-###
-POST http://localhost:5290/logout
 
 // Reviews Endpoints
 
