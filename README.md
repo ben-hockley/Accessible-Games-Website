@@ -204,7 +204,37 @@ Please allow time for the project to build.
 
 Automated tests for the Project frontend are implemented through the Jest testing Framework.
 
-- Jest tests for the React frontend can be executed by running `npm test` from the `AccessibleGamesWebsite\accessiblegameswebsite.client` directory.
+- Jest tests for the React frontend can be executed by running `npm test` from the `\AccessibleGamesWebsite\accessiblegameswebsite.client` directory.
 
 - Test results are returned to the command line.
+
+Example Output:
+
+```
+> accessiblegameswebsite.client@0.0.0 test
+> jest
+
+ PASS  tests/components/BrowseGames.test.jsx
+ PASS  tests/components/Login.test.jsx
+  ● Console
+
+    console.log
+      Login successful
+
+      at log (src/components/Login.jsx:52:21)
+
+ PASS  tests/components/Register.test.jsx
+
+Test Suites: 3 passed, 3 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        4.42 s
+Ran all test suites.
+
+```
+
+Jest Testing is currently implemented for the following components:
+- Login Form.
+- Registration Form.
+- Browse Games Page.
 
