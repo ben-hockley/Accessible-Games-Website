@@ -200,5 +200,11 @@ Output Example:
 Please allow time for the project to build.
 
 
+## Testing The Project.
 
+Automated tests for the Project frontend are implemented through the Jest testing Framework.
+
+- Jest tests for the React frontend can be executed by running `npm test` from the `AccessibleGamesWebsite\accessiblegameswebsite.client` directory.
+
+- Test results are returned to the command line.
 
