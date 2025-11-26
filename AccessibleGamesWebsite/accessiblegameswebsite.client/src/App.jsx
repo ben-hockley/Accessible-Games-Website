@@ -17,6 +17,7 @@ import SandboxPage from './components/SandboxPage';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
+import ProfilePage from './components/ProfilePage';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
 import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
@@ -68,6 +69,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
           <Route path="/favourites" element={<FavouritesPage />} />
+          <Route path="/profile-page" element={<ProfilePage />} />
           <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
         </Routes>
 

@@ -81,25 +81,21 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                     </Button>
 
                     {isLoggedIn ? (
-                        <a
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                logout();
-                            }}
+                        <NavLink
+                            to="/profile-page"
                             className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
                         >
                             <BiUser className={`text-xl md:text-lg ${activeText}`} />
                             <span className={activeText}>{user?.username}</span>
-                        </a>
+                        </NavLink>
                     ) : (
-                        <a
-                            href="/login"
+                        <NavLink
+                            to="/login"
                             className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
                         >
                             <BiUser className={`text-xl md:text-lg ${activeText}`} />
                             <span className={activeText}>Login</span>
-                        </a>
+                        </NavLink>
                     )}
                 </div>
             </nav>
