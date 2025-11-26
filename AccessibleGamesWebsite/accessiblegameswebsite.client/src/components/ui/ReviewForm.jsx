@@ -3,11 +3,15 @@ import { useState } from "react";
 import Button from "./Button";
 import { useAuth } from "../AuthenticationProvider";
 
-function ReviewForm({ dark }) {
+function ReviewForm({ dark, gameId }) {
 
-    const { isLoggedIn, user } = useAuth();
+    const { isLoggedIn, user, token } = useAuth();
     const [hoveredRating, setHoveredRating] = useState(0);
     const [selectedRating, setSelectedRating] = useState(0);
+    const [reviewText, setReviewText] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isError, setIsError] = useState(null);
+
 
     // compute classes from the dark prop
     const containerBg = dark ? "bg-gray-800 text-white" : "bg-gray-50 text-gray-900";
@@ -29,6 +33,58 @@ function ReviewForm({ dark }) {
         const activeRating = hoveredRating || selectedRating;
         return starIndex <= activeRating;
     };
+
+    const handleSubmit = async () => {
+        // Validation
+        if (selectedRating === 0) {
+            setIsError("Please select a rating.");
+            return;
+        }
+        if (!reviewText.trim()) {
+            setIsError("Please enter your review text.");
+            return;
+        }
+
+        setIsSubmitting(true);
+        setIsError(null);
+
+        // Simulate API call to submit the review
+        try {
+            
+            const todayDate = new Date().toISOString().split('T')[0];
+
+            const response = await fetch(`/api/reviews`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    reviewDate: todayDate,
+                    gameId: gameId,
+                    rating: selectedRating,
+                    description: reviewText.trim(),
+                })
+            });
+
+            // Handle response
+            if (response.ok) {
+                // Reset form on success
+                setSelectedRating(0);
+                setReviewText("");
+                alert("Review submitted successfully!");
+                // Optionally reload or update the reviews list
+            } else {
+                const errorData = await response.json();
+                setIsError(errorData.message || "Failed to submit review");
+            }
+        } catch (err) {
+            setIsError("Network error. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
+
+    }
 
     // If user is not logged in, show a message prompting them to log in
 
@@ -79,13 +135,16 @@ function ReviewForm({ dark }) {
             </div>
             <div className="mb-4">
                 <label 
-                    className="block text-left mb-2 text-sm" for="review-textarea">
+                    className="block text-left mb-2 text-sm" 
+                    htmlFor="review-textarea">
                     Your review
                 </label>
                 <textarea 
                     id="review-textarea"
                     placeholder="Share your experience with this game..."
                     rows="4"
+                    value={reviewText}
+                    onChange={(e) => setReviewText(e.target.value)}
                     className="resize-none border-input placeholder:text-muted-foreground 
                             focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 
                             dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 
@@ -93,9 +152,16 @@ function ReviewForm({ dark }) {
 
                 </textarea>
             </div>
+
+            {/* Display error message if there is an error */}
+            {isError && (
+                <p className="text-red-500 text-sm mb-4">{isError}</p>
+            )}
+
             <Button 
-                buttonText="Submit Review" 
-                onClick={() => { window.location.href = '#'; }} 
+                buttonText={isSubmitting ? "Submitting..." : "Submit Review"} 
+                onClick={handleSubmit}
+                disabled={isSubmitting}
                 className={`flex justify-end ${buttonColor}`}>
             </Button>
         </div>

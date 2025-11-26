@@ -1,9 +1,10 @@
 import ReviewForm from "./ReviewForm";
 
-function ReviewsContainer({ dark }) {
+function ReviewsContainer({ dark, gameId }) {
 
 const containerBg = dark ? "bg-black text-white" : "bg-white text-gray-900";
 const borderClass = dark ? "border-gray-700" : "border-gray-300";
+const exampleGameId = gameId; // Use the passed gameId prop
 
 
   return (
@@ -15,7 +16,7 @@ const borderClass = dark ? "border-gray-700" : "border-gray-300";
                 <h2 className="text-left">Reviews & Ratings</h2>
             </div>
             <div className="px-6 pb-6">
-                <ReviewForm dark={dark} />
+                <ReviewForm dark={dark} gameId={exampleGameId} />
             </div>
       
 
