@@ -13,13 +13,15 @@ export default function ProfilePage() {
   }
 
   const memberSince = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const usernameValue = user?.username && !String(user.username).includes('@') ? user.username : '';
+  const emailValue = user?.email ?? (user?.username && String(user.username).includes('@') ? user.username : '');
 
   return (
     <div className="min-h-screen pt-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-5xl mx-auto">
-        <div className="text-white mb-6">
+        <div className="mb-6">
           <h1 className="text-2xl font-semibold flex items-center gap-3"><BiUser className="w-6 h-6" /> My Profile</h1>
-          <p className="text-sm text-slate-400">Manage your profile information and preferences</p>
+          <p className="text-sm text-slate-400 text-left my-2">Manage your profile information and preferences</p>
         </div>
 
         <div className="bg-slate-900 border border-slate-700 rounded-xl p-6">
@@ -43,16 +45,16 @@ export default function ProfilePage() {
               <div className="flex justify-between items-start">
                 <div className="w-1/2">
                   <div className="text-xs text-slate-400">Username</div>
-                  <input type="text" value={user?.username ?? ''} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                  <input type="text" value={usernameValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
                 </div>
 
-                <div className="w-1/2 text-right">
+                <div className="w-1/2 justify-between">
                   <div className="text-xs text-slate-400">Email</div>
-                  <input type="text" value={user?.email ?? ''} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                  <input type="text" value={emailValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
                 </div>
               </div>
 
-              <div className="flex gap-6">
+              <div className="flex gap-6 justify-evenly">
                 <div>
                   <div className="text-xs text-slate-400">Member Since</div>
                   <div className="mt-1 text-white">{memberSince}</div>
