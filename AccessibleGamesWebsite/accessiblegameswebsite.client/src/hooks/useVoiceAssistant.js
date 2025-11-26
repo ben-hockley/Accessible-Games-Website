@@ -98,6 +98,53 @@ export default function useVoiceAssistant(micEnabled, { setSelectedGenres, setSe
       }
     },
 
+    // clearing filters
+    {
+      command: [
+        "clear filters",
+        "reset filters",
+        "remove all filters",
+        "clear all filters",
+        "reset all filters"
+      ],
+      callback: () => {
+        if (!micEnabled || !isAwake) return;
+        setSelectedGenres?.([]);
+        setSelectedAccessibilities?.([]);
+        setLastCommandTime(Date.now());
+        setDisplayTranscript("Cleared all filters");
+        resetTranscript();
+      }
+    },
+
+    // clear one filter
+    {
+      command: [
+        "clear the * filter",
+        "remove the * filter",
+        "unselect the * filter"
+      ],
+      callback: (phrase) => {
+        const cleaned = phrase.toLowerCase().trim();
+        // genre filters
+        Object.keys(genreMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedGenres?.(prev => prev.filter(id => id !== genreMap[label]));
+          }
+        });
+
+        // accessibility filters
+        Object.keys(accessibilityMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedAccessibilities?.(prev => prev.filter(id => id !== accessibilityMap[label]));
+          }
+        });
+
+        setDisplayTranscript(`Cleared ${phrase} filter`);
+        resetTranscript();
+      }
+    },
+
     // scroll up
     {
       command: ["scroll up"],
