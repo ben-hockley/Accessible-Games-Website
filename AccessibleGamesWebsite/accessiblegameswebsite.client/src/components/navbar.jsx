@@ -1,7 +1,7 @@
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
-import { BiHomeAlt, BiCog, BiUser, BiHeart} from "react-icons/bi";
+import { BiHomeAlt, BiCog, BiUser, BiHeart, BiLogOut } from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -97,26 +97,37 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                             </button>
 
                             {menuOpen && (
-                                <div role="menu" aria-label="My Account" className="absolute right-0 mt-2 w-44 bg-white rounded shadow-lg z-50">
-                                    <NavLink
-                                        to="/profile-page"
-                                        role="menuitem"
-                                        onClick={() => setMenuOpen(false)}
-                                        className="w-full text-left block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100"
-                                    >
-                                        My Profile
-                                    </NavLink>
-                                    <button
-                                        role="menuitem"
-                                        onClick={() => { 
-                                            setMenuOpen(false); 
-                                            logout(); 
-                                            if (location?.pathname === '/profile-page') navigate('/');
-                                        }}
-                                        className="w-full text-left block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100"
-                                    >
-                                        Logout
-                                    </button>
+                                <div role="menu" aria-label="My Account" className="absolute right-0 mt-2 w-56 bg-slate-900 text-white rounded-lg shadow-xl z-50 ring-1 ring-black/40">
+                                    <div className="px-4 py-3 border-b border-slate-700">
+                                        <div className="text-sm font-semibold">My Account</div>
+                                    </div>
+
+                                    <div className="flex flex-col px-2 py-2">
+                                        <NavLink
+                                            to="/profile-page"
+                                            role="menuitem"
+                                            onClick={() => setMenuOpen(false)}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800"
+                                        >
+                                            <BiUser className="w-5 h-5 text-slate-200" />
+                                            <span className="text-sm">Profile</span>
+                                        </NavLink>
+                                    </div>
+
+                                    <div className="px-4 py-3 border-t border-slate-700">
+                                        <div className="text-xs font-semibold uppercase text-slate-400">Preferences</div>
+                                    </div>
+
+                                    <div className="flex flex-col px-2 py-2">
+                                        <button
+                                            role="menuitem"
+                                            onClick={() => { setMenuOpen(false); logout(); if (location?.pathname === '/profile-page') navigate('/'); }}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800"
+                                        >
+                                            <BiLogOut className="w-5 h-5 text-slate-200" />
+                                            <span className="text-sm">Logout</span>
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                         </div>
