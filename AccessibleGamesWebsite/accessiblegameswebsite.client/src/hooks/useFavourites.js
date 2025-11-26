@@ -28,8 +28,7 @@ export const useFavourites = (initialFavourites = [], token, isLoggedIn) => {
 
     const handleToggleFavourite = async (gameId) => {
         if (!isLoggedIn) {
-            alert("You must be logged in to favourite games.");
-            return;
+            return false;
         }
 
         const isFav = favourites.some(f => f.gameId === gameId);

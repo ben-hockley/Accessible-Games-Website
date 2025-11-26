@@ -62,7 +62,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/browse" element={<BrowseGames />} />
+          <Route path="/browse" element={<BrowseGames dark={dark} />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
