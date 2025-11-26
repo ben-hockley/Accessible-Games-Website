@@ -194,6 +194,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
                     b.HasKey("FavouriteId");
 
+                    b.HasIndex("GameId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("Favourites");
@@ -205,11 +207,13 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("AccessibilitiesIds")
-                        .HasColumnType("INTEGER");
+                    b.PrimitiveCollection<string>("AccessibilitiesIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("INTEGER");
+                    b.PrimitiveCollection<string>("CategoryId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -222,9 +226,135 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                     b.Property<DateOnly>("ReleaseDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("thumbnail")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("GameId");
 
                     b.ToTable("Games");
+
+                    b.HasData(
+                        new
+                        {
+                            GameId = 1,
+                            AccessibilitiesIds = "[1]",
+                            CategoryId = "[1]",
+                            Description = "A sandbox game that allows players to build and explore virtual worlds made of blocks.",
+                            GameName = "Minecraft",
+                            ReleaseDate = new DateOnly(2011, 11, 18),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/b/b6/Minecraft_2024_cover_art.png"
+                        },
+                        new
+                        {
+                            GameId = 2,
+                            AccessibilitiesIds = "[2]",
+                            CategoryId = "[2]",
+                            Description = "An open-world adventure game where players explore the kingdom of Hyrule and complete quests to save Princess Zelda.",
+                            GameName = "The Legend of Zelda: Breath of the Wild",
+                            ReleaseDate = new DateOnly(2017, 3, 3),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg"
+                        },
+                        new
+                        {
+                            GameId = 3,
+                            AccessibilitiesIds = "[3]",
+                            CategoryId = "[4]",
+                            Description = "A farming simulation game where players can grow crops, raise animals, and build relationships with the townspeople.",
+                            GameName = "Stardew Valley",
+                            ReleaseDate = new DateOnly(2016, 2, 26),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/f/fd/Logo_of_Stardew_Valley.png"
+                        },
+                        new
+                        {
+                            GameId = 4,
+                            AccessibilitiesIds = "[4]",
+                            CategoryId = "[1]",
+                            Description = "A platformer game that follows a young woman named Madeline as she climbs a mountain while dealing with her inner struggles.",
+                            GameName = "Celeste",
+                            ReleaseDate = new DateOnly(2018, 1, 25),
+                            thumbnail = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525"
+                        },
+                        new
+                        {
+                            GameId = 5,
+                            AccessibilitiesIds = "[5]",
+                            CategoryId = "[1]",
+                            Description = "A team-based multiplayer first-person shooter where players choose from a roster of heroes with unique abilities to complete objectives.",
+                            GameName = "Overwatch",
+                            ReleaseDate = new DateOnly(2016, 5, 24),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg"
+                        },
+                        new
+                        {
+                            GameId = 6,
+                            AccessibilitiesIds = "[1]",
+                            CategoryId = "[4]",
+                            Description = "A life simulation game where players can create and customize their own island paradise, interact with anthropomorphic animal villagers, and participate in various activities.",
+                            GameName = "Animal Crossing: New Horizons",
+                            ReleaseDate = new DateOnly(2020, 3, 20),
+                            thumbnail = "https://animalcrossingworld.com/wp-content/uploads/2020/02/animal-crossing-new-horizons-key-artwork-january-2020-9000wide-790x444.jpg"
+                        },
+                        new
+                        {
+                            GameId = 7,
+                            AccessibilitiesIds = "[2]",
+                            CategoryId = "[3]",
+                            Description = "A rogue-like dungeon crawler where players control Zagreus, the son of Hades, as he attempts to escape the Underworld.",
+                            GameName = "Hades",
+                            ReleaseDate = new DateOnly(2020, 9, 17),
+                            thumbnail = "https://www.rpgfan.com/wp-content/uploads/2020/08/Hades-Cover-Art.jpg"
+                        },
+                        new
+                        {
+                            GameId = 8,
+                            AccessibilitiesIds = "[3]",
+                            CategoryId = "[4]",
+                            Description = "A life simulation game where players create and control virtual people, build homes, and guide them through various life experiences.",
+                            GameName = "The Sims 4",
+                            ReleaseDate = new DateOnly(2014, 9, 2),
+                            thumbnail = "https://i.etsystatic.com/40271594/r/il/2ba170/6143825903/il_1588xN.6143825903_dkzv.jpg"
+                        },
+                        new
+                        {
+                            GameId = 9,
+                            AccessibilitiesIds = "[4]",
+                            CategoryId = "[1]",
+                            Description = "A battle royale game where players compete to be the last person or team standing on an ever-shrinking map.",
+                            GameName = "Fortnite",
+                            ReleaseDate = new DateOnly(2017, 7, 21),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/ae/Fortnite_Save_The_World.jpg"
+                        },
+                        new
+                        {
+                            GameId = 10,
+                            AccessibilitiesIds = "[5]",
+                            CategoryId = "[5]",
+                            Description = "A turn-based strategy game where players build and expand their own civilization from ancient times to the modern era.",
+                            GameName = "Civilization VI",
+                            ReleaseDate = new DateOnly(2016, 10, 21),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/3/3b/Civilization_VI_cover_art.jpg"
+                        },
+                        new
+                        {
+                            GameId = 11,
+                            AccessibilitiesIds = "[1]",
+                            CategoryId = "[6]",
+                            Description = "A football simulation game that features realistic gameplay, licensed teams and players, and various game modes including career mode and ultimate team.",
+                            GameName = "FIFA 23",
+                            ReleaseDate = new DateOnly(2022, 9, 27),
+                            thumbnail = "https://fifauteam.com/images/covers/fifa23/small/standard-ng.webp"
+                        },
+                        new
+                        {
+                            GameId = 12,
+                            AccessibilitiesIds = "[1,2,3]",
+                            CategoryId = "[1,2,3]",
+                            Description = "An action-adventure game that follows Kratos and his son Atreus as they journey through Norse mythology to fulfill a personal quest.",
+                            GameName = "God of War",
+                            ReleaseDate = new DateOnly(2018, 4, 20),
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg"
+                        });
                 });
 
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Review", b =>
@@ -387,11 +517,19 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
 
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Favourite", b =>
                 {
+                    b.HasOne("AccessibleGamesWebsite.Server.Entities.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("AccessibleGamesWebsite.Server.Entities.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
 
                     b.Navigation("User");
                 });

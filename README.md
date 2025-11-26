@@ -144,7 +144,11 @@ Clone successful!
 
 `npm install react-icons --save`
 
-5. Run just the frontend to make sure everythings good
+5. Install Voice Navigation
+
+`npm install react-speech-recognition`
+
+6. Run just the frontend to make sure everythings good
 
 `npm run dev`
 

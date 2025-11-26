@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -11,7 +10,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  
+
   --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -64,5 +63,4 @@ html.dark body {
   background-color: #1C2636;
   color: rgba(255, 255, 255, 0.87);
 }
-
 
