@@ -14,7 +14,6 @@ builder.Services.AddControllers();
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 builder.Services.AddHttpClient();
-builder.Services.AddControllers();
 
 builder.Services.AddAuthorization();
 
@@ -22,34 +21,32 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
     .AddEntityFrameworkStores<AccessibleGamesWebsiteContext>();
 
-// Configuring CORS For React SPA 
-// This allows the SPA to call endpoints. 
-// https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0
+// Configuring CORS For React SPA
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy =>
-    {
-        policy.WithOrigins("https://localhost:60952")
-            .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowCredentials();
-    });
-}
-
-);
+    options.AddPolicy("AllowReactDev",
+        policy =>
+        {
+            policy.WithOrigins("https://localhost:60952") // React dev server
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials();
+        });
+});
 
 var app = builder.Build();
 
-// Identify Users
+// Enable CORS BEFORE authentication/authorization and before mapping endpoints
+app.UseCors("AllowReactDev");
+
 app.UseAuthentication();
-// Enable authorization attributes
 app.UseAuthorization();
 
 // Map API endpoints
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
 app.MapControllers();
-app.UseCors();
+app.MapFavouritesEndpoints();
 
 // Map Identity API Endpoints.
 app.MapIdentityApi<ApplicationUser>();
