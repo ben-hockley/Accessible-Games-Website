@@ -8,11 +8,9 @@ const [reviews, setReviews] = useState([]);
 
 const containerBg = dark ? "bg-black text-white" : "bg-white text-gray-900";
 const borderClass = dark ? "border-gray-700" : "border-gray-300";
-const exampleGameId = gameId; // Use the passed gameId prop
-
 async function fetchReviews() {
     try {
-        const response = await fetch(`/api/reviews?gameId=${exampleGameId}`);
+        const response = await fetch(`/api/reviews?gameId=${gameId}`);
         if (!response.ok) {
             throw new Error("Failed to fetch reviews");
         }
@@ -26,7 +24,7 @@ async function fetchReviews() {
 // Fetch reviews when component mounts
 useState(() => {
     fetchReviews();
-}, [exampleGameId]);
+}, [gameId]);
 
   return (
     <div 
@@ -37,7 +35,7 @@ useState(() => {
                 <h2 className="text-left">Reviews & Ratings</h2>
             </div>
             <div className="px-6 pb-6">
-                <ReviewForm dark={dark} gameId={exampleGameId} />
+                <ReviewForm dark={dark} gameId={gameId} />
                 {reviews.map((review) => (
                   <GameReview key={review.reviewId} review={review} dark={dark} />
                 ))}
