@@ -206,6 +206,8 @@ Automated tests for the Project frontend are implemented through the Jest testin
 
 - Jest tests for the React frontend can be executed by running `npm test` from the `\AccessibleGamesWebsite\accessiblegameswebsite.client` directory.
 
+- On VSCode, tests can be run from the IDE by installing the Jest extension by Orta.
+
 - Test results are returned to the command line.
 
 Example Output:

@@ -8,6 +8,9 @@ describe('Login component', () => {
     jest.resetAllMocks();
   });
 
+
+
+  // Tests that login form renders and that text can be entered into the input fields.
   test('renders email, password and login button and accepts input', () => {
     render(
       <MemoryRouter>
@@ -30,6 +33,8 @@ describe('Login component', () => {
     expect(passwordInput.value).toBe('password123');
   });
 
+
+  // Tests that successful login works.
   test('successful login stores tokens and clears form', async () => {
     // Mock fetch to return success
     global.fetch = jest.fn().mockResolvedValue({
@@ -62,6 +67,8 @@ describe('Login component', () => {
     expect(passwordInput.value).toBe('');
   });
 
+
+  // Tests that failed login shows an error message.
   test('failed login shows error message', async () => {
     // Mock fetch to return failure
     global.fetch = jest.fn().mockResolvedValue({

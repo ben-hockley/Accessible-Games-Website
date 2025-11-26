@@ -9,6 +9,7 @@ describe('BrowseGames component', () => {
     jest.restoreAllMocks();
   });
 
+  // Checks that mock information is displayed to the user.
   test('shows mocked games with title and description', async () => {
     const mockGames = [
       { gameId: 1, gameName: 'Accessible Racer', description: 'A fast and friendly racing game' },
