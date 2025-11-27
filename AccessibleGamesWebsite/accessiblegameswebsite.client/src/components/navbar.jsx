@@ -1,7 +1,7 @@
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
-import { BiHomeAlt, BiCog, BiUser, BiHeart} from "react-icons/bi";
+import { BiHomeAlt, BiCog, BiUser, BiHeart, BiStar} from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
 import { NavLink } from 'react-router-dom';
@@ -64,6 +64,25 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                 </>
                             )}
                         </NavLink>
+                        
+                        )}
+                    {isLoggedIn && (
+                        <NavLink
+                            to="/myReviews"
+                            className={({ isActive }) =>
+                                `flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${
+                                    isActive ? activeBg : inactiveBg
+                                }`
+                            }
+                        >
+                            {({ isActive }) => (
+                                <>
+                                    <BiStar className={`text-xl md:text-lg ${isActive ? activeText : inactiveText}`} />
+                                    <span className={`${isActive ? activeText : inactiveText}`}>My Reviews</span>
+                                </>
+                            )}
+                        </NavLink>
+                        
                         )}
                 </div>
 
