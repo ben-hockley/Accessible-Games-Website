@@ -41,6 +41,25 @@ function UserReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
           aria-labelledby={`game-title-${gameId}`}
           style={{ willChange: 'transform, box-shadow' }}
         >
+
+            {/* Edit button */}
+            <button 
+                onClick={() => onEdit(review)}
+                aria-label="Edit Review"
+                className="absolute top-2 right-2 p-2 rounded-full bg-black/50 hover:bg-black/70 transition">
+                <FaEdit className="text-white size{20}" />
+            </button>
+
+            {/* Delete button */}
+            <button
+                onClick={() => onDelete(review.reviewId)}
+                aria-label="Delete Review"
+                className="absolute top-12 right-2 p-2 rounded-full bg-black/50 hover:bg-black/70 transition">
+                <FaTrashAlt className="text-red-400 size{20}" />
+            </button>
+
+
+
           <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
               {thumbnail ? (
                   <img

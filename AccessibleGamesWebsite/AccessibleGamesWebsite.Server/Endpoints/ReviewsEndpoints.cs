@@ -90,6 +90,12 @@ public static class ReviewsEndpoints
             if (userId == null)
                 return Results.Unauthorized();
 
+                // Check if the user has already submitted a review for this game:
+            bool existingReview = dbContext.Reviews.Any(r => r.GameId == review.GameId && r.UserId == userId);
+            if (existingReview)
+                return Results.BadRequest(new { message = "You have already submitted a review for this game." });
+            
+
             review.UserId = userId;
             dbContext.Reviews.Add(review);
             dbContext.SaveChanges();
