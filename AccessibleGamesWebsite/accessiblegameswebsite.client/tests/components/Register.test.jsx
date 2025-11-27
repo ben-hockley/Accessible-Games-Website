@@ -87,4 +87,39 @@ describe('Register component', () => {
 
     await waitFor(() => expect(screen.getByText(/Password too weak/i)).toBeInTheDocument());
   });
+
+  // Integration test: after successful registration the Navbar should show the user's email
+  // This test renders the Register form together with the Navbar wrapped by the
+  // `AuthenticationProvider` so that when Register calls `login()` it updates
+  // the shared auth context and the Navbar reflects the logged-in user.
+  test('navbar shows user email after successful registration', async () => {
+    // Mock the register endpoint to return tokens and username (simulate backend returning tokens)
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ accessToken: 'reg-token-123', refreshToken: 'ref-456', username: 'newuser@example.com' })
+    });
+
+    const { default: Navbar } = await import('../../src/components/navbar.jsx');
+    const { AuthenticationProvider } = await import('../../src/components/AuthenticationProvider.jsx');
+
+    // Render Navbar + Register inside AuthenticationProvider so they share auth state
+    render(
+      <AuthenticationProvider>
+        <MemoryRouter>
+          <Navbar dark={false} setDark={() => {}} micEnabled={false} setMicEnabled={() => {}} />
+          <Register />
+        </MemoryRouter>
+      </AuthenticationProvider>
+    );
+
+    // Fill and submit the registration form
+    fireEvent.change(screen.getByLabelText(/Username/i), { target: { value: 'newuser' } });
+    fireEvent.change(screen.getByLabelText(/Email/i), { target: { value: 'newuser@example.com' } });
+    fireEvent.change(screen.getByLabelText(/^Password$/i), { target: { value: 'StrongPass1!' } });
+    fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: 'StrongPass1!' } });
+    fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
+
+    // Wait for the Navbar to update and show the username/email
+    await waitFor(() => expect(screen.getByText(/newuser@example.com/i)).toBeInTheDocument());
+  });
 });

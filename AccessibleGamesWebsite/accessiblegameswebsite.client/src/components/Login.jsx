@@ -96,7 +96,7 @@ function Login() {
         </div>
 
         <div>
-          <button type="submit" aria-label="Login" className="w-full py-2 rounded-md bg-white text-black">Login</button>
+          <button type="submit" aria-label="Login" className="w-full text-white px-4 py-2 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200">Login</button>
         </div>
       </form>
     </AuthCard>
