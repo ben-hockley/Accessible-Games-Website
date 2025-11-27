@@ -1,5 +1,4 @@
-﻿// javascript
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import GameCard, { populateGameData } from './ui/GameCard';
 import { useAuth } from "@/components/AuthenticationProvider.jsx";
 import { useFavourites} from "@/hooks/useFavourites.js";
@@ -9,8 +8,9 @@ import { IoIosArrowUp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import LoginModal from "@/components/LoginModal.jsx";
 import useVoiceAssistant from '../hooks/useVoiceAssistant';
+
 function BrowseGames({ initialGames = [], dark }) {
-    const { token, isLoggedIn } = useAuth();
+    const { token, isLoggedIn } = useAuth(); 
     const loggedRef = useRef(false);
 
     const [games, setGames] = useState(initialGames);
@@ -59,8 +59,7 @@ function BrowseGames({ initialGames = [], dark }) {
         });
         return desc ? sorted.reverse() : sorted;
     }
-
-    // helper to extract a numeric timestamp from possible release fields
+    
     function getReleaseTime(game) {
         if (!game) return 0;
         const val = game.releaseDate ?? game.released ?? game.release ?? null;
@@ -135,8 +134,7 @@ function BrowseGames({ initialGames = [], dark }) {
         genreMap,
         accessibilityMap,
     });
-
-    // helper to derive genre text for search matching
+    
     function getGenreTextFromGame(game) {
         if (!game) return '';
         if (game.genre) return String(game.genre);
@@ -151,13 +149,11 @@ function BrowseGames({ initialGames = [], dark }) {
     }
 
     const filteredGames = (Array.isArray(games) ? games : []).filter(game => {
-        // accessibilities handling
         const gameAccess = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
         const gameGenres = Array.isArray(game.categoryId) ? game.categoryId : [game.categoryId];
         const matchesAccess = selectedAccessibilities.length === 0 || selectedAccessibilities.every(id => gameAccess.includes(id));
         const matchesGenres = selectedGenres.length === 0 || selectedGenres.every(id => gameGenres.includes(id));
-
-        // search matching
+        
         if (!searchQuery || !searchQuery.trim()) {
             return matchesAccess && matchesGenres;
         }
@@ -260,7 +256,6 @@ function BrowseGames({ initialGames = [], dark }) {
                             <button
                                 className="ml-2 p-1.5 rounded-full bg-white/20 hover:bg-white/30 dark:bg-gray-700 dark:hover:bg-gray-600 flex items-center justify-center"
                                 onClick={() => {
-                                    // simple toggle: clear if query exists, else focus input
                                     if (searchQuery) setSearchQuery('');
                                 }}
                                 aria-label="Clear search"

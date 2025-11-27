@@ -67,8 +67,7 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
     const title = game.title ?? game.gameName ?? 'Untitled';
     const thumbnail = game.thumbnail ?? null;
 
-    // Determine image source:
-    // priority: imageUrls prop (array or string) -> game.thumbnail (array or string) -> null
+
     let imageSource = null;
     if (Array.isArray(imageUrls) && imageUrls.length) {
         imageSource = imageUrls[0];
@@ -172,3 +171,5 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
         </article>
     );
 }
+
+export { mapAccessibilities, mapCategories };
