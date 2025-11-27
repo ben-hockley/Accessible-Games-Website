@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useNavigate } from 'react-router-dom';
-import { BiUser, BiUpload, BiStar } from 'react-icons/bi';
+import { BiUser, BiUpload, BiStar, BiHeart } from 'react-icons/bi';
 
 export default function ProfilePage() {
   const { user, logout } = useAuth();
@@ -61,17 +61,18 @@ export default function ProfilePage() {
 
               
               <div className="flex gap-6 justify-evenly">
-                {/*
+                {
                 <div>
-                  <div className="text-xs text-slate-400">Member Since</div>
-                  <div className="mt-1 text-white">{memberSince}</div>
+                  <div className="text-xs text-slate-400">Favourites</div>
+                  {/* Pull the number of user favourites here */}
+                  <a href="/favourites"><div className="mt-1 flex items-center gap-2 text-white"><BiHeart className="text-red-400" /> 0 favourites</div></a>
                 </div>
-                */}
+                }
 
                 <div>
-                  {/* Pull the users reviews here */}
                   <div className="text-xs text-slate-400">Total Reviews</div>
-                  <div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> 0 reviews</div>
+                  {/* Pull the number of user reviews here */}
+                  <a href="/myReviews"><div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> 0 reviews</div></a>
                 </div>
               </div>
 
