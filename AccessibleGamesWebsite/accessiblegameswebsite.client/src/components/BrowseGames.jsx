@@ -20,8 +20,7 @@ function BrowseGames({ initialGames = [], dark }) {
     const [genresOpen, setGenresOpen] = useState(true);
     const [showLoginModal, setShowLoginModal] = useState(false);
 
-
-
+    const [searchQuery, setSearchQuery] = useState('');
     const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
     const [selectedGenres, setSelectedGenres] = useState([]);
 
@@ -32,7 +31,7 @@ function BrowseGames({ initialGames = [], dark }) {
         }
         handleToggleFavourite(gameId);
     };
-    
+
     useEffect(() => {
         let mounted = true;
         (async () => {
@@ -45,7 +44,7 @@ function BrowseGames({ initialGames = [], dark }) {
         })();
         return () => { mounted = false; };
     }, []);
-    
+
     function getTitle(g) {
         return String(g.gameName);
     }
@@ -60,7 +59,21 @@ function BrowseGames({ initialGames = [], dark }) {
         });
         return desc ? sorted.reverse() : sorted;
     }
-    
+
+    // helper to extract a numeric timestamp from possible release fields
+    function getReleaseTime(game) {
+        if (!game) return 0;
+        const val = game.releaseDate ?? game.released ?? game.release ?? null;
+        if (!val) return 0;
+        try {
+            const d = new Date(val);
+            const t = d.getTime();
+            return Number.isFinite(t) && !Number.isNaN(t) ? t : 0;
+        } catch {
+            return 0;
+        }
+    }
+
     function handleSort(option) {
         if (!Array.isArray(games)) return;
         let sorted = [...games];
@@ -71,11 +84,17 @@ function BrowseGames({ initialGames = [], dark }) {
             case 'za':
                 sorted = sortAlphabetical(games, true);
                 break;
+            case 'newest':
+                sorted = [...games].sort((a, b) => getReleaseTime(b) - getReleaseTime(a));
+                break;
+            case 'oldest':
+                sorted = [...games].sort((a, b) => getReleaseTime(a) - getReleaseTime(b));
+                break;
             default:
                 sorted = [...games];
         }
         setGames(sorted);
-    }    
+    }
     const accessibilityOptions = [
         { id: 1, label: 'Hearing Impairment' },
         { id: 2, label: 'Dexterity Impairment' },
@@ -102,7 +121,6 @@ function BrowseGames({ initialGames = [], dark }) {
         { id: 15, label: 'Word' }
     ];
 
-
     const genreMap = Object.fromEntries(
         genres.map(genre => [genre.label.toLowerCase(), genre.id])
     );
@@ -118,20 +136,41 @@ function BrowseGames({ initialGames = [], dark }) {
         accessibilityMap,
     });
 
+    // helper to derive genre text for search matching
+    function getGenreTextFromGame(game) {
+        if (!game) return '';
+        if (game.genre) return String(game.genre);
+        const ids = Array.isArray(game.categoryId) ? game.categoryId : [game.categoryId];
+        return ids
+            .map(id => {
+                const g = genres.find(x => Number(x.id) === Number(id));
+                return g ? g.label : '';
+            })
+            .filter(Boolean)
+            .join(' ');
+    }
 
-
-    const filteredGames = games.filter(game => {
+    const filteredGames = (Array.isArray(games) ? games : []).filter(game => {
+        // accessibilities handling
         const gameAccess = Array.isArray(game.accessibilitiesIds) ? game.accessibilitiesIds : [game.accessibilitiesIds];
-
         const gameGenres = Array.isArray(game.categoryId) ? game.categoryId : [game.categoryId];
-
         const matchesAccess = selectedAccessibilities.length === 0 || selectedAccessibilities.every(id => gameAccess.includes(id));
-
         const matchesGenres = selectedGenres.length === 0 || selectedGenres.every(id => gameGenres.includes(id));
 
-        return matchesAccess && matchesGenres;
-    }); 
-    
+        // search matching
+        if (!searchQuery || !searchQuery.trim()) {
+            return matchesAccess && matchesGenres;
+        }
+        const q = searchQuery.trim().toLowerCase();
+        const title = String(game.gameName ?? game.title ?? '').toLowerCase();
+        const desc = String(game.description ?? '').toLowerCase();
+        const genreText = String(getGenreTextFromGame(game)).toLowerCase();
+
+        const matchesSearch = title.includes(q) || desc.includes(q) || genreText.includes(q);
+
+        return matchesAccess && matchesGenres && matchesSearch;
+    });
+
     return (
         <div className="BrowseBody pt-20 mx-0 px-0 min-h-screen overflow-x-hidden">
             <p className="text-2xl font-semibold mb-2">Discover Accessible Mobile Games</p>
@@ -166,7 +205,7 @@ function BrowseGames({ initialGames = [], dark }) {
                                         );
                                     }}
                                     className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
-                                    />
+                                />
                                 <span className="text-base sm:text-lg text-gray-300 leading-snug">
                                     {opt.label}
                                 </span>
@@ -188,30 +227,44 @@ function BrowseGames({ initialGames = [], dark }) {
 
                     <div id="genres-section" className={`${genresOpen ? 'block' : 'hidden'} mb-4 space-y-2`}>
                         {genres.map(genre => ( <label key={genre.id} className="flex items-center">
-                            <input 
-                            type="checkbox"
-                            value={genre.id}
-                            checked={selectedGenres.includes(genre.id)}
-                            onChange={(e) => {const id = Number(e.target.value);
-                                setSelectedGenres(prev => e.target.checked ? [...prev, id] : prev.filter(x => x !== id)
-                    );
-                }}
-                className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
-                />
-                <span className="text-base sm:text-lg text-gray-300 leading-snug">
+                                <input
+                                    type="checkbox"
+                                    value={genre.id}
+                                    checked={selectedGenres.includes(genre.id)}
+                                    onChange={(e) => {const id = Number(e.target.value);
+                                        setSelectedGenres(prev => e.target.checked ? [...prev, id] : prev.filter(x => x !== id)
+                                        );
+                                    }}
+                                    className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded mr-3"
+                                />
+                                <span className="text-base sm:text-lg text-gray-300 leading-snug">
                     {genre.label}
                     </span>
-                    </label>
-                ))}
-                </div>
+                            </label>
+                        ))}
+                    </div>
                 </aside>
 
                 <main className="w-full md:flex-1 flex flex-col items-stretch">
                     <div className="w-full flex items-center justify-between gap-4 mb-6">
                         <div className="SearchBarMicButton flex-1 bg-white/70 dark:bg-white/10 backdrop-blur-sm border border-white/20 dark:border-white/5 py-2 px-3 rounded-full shadow-sm flex items-center">
                             <CiSearch className="text-gray-400 dark:text-gray-300 mr-3" />
-                            <input type="text" placeholder="Search Games..." aria-label="Search games" className="flex-1 bg-transparent text-sm text-gray-800 dark:text-white placeholder-gray-400 outline-none px-2 py-1"/>
-                            <button className="ml-2 p-1.5 rounded-full bg-white/20 hover:bg-white/30 dark:bg-gray-700 dark:hover:bg-gray-600 flex items-center justify-center">
+                            <input
+                                type="text"
+                                placeholder="Search Games..."
+                                aria-label="Search games"
+                                className="flex-1 bg-transparent text-sm text-gray-800 dark:text-white placeholder-gray-400 outline-none px-2 py-1"
+                                value={searchQuery}
+                                onChange={e => setSearchQuery(e.target.value)}
+                            />
+                            <button
+                                className="ml-2 p-1.5 rounded-full bg-white/20 hover:bg-white/30 dark:bg-gray-700 dark:hover:bg-gray-600 flex items-center justify-center"
+                                onClick={() => {
+                                    // simple toggle: clear if query exists, else focus input
+                                    if (searchQuery) setSearchQuery('');
+                                }}
+                                aria-label="Clear search"
+                            >
                                 <FaMicrophone />
                             </button>
                         </div>
@@ -222,18 +275,20 @@ function BrowseGames({ initialGames = [], dark }) {
                             <select id="sort-select" defaultValue="az" onChange={e => handleSort(e.target.value)} className="ml-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm py-1 px-2 focus:outline-none" aria-label="Sort games">
                                 <option value="az" className="text-black" >A - Z</option>
                                 <option value="za" className="text-black">Z - A</option>
+                                <option value="newest" className="text-black">Newest</option>
+                                <option value="oldest" className="text-black">Oldest</option>
                                 <option value="rating-desc" className="text-black">Highest rating</option>
                                 <option value="rating-asc" className="text-black">Lowest rating</option>
                             </select>
                         </div>
                     </div>
 
-                    
+
 
                     <section className="w-full">
                         <h2 className="text-xl font-semibold mb-4">Results</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {Array.isArray(filteredGames) && filteredGames.length > 0 ? 
+                            {Array.isArray(filteredGames) && filteredGames.length > 0 ?
                                 filteredGames.map((game, idx) => (
                                     <GameCard
                                         key={game?.gameId ?? idx}
@@ -243,12 +298,12 @@ function BrowseGames({ initialGames = [], dark }) {
                                         onToggleFavourite={onToggleFavourite}
                                     />
 
-                            )) : (
-                                <p className="text-gray-400">No games found.</p>
-                            )}
+                                )) : (
+                                    <p className="text-gray-400">No games found.</p>
+                                )}
                         </div>
-                        <LoginModal show={showLoginModal} 
-                                    onClose={() => setShowLoginModal(false)} 
+                        <LoginModal show={showLoginModal}
+                                    onClose={() => setShowLoginModal(false)}
                                     dark={dark}/>
                     </section>
                 </main>
