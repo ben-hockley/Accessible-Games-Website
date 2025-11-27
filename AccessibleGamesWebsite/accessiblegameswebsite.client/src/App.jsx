@@ -22,6 +22,7 @@ import VoiceStatus from './components/VoiceStatus.jsx';
 import VoiceTranscript from './components/VoiceTranscript.jsx';
 import VoiceHelpButton from './components/ui/VoiceHelpButton.jsx';
 import FavouritesPage from "@/components/FavouritesPage.jsx";
+import UserReviewsPage from '@/components/UserReviewsPage.jsx';
 
 function App() {
 
@@ -68,6 +69,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUsPage />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
           <Route path="/favourites" element={<FavouritesPage />} />
+          <Route path="/myReviews" element={<UserReviewsPage />} />
           <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
         </Routes>
 

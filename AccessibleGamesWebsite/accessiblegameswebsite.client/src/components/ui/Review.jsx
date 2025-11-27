@@ -1,4 +1,4 @@
-import { FaStar, FaRegStar } from "react-icons/fa";
+import { FaStar, FaRegStar, FaEdit, FaTrashAlt } from "react-icons/fa";
 
 function GameReview({ review, dark }) {
     const { username, reviewDate, rating, description } = review;
@@ -28,4 +28,63 @@ function GameReview({ review, dark }) {
   );
 }
 
+function UserReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
+    // render a list of review cards for the current user
+    const { gameId, gameName, reviewDate, rating, description } = review ?? {};
+    const imageSource = review?.gameImageUrl || null;
+
+    const containerBg = dark ? "bg-gray-900 text-white" : "bg-black text-gray-400";
+
+    return (
+        <article
+          className={`relative rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10 w-full min-w-2xs max-w-sm ${containerBg}`}
+          role="article"
+          aria-labelledby={`game-title-${gameId}`}
+          style={{ willChange: 'transform, box-shadow' }}
+        >
+          <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
+              {imageSource ? (
+                  <img
+                      src={imageSource}
+                      alt={`${title} image`}
+                      className="w-full h-full object-cover"
+                      draggable="false"
+                  />
+              ) : (
+                  <div className="w-full h-full flex items-center justify-center text-gray-400">
+                      No image
+                  </div>
+              )}
+          </div>
+
+          <div className="p-3 flex-1 flex flex-col">
+              <div className="flex items-center justify-between">
+                <h3 id={`game-title-${gameId}`} className="text-lg font-semibold truncate">
+                  {gameName}
+                </h3>
+                <div className="flex items-center gap-1 mb-2" aria-hidden="true">
+                    {[1,2,3,4,5].map(i =>
+                    i <= rating ? (
+                        <FaStar key={i} className="w-4 h-4 text-yellow-500" />
+                    ) : (
+                        <FaRegStar key={i} className="w-4 h-4 text-gray-300" />
+                    )
+                    )}
+                </div>
+              </div>
+              
+              <p className="text-sm text-gray-400 mt-1">
+                  {reviewDate}
+              </p>
+              <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
+                  {description}
+              </p>
+
+              
+          </div>
+      </article>
+    );
+}
+
 export default GameReview;
+export { UserReview };

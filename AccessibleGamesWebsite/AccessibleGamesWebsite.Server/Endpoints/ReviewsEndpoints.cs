@@ -58,16 +58,22 @@ public static class ReviewsEndpoints
 
             var reviews = dbContext.Reviews
                 .Include(r => r.User)
-                .Where(r => r.UserId == userId)
-                .Select(r => new
+                .GroupJoin(dbContext.Games,
+                    r => r.GameId,
+                    g => g.GameId,
+                    (r, g) => new { r, g })
+                .SelectMany(x => x.g.DefaultIfEmpty(), (x, g) => new { Review = x.r, Game = g })
+                .Where(x => x.Review.UserId == userId)
+                .Select(x => new
                 {
-                    r.ReviewId,
-                    r.ReviewDate,
-                    r.Rating,
-                    r.Description,
-                    r.GameId,
-                    r.UserId,
-                    Username = r.User != null ? r.User.UserName : "Unknown"
+                    x.Review.ReviewId,
+                    x.Review.ReviewDate,
+                    x.Review.Rating,
+                    x.Review.Description,
+                    x.Review.GameId,
+                    GameName = x.Game != null ? x.Game.GameName : "Unknown", // change .Name if your Game entity uses Title or another prop
+                    x.Review.UserId,
+                    Username = x.Review.User != null ? x.Review.User.UserName : "Unknown"
                 })
                 .ToList();
 

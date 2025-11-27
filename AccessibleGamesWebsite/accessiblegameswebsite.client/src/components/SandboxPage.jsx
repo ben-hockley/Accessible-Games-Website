@@ -1,4 +1,4 @@
-import ReviewsContainer from "./ui/ReviewsContainer";
+import GameReviewsContainer from "./ui/ReviewsContainer";
 
 function SandboxPage({ dark }) {
 
@@ -9,7 +9,7 @@ function SandboxPage({ dark }) {
         <h1>Sandbox Page</h1>
         <p>This is a sandbox page for testing and experimentation.</p>
 
-        <ReviewsContainer dark={dark} gameId={exampleGameId} />
+        <GameReviewsContainer dark={dark} gameId={exampleGameId} />
         </div>
     );
 }
