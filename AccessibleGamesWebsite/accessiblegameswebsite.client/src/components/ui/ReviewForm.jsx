@@ -1,16 +1,54 @@
 import { FaRegStar, FaStar } from "react-icons/fa";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Button from "./Button";
 import { useAuth } from "../AuthenticationProvider";
 
-function ReviewForm({ dark, gameId }) {
+function ReviewForm({ dark, gameId, voiceControls = {} }) {
 
-    const { isLoggedIn, user, token } = useAuth();
+    const { isLoggedIn, token } = useAuth();
     const [hoveredRating, setHoveredRating] = useState(0);
     const [selectedRating, setSelectedRating] = useState(0);
     const [reviewText, setReviewText] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isError, setIsError] = useState(null);
+
+    // Voice control refs
+    const {
+        focusReviewBox,
+        setReviewRating,
+        setReviewText: setVoiceReviewText,
+        submitReview,
+        clearReview
+    } = voiceControls;
+
+    const textareaRef = useRef(null);
+
+    // voice commands
+    useEffect(() => {
+    if (focusReviewBox?.current !== undefined) {
+        focusReviewBox.current = () => textareaRef.current?.focus();
+    }
+
+    if (setReviewRating?.current !== undefined) {
+        setReviewRating.current = (rating) => setSelectedRating(rating);
+    }
+
+    if (setVoiceReviewText?.current !== undefined) {
+        setVoiceReviewText.current = (text) => setReviewText(text);
+    }
+
+    if (submitReview?.current !== undefined) {
+        submitReview.current = () => handleSubmit();
+    }
+
+    if (clearReview?.current !== undefined) {
+        clearReview.current = () => {
+            setSelectedRating(0);
+            setReviewText("");
+        };
+    }
+}, []);
+
 
 
     // compute classes from the dark prop
@@ -30,7 +68,7 @@ function ReviewForm({ dark, gameId }) {
     };
 
     const isStarActive = (starIndex) => {
-        const activeRating = hoveredRating || selectedRating;
+        const activeRating = hoveredRating > 0 ? hoveredRating : selectedRating;
         return starIndex <= activeRating;
     };
 

@@ -7,7 +7,14 @@ export default function useVoiceAssistant(micEnabled, {
   genreMap,
   accessibilityMap,
   setShowVoiceHelp,
-  setHelpTab
+  setHelpTab,
+  focusReviewBox,
+  setReviewRating,
+  setReviewText,
+  closeEditModalViaVoice,
+  openEditModalViaVoice,
+  submitReview,
+  clearReview
  } = {}
 ) {
 
@@ -222,6 +229,157 @@ export default function useVoiceAssistant(micEnabled, {
         setLastCommandTime(Date.now());
         setDisplayTranscript("Scroll down");
         window.scrollBy({ top: 400, behavior: "smooth" });
+        resetTranscript();
+      }
+    },
+
+    // Leaving reviews
+    {
+      command: [
+        "leave a review", 
+        "write a review",
+        "add a review"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        if(focusReviewBox?.current()){
+          focusReviewBox.current();
+        }
+        setDisplayTranscript("Ready to write review");
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "rate this game * stars",
+        "set rating to * stars",
+        "give it * stars"
+      ],
+      callback: (stars) => {
+        if(!isAwake || !micEnabled) {
+          return;
+        }
+        const numWords = {
+          "one": 1,
+          "two": 2,
+          "three": 3,
+          "four": 4,
+          "five": 5
+        };
+        let rating = parseInt(stars);
+        if (isNaN(rating)) {
+          const cleaned = stars.toLowerCase().trim();
+          rating = numWords[cleaned] || 0;
+        }
+        if (rating >= 1 && rating <= 5) {
+          if(setReviewRating?.current){
+            setReviewRating.current(rating);
+          }
+          setDisplayTranscript(`Set rating to ${rating} stars`);
+        }else{
+          setDisplayTranscript("Please provide a rating between 1 and 5 stars");
+        }
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "write review *",
+        "my review is *",
+        "set review to *"
+      ],
+      callback: (reviewText) => {
+        if(!isAwake || !micEnabled) return;
+
+        if(setReviewText?.current){
+          setReviewText.current(reviewText);
+        }
+        setDisplayTranscript("Review text set");
+        resetTranscript();
+      }
+
+    },
+
+    {
+      command: [
+        "submit review",
+        "post review",
+        "send review"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        submitReview?.();
+        setDisplayTranscript("Review submitted");
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "clear review",
+        "reset review",
+        "delete review"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        clearReview?.();
+        setDisplayTranscript("Review cleared");
+        resetTranscript();
+      }
+    },
+
+    {
+      command:[
+        "edit review"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        openEditModalViaVoice?.();
+        setDisplayTranscript("Opening review edit modal");
+        resetTranscript();
+      }
+    },
+
+    {
+      command:[
+        "change rating to * stars",
+        "update rating to * stars"
+      ],
+      callback: (stars) => {
+        if(!isAwake || !micEnabled) return;
+        const rating = parseInt(stars);
+        if (rating >= 1 && rating <= 5) {
+          setReviewRating?.(rating);
+          setDisplayTranscript(`Set rating to ${rating} stars`);
+        }
+        resetTranscript();
+      }
+    },
+
+    {
+      command:[
+        "change review to *",
+        "update review to *"
+      ],
+      callback: (reviewText) => {
+        if(!isAwake || !micEnabled) return;
+        setReviewText?.(reviewText);
+        setDisplayTranscript("Review text updated");
+        resetTranscript();
+      }
+    },
+    
+    {
+      command:[
+        "cancel edit",
+        "close edit"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        closeEditModalViaVoice?.();
+        setDisplayTranscript("Closing review edit modal");
         resetTranscript();
       }
     }

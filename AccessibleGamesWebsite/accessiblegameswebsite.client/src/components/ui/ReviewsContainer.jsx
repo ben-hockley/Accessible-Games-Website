@@ -1,13 +1,30 @@
 import GameReview, { UserReview } from "./Review";
 import ReviewForm from "./ReviewForm";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../AuthenticationProvider";
 import EditReviewModal from "./EditReviewModal";
+import useVoiceAssistant from "../../hooks/useVoiceAssistant";
 
 function GameReviewsContainer({ dark, gameId }) {
 
     const { token } = useAuth();
     const [gameReviews, setGameReviews] = useState([]);
+
+    // Voice controls for the review form
+    const focusReviewBox = useRef(null);
+    const setReviewRating = useRef(null);
+    const setReviewText = useRef(null);
+    const submitReview = useRef(null);
+    const clearReview = useRef(null);
+
+    // hook allowing voice control
+    useVoiceAssistant(true,{
+        focusReviewBox,
+        setReviewRating,
+        setReviewText,
+        submitReview,
+        clearReview
+    });
 
     // Edit modal state
     const [editingReview, setEditingReview] = useState(null);
@@ -69,7 +86,17 @@ function GameReviewsContainer({ dark, gameId }) {
                 </div>
 
                 <div className="px-6 pb-6">
-                    <ReviewForm dark={dark} gameId={gameId} />
+                    <ReviewForm 
+                        dark={dark} 
+                        gameId={gameId}
+                        voiceControls={{
+                            focusReviewBox,
+                            setReviewRating,
+                            setReviewText,
+                            submitReview,
+                            clearReview
+                        }}
+                    />
 
                     {gameReviews.map((gameReview) => (
                         <GameReview
