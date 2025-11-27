@@ -12,12 +12,16 @@ export default function ProfilePage() {
     navigate('/');
   }
 
-  const memberSince = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  //const memberSince = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+
   const usernameValue = user?.username && !String(user.username).includes('@') ? user.username : '';
   const emailValue = user?.email ?? (user?.username && String(user.username).includes('@') ? user.username : '');
 
   return (
     <div className="min-h-screen pt-24 px-6 md:px-12 lg:px-24">
+      <div className="max-w -7xl mx-auto mb-8">
+        <h2>Sorry, you are unable to edit your profile as of now, coming soon!</h2>
+      </div>
       <div className="max-w-5xl mx-auto">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold flex items-center gap-3"><BiUser className="w-6 h-6" /> My Profile</h1>
@@ -44,6 +48,7 @@ export default function ProfilePage() {
             <div className="flex flex-col gap-4">
               <div className="flex justify-between items-start">
                 <div className="w-1/2">
+                {/* Pull the Username here if exists */}
                   <div className="text-xs text-slate-400">Username</div>
                   <input type="text" value={usernameValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
                 </div>
@@ -54,19 +59,24 @@ export default function ProfilePage() {
                 </div>
               </div>
 
+              
               <div className="flex gap-6 justify-evenly">
+                {/*
                 <div>
                   <div className="text-xs text-slate-400">Member Since</div>
                   <div className="mt-1 text-white">{memberSince}</div>
                 </div>
+                */}
 
                 <div>
+                  {/* Pull the users reviews here */}
                   <div className="text-xs text-slate-400">Total Reviews</div>
                   <div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> 0 reviews</div>
                 </div>
               </div>
 
               <div className="flex justify-end">
+                {/* Add an edit profile option here */}
                 <button className="text-sm text-sky-400">Edit</button>
               </div>
             </div>
