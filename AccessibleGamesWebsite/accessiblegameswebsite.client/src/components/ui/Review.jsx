@@ -1,13 +1,12 @@
 import { FaStar, FaRegStar, FaEdit, FaTrashAlt } from "react-icons/fa";
 import { useAuth } from "../AuthenticationProvider";
 
-function GameReview({ review, dark }) {
+function GameReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
     const { user, token } = useAuth();
     const { username, reviewDate, rating, description, reviewId } = review;
 
     // compute classes from the dark prop
     const containerBg = dark ? "bg-gray-800 text-white" : "bg-gray-50 text-gray-900";
-
     const isOwner = user?.username === username;
 
     async function handleDelete() {
@@ -30,9 +29,19 @@ function GameReview({ review, dark }) {
 
             {isOwner && (
                 <button
+                    onClick={() => onEdit(review)}
+                    aria-label="Edit Review"
+                    className="absolute top-10 right-18 p-2 rounded-full bg-black/40 hover:bg-black/60 transition"
+                >
+                    <FaEdit className="text-blue-300" />
+                </button>
+            )}
+
+            {isOwner && (
+                <button
                     onClick={handleDelete}
                     aria-label="Delete Review"
-                    className="absolute top-2 right-2 p-2 rounded-full bg-black/40 hover:bg-black/60 transition"
+                    className="absolute top-10 right-2 p-2 rounded-full bg-black/40 hover:bg-black/60 transition"
                 >
                     <FaTrashAlt className="text-red-400" />
                 </button>
@@ -58,18 +67,13 @@ function GameReview({ review, dark }) {
 }
 
 function UserReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
-    const { gameId, gameName, reviewDate, rating, description, thumbnail } = review ?? {};
+    const { gameId, gameName, reviewDate, rating, description, thumbnail } = review;
 
     const containerBg = dark ? "bg-gray-900 text-white" : "bg-black text-gray-400";
 
     return (
-        <article
-            className={`relative rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10 w-full min-w-2xs max-w-sm ${containerBg}`}
-            role="article"
-            aria-labelledby={`game-title-${gameId}`}
-        >
+        <article className={`relative rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10 w-full min-w-2xs max-w-sm ${containerBg}`}>
 
-            {/* Edit button */}
             <button 
                 onClick={() => onEdit(review)}
                 aria-label="Edit Review"
