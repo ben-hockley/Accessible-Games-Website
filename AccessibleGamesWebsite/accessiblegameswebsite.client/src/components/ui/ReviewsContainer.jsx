@@ -83,7 +83,7 @@ function UserReviewContainer({ dark }) {
 
       <>
         <p className="mt-1 text-sm text-gray-600">
-          You have 0 reviews
+          You have {userReviews.length} reviews
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 justify-items-center">
             {userReviews.map((userReview) => (
