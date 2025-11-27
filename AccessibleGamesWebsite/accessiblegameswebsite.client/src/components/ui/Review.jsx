@@ -30,8 +30,7 @@ function GameReview({ review, dark }) {
 
 function UserReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
     // render a list of review cards for the current user
-    const { gameId, gameName, reviewDate, rating, description } = review ?? {};
-    const imageSource = review?.gameImageUrl || null;
+    const { gameId, gameName, reviewDate, rating, description, thumbnail } = review ?? {};
 
     const containerBg = dark ? "bg-gray-900 text-white" : "bg-black text-gray-400";
 
@@ -43,10 +42,10 @@ function UserReview({ review, dark, onEdit = () => {}, onDelete = () => {} }) {
           style={{ willChange: 'transform, box-shadow' }}
         >
           <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
-              {imageSource ? (
+              {thumbnail ? (
                   <img
-                      src={imageSource}
-                      alt={`${title} image`}
+                      src={thumbnail}
+                      alt={`${gameName} image`}
                       className="w-full h-full object-cover"
                       draggable="false"
                   />

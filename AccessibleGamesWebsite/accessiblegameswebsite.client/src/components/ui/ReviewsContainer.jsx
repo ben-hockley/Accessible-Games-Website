@@ -16,6 +16,7 @@ async function fetchReviews() {
             throw new Error("Failed to fetch reviews");
         }
         const data = await response.json();
+        console.log("Fetched reviews:", data);
         setGameReviews(data);
     } catch (error) {
         console.error("Error fetching reviews:", error);

@@ -71,7 +71,8 @@ public static class ReviewsEndpoints
                     x.Review.Rating,
                     x.Review.Description,
                     x.Review.GameId,
-                    GameName = x.Game != null ? x.Game.GameName : "Unknown", // change .Name if your Game entity uses Title or another prop
+                    GameName = x.Game != null ? x.Game.GameName : "Unknown",
+                    thumbnail = x.Game != null ? x.Game.thumbnail : null,
                     x.Review.UserId,
                     Username = x.Review.User != null ? x.Review.User.UserName : "Unknown"
                 })
