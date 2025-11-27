@@ -49,6 +49,7 @@ function BrowseGames({ initialGames = [], dark }) {
         return String(g.gameName);
     }
 
+    // Sort the games alphabetically A-Z / Z-A
     function sortAlphabetical(list, desc = false) {
         const sorted = [...list].sort((a, b) => {
             const A = getTitle(a).toUpperCase();
@@ -60,6 +61,7 @@ function BrowseGames({ initialGames = [], dark }) {
         return desc ? sorted.reverse() : sorted;
     }
     
+    // Get the release time as a timestamp => Use this to sort the games by release date
     function getReleaseTime(game) {
         if (!game) return 0;
         const val = game.releaseDate ?? game.released ?? game.release ?? null;
@@ -73,9 +75,34 @@ function BrowseGames({ initialGames = [], dark }) {
         }
     }
 
-    function handleSort(option) {
+    async function handleSort(option) {
         if (!Array.isArray(games)) return;
         let sorted = [...games];
+
+        // helper to safely get id for a game
+        const getId = (g) => g?.gameId ?? g?.id ?? null;
+
+        // compute averages in parallel, but tolerate failures per-game
+        const computeAverages = async (list) => {
+            const results = await Promise.all(list.map(async (g) => {
+                const id = getId(g);
+                if (!id) return { game: g, avg: 0, count: 0 };
+                try {
+                    const res = await fetch(`/api/reviews?gameId=${encodeURIComponent(id)}`);
+                    if (!res.ok) return { game: g, avg: 0, count: 0 };
+                    const data = await res.json();
+                    const gameReviews = Array.isArray(data) ? data.filter(r => String(r.gameId ?? r.gameId) === String(id)) : [];
+                    const ratings = gameReviews.map(r => Number(r.rating) || 0).filter(n => n >= 0);
+                    const count = ratings.length;
+                    const avg = count > 0 ? Math.round((ratings.reduce((a, b) => a + b, 0) / count) * 10) / 10 : 0;
+                    return { game: g, avg, count };
+                } catch {
+                    return { game: g, avg: 0, count: 0 };
+                }
+            }));
+            return results;
+        };
+
         switch (option) {
             case 'az':
                 sorted = sortAlphabetical(games, false);
@@ -89,6 +116,18 @@ function BrowseGames({ initialGames = [], dark }) {
             case 'oldest':
                 sorted = [...games].sort((a, b) => getReleaseTime(a) - getReleaseTime(b));
                 break;
+            case 'rating-desc': {
+                const withAvg = await computeAverages(games);
+                withAvg.sort((a, b) => (b.avg ?? 0) - (a.avg ?? 0));
+                sorted = withAvg.map(x => x.game);
+                break;
+            }
+            case 'rating-asc': {
+                const withAvg = await computeAverages(games);
+                withAvg.sort((a, b) => (a.avg ?? 0) - (b.avg ?? 0));
+                sorted = withAvg.map(x => x.game);
+                break;
+            }
             default:
                 sorted = [...games];
         }
