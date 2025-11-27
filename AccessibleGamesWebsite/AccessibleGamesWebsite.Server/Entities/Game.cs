@@ -14,5 +14,7 @@ public class Game
     public required List<int> CategoryId { get; set; } // Potentially change to a List<int> if multiple categories per game?
     //public Category? Category { get; set; } -> Add these when relational model is set up
     public required string thumbnail { get; set; }
+    
+    public required string trailer { get; set; }
 
 }
