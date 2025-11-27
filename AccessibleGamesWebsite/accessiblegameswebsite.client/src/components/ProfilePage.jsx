@@ -72,10 +72,16 @@ export default function ProfilePage() {
                 {user?.username ? user.username.charAt(0).toUpperCase() : 'B'}
               </div>
 
-              <button className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white hover:bg-slate-800/90">
-                <BiUpload className="w-4 h-4" />
-                Upload Picture
-              </button>
+              <div className="flex gap-3">
+                <button className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white hover:bg-slate-800/90">
+                  <BiUpload className="w-4 h-4" />
+                  Upload Picture
+                </button>
+
+                <button onClick={handleLogout} className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 border border-red-700 rounded-md text-sm text-white hover:bg-red-700">
+                  Logout
+                </button>
+              </div>
 
               <div className="text-xs text-slate-400">Recommended: Square image, at least 200x200 pixels</div>
             </div>
@@ -131,9 +137,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-6 flex justify-end">
-          <button onClick={handleLogout} className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Logout</button>
-        </div>
+        
       </div>
     </div>
   );
