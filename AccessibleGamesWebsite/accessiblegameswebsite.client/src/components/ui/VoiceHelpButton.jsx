@@ -1,9 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { FiHelpCircle } from "react-icons/fi";
-import VoiceHelp from "../VoiceHelp.jsx";
 
-export default function VoiceHelpButton() {
-  const [open, setOpen] = useState(false);
+export default function VoiceHelpButton({ setShowVoiceHelp }) {
 
   const buttonStyle = {
     position: "fixed",
@@ -24,12 +22,8 @@ export default function VoiceHelpButton() {
   };
 
   return (
-    <>
-      <div style={buttonStyle} onClick={() => setOpen(true)}>
-        <FiHelpCircle size={24} />
-      </div>
-
-      {open && <VoiceHelp onClose={() => setOpen(false)} />}
-    </>
+    <div style={buttonStyle} onClick={() => setShowVoiceHelp(true)}>
+      <FiHelpCircle size={24} />
+    </div>
   );
 }
