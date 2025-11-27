@@ -63,6 +63,9 @@ export default function ContactUsPage() {
           {/* IMPORTANT: Make this section ONLY visible when the user is signed in */}
           <PageCardSection>
             <PageCardTitle>Contact Form</PageCardTitle>
+            <PageCardText role="status" className="text-sm text-yellow-800 bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-200 p-3 rounded mb-4 border border-yellow-300">
+              <strong>Note:</strong> The contact form is not available yet. Please contact us by email at <a href="mailto:support@accessiplay.com" className="underline">support@accessiplay.com</a> for the time being.
+            </PageCardText>
             <PageCardText>
                 <input type="text" placeholder="Your Name" className="w-full mb-4 p-2 border border-gray-300 rounded" />
                 <input type="text" placeholder="Subject" className="w-full mb-4 p-2 border border-gray-300 rounded" />
