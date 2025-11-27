@@ -192,14 +192,20 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
                     </p>
                 )}
 
-                <div className="mt-3 flex items-center gap-2">
-                    <FaStar className="text-yellow-400" aria-hidden="true" />
-                    <span className="text-sm text-gray-200" aria-hidden="true">
-                        {avgRating === null ? '—' : avgRating.toFixed(1)}
-                    </span>
-                    <span className="text-sm text-gray-400 ml-2" aria-hidden="true">
+                <div className="mt-3 flex items-center justify-around gap-4">
+                    <div
+                        className="inline-flex items-center text-sm text-gray-200 gap-1"
+                        aria-label={avgRating === null ? 'Average rating not available' : `Average rating ${avgRating.toFixed(1)} out of 5`}
+                    >
+                        <FaStar className="text-yellow-400" aria-hidden="true" />
+                        {/* Fetches and displays the average star rating of the game's reviews */}
+                        <span>{avgRating === null ? '—' : avgRating.toFixed(1)}</span>
+                    </div>
+
+                    <div className="text-sm text-gray-400" aria-label={reviewCount === null ? 'Review count not available' : `${reviewCount} reviews`}>
+                        {/* Fetches and displays the total number of reviews for the game */}
                         {reviewCount === null ? '— reviews' : `${reviewCount} reviews`}
-                    </span>
+                    </div>
                 </div>
 
                 {(categoryText || accessibilityText) && (
