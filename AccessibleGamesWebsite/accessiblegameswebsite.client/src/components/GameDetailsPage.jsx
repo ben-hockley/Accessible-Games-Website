@@ -1,6 +1,13 @@
 import React from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 
+function toEmbedUrl(raw) {
+    if (!raw) return null;
+    if (raw.includes("youtube.com/watch?v=")) return raw.replace("watch?v=", "embed/");
+    if (raw.includes("youtu.be/")) return raw.replace("youtu.be/", "www.youtube.com/embed/");
+    return raw;
+}
+
 export default function GameDetailsPage({ dark }) {
     const { id } = useParams();
     const location = useLocation();
@@ -12,10 +19,12 @@ export default function GameDetailsPage({ dark }) {
     const text = dark ? "text-white" : "text-gray-900";
     const backBtnOverrides = dark ? "!bg-transparent !text-white" : "!bg-transparent !text-gray-900";
 
+    const rawTrailer = game?.trailer ?? game?.trailerUrl ?? game?.trailer_link ?? null;
+    const embedUrl = toEmbedUrl(rawTrailer);
+
     return (
         <div className="w-full flex justify-center px-4 pt-20 pb-5">
             <div className={`w-full ${text} space-y-6`}>
-
                 <div className="flex justify-start">
                     <button
                         onClick={() => navigate(-1)}
@@ -29,7 +38,6 @@ export default function GameDetailsPage({ dark }) {
                     <p className="text-left">No game data passed. Game ID: {id}</p>
                 ) : (
                     <>
-                        {/* Game Info Panel */}
                         <div className={`flex w-[98%] items-start gap-6 ${gamePanelBg} p-6 rounded-xl shadow-md`}>
                             {game.thumbnail && (
                                 <img
@@ -41,35 +49,26 @@ export default function GameDetailsPage({ dark }) {
 
                             <div className="flex-1 space-y-3 text-left">
                                 <h2 className="text-3xl font-semibold">{game.gameName}</h2>
-                                {game.author && (
-                                    <p className="text-lg"><strong>Author:</strong> {game.author}</p>
-                                )}
+                                {game.author && <p className="text-lg"><strong>Author:</strong> {game.author}</p>}
                                 <div className="space-y-1">
                                     {game.rating && <p><strong>Rating:</strong> {game.rating}</p>}
                                     {game.reviewCount && <p><strong>Reviews:</strong> {game.reviewCount}</p>}
                                     <p><strong>Release Date:</strong> {game.releaseDate}</p>
                                 </div>
-                                <p className="leading-relaxed">
-                                    <strong>Description:</strong> {game.description}
-                                </p>
-                                {Array.isArray(game.categoryId) && (
-                                    <p><strong>Categories:</strong> {game.categoryId.join(", ")}</p>
-                                )}
-                                {Array.isArray(game.accessibilitiesIds) && (
-                                    <p><strong>Accessibilities:</strong> {game.accessibilitiesIds.join(", ")}</p>
-                                )}
+                                <p className="leading-relaxed"><strong>Description:</strong> {game.description}</p>
+                                {Array.isArray(game.categoryId) && <p><strong>Categories:</strong> {game.categoryId.join(", ")}</p>}
+                                {Array.isArray(game.accessibilitiesIds) && <p><strong>Accessibilities:</strong> {game.accessibilitiesIds.join(", ")}</p>}
                             </div>
                         </div>
 
-                        {/* Trailer Panel — now correctly stacked below */}
                         <div className={`flex flex-col w-[98%] ${trailerPanelBg} p-6 rounded-xl shadow-md text-left`}>
                             <h3 className="text-2xl font-semibold mb-4">Trailer</h3>
 
-                            {game.trailerUrl ? (
+                            {embedUrl ? (
                                 <div className="relative w-full pb-[56.25%] rounded-lg overflow-hidden">
                                     <iframe
                                         className="absolute top-0 left-0 w-full h-full"
-                                        src={game.trailerUrl}
+                                        src={embedUrl}
                                         title={`${game.gameName} trailer`}
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                         allowFullScreen

@@ -275,6 +275,10 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("trailer")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("GameId");
 
                     b.ToTable("Games");
@@ -288,7 +292,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A sandbox game that allows players to build and explore virtual worlds made of blocks.",
                             GameName = "Minecraft",
                             ReleaseDate = new DateOnly(2011, 11, 18),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/b/b6/Minecraft_2024_cover_art.png"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/b/b6/Minecraft_2024_cover_art.png",
+                            trailer = "https://www.youtube.com/watch?v=MmB9b5njVbA"
                         },
                         new
                         {
@@ -298,7 +303,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "An open-world adventure game where players explore the kingdom of Hyrule and complete quests to save Princess Zelda.",
                             GameName = "The Legend of Zelda: Breath of the Wild",
                             ReleaseDate = new DateOnly(2017, 3, 3),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+                            trailer = "https://www.youtube.com/watch?v=1rPxiXXxftE"
                         },
                         new
                         {
@@ -308,7 +314,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A farming simulation game where players can grow crops, raise animals, and build relationships with the townspeople.",
                             GameName = "Stardew Valley",
                             ReleaseDate = new DateOnly(2016, 2, 26),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/f/fd/Logo_of_Stardew_Valley.png"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/f/fd/Logo_of_Stardew_Valley.png",
+                            trailer = "https://www.youtube.com/watch?v=ot7uXNQskhs"
                         },
                         new
                         {
@@ -318,7 +325,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A platformer game that follows a young woman named Madeline as she climbs a mountain while dealing with her inner struggles.",
                             GameName = "Celeste",
                             ReleaseDate = new DateOnly(2018, 1, 25),
-                            thumbnail = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525"
+                            thumbnail = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525",
+                            trailer = "https://www.youtube.com/watch?v=iofYDsA2yqg"
                         },
                         new
                         {
@@ -328,7 +336,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A team-based multiplayer first-person shooter where players choose from a roster of heroes with unique abilities to complete objectives.",
                             GameName = "Overwatch",
                             ReleaseDate = new DateOnly(2016, 5, 24),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg",
+                            trailer = "https://www.youtube.com/watch?v=FqnKB22pOC0"
                         },
                         new
                         {
@@ -338,7 +347,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A life simulation game where players can create and customize their own island paradise, interact with anthropomorphic animal villagers, and participate in various activities.",
                             GameName = "Animal Crossing: New Horizons",
                             ReleaseDate = new DateOnly(2020, 3, 20),
-                            thumbnail = "https://animalcrossingworld.com/wp-content/uploads/2020/02/animal-crossing-new-horizons-key-artwork-january-2020-9000wide-790x444.jpg"
+                            thumbnail = "https://animalcrossingworld.com/wp-content/uploads/2020/02/animal-crossing-new-horizons-key-artwork-january-2020-9000wide-790x444.jpg",
+                            trailer = "https://www.youtube.com/watch?v=_3YNL0OWio0"
                         },
                         new
                         {
@@ -348,7 +358,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A rogue-like dungeon crawler where players control Zagreus, the son of Hades, as he attempts to escape the Underworld.",
                             GameName = "Hades",
                             ReleaseDate = new DateOnly(2020, 9, 17),
-                            thumbnail = "https://www.rpgfan.com/wp-content/uploads/2020/08/Hades-Cover-Art.jpg"
+                            thumbnail = "https://www.rpgfan.com/wp-content/uploads/2020/08/Hades-Cover-Art.jpg",
+                            trailer = "https://www.youtube.com/watch?v=91t0ha9x0AE"
                         },
                         new
                         {
@@ -358,7 +369,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A life simulation game where players create and control virtual people, build homes, and guide them through various life experiences.",
                             GameName = "The Sims 4",
                             ReleaseDate = new DateOnly(2014, 9, 2),
-                            thumbnail = "https://i.etsystatic.com/40271594/r/il/2ba170/6143825903/il_1588xN.6143825903_dkzv.jpg"
+                            thumbnail = "https://i.etsystatic.com/40271594/r/il/2ba170/6143825903/il_1588xN.6143825903_dkzv.jpg",
+                            trailer = "https://www.youtube.com/watch?v=GJENRAB4ykA"
                         },
                         new
                         {
@@ -368,7 +380,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A battle royale game where players compete to be the last person or team standing on an ever-shrinking map.",
                             GameName = "Fortnite",
                             ReleaseDate = new DateOnly(2017, 7, 21),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/ae/Fortnite_Save_The_World.jpg"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/ae/Fortnite_Save_The_World.jpg",
+                            trailer = "https://www.youtube.com/watch?v=2gUtfBmw86Y"
                         },
                         new
                         {
@@ -378,7 +391,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A turn-based strategy game where players build and expand their own civilization from ancient times to the modern era.",
                             GameName = "Civilization VI",
                             ReleaseDate = new DateOnly(2016, 10, 21),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/3/3b/Civilization_VI_cover_art.jpg"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/3/3b/Civilization_VI_cover_art.jpg",
+                            trailer = "https://www.youtube.com/watch?v=5KdE0p2joJw"
                         },
                         new
                         {
@@ -388,7 +402,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "A football simulation game that features realistic gameplay, licensed teams and players, and various game modes including career mode and ultimate team.",
                             GameName = "FIFA 23",
                             ReleaseDate = new DateOnly(2022, 9, 27),
-                            thumbnail = "https://fifauteam.com/images/covers/fifa23/small/standard-ng.webp"
+                            thumbnail = "https://fifauteam.com/images/covers/fifa23/small/standard-ng.webp",
+                            trailer = "https://www.youtube.com/watch?v=o3V-GvvzjE4"
                         },
                         new
                         {
@@ -398,7 +413,8 @@ namespace AccessibleGamesWebsite.Server.Data.Migrations
                             Description = "An action-adventure game that follows Kratos and his son Atreus as they journey through Norse mythology to fulfill a personal quest.",
                             GameName = "God of War",
                             ReleaseDate = new DateOnly(2018, 4, 20),
-                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg"
+                            thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg",
+                            trailer = "https://www.youtube.com/watch?v=K0u_kAWLJOA"
                         });
                 });
 
