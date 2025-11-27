@@ -42,6 +42,23 @@ describe('ProfilePage', () => {
     // favourites count is shown as '3 favourites' inside the Favourites box/link
     expect(screen.getByText(/3 favourites/i)).toBeInTheDocument();
   });
+  
+  // Test that the profile page displays the correct number of user reviews.
+  test('displays the correct number of user reviews', async () => {
+    // mock fetch to return two reviews
+    const mockReviews = [{ reviewId: 1 }, { reviewId: 2 }];
+    global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(mockReviews) }));
+
+    render(<ProfilePage />);
+
+    // the component shows '2 reviews' once the fetch resolves
+    const reviewsText = await screen.findByText(/2 reviews/i);
+    expect(reviewsText).toBeInTheDocument();
+
+    // cleanup mock
+    global.fetch.mockRestore?.();
+    delete global.fetch;
+  });
 
   test("shows the user's email in the email field", () => {
     render(<ProfilePage />);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useNavigate } from 'react-router-dom';
 import { BiUser, BiUpload, BiStar, BiHeart } from 'react-icons/bi';
@@ -15,6 +15,40 @@ export default function ProfilePage() {
   }
 
   //const memberSince = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  const [reviewsCount, setReviewsCount] = useState(null);
+
+  // fetch user reviews (same approach as UserReviewContainer)
+  useEffect(() => {
+    if (!token) return;
+
+    let mounted = true;
+
+    (async () => {
+      try {
+        const res = await fetch(`/api/reviews/user`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token ?? ''}`,
+          },
+        });
+
+        if (!mounted) return;
+
+        if (!res.ok) {
+          setReviewsCount(0);
+          return;
+        }
+
+        const data = await res.json();
+        setReviewsCount(Array.isArray(data) ? data.length : 0);
+      } catch (err) {
+        if (mounted) setReviewsCount(0);
+      }
+    })();
+
+    return () => { mounted = false; };
+  }, [token]);
 
   const usernameValue = user?.username && !String(user.username).includes('@') ? user.username : '';
   const emailValue = user?.email ?? (user?.username && String(user.username).includes('@') ? user.username : '');
@@ -74,7 +108,7 @@ export default function ProfilePage() {
                 <div>
                   <div className="text-xs text-slate-400">Total Reviews</div>
                   {/* Pull the number of user reviews here */}
-                  <a href="/myReviews"><div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> 0 reviews</div></a>
+                  <a href="/myReviews"><div className="mt-1 flex items-center gap-2 text-white"><BiStar className="text-yellow-400" /> {reviewsCount === null ? '— reviews' : `${reviewsCount} reviews`}</div></a>
                 </div>
               </div>
 
