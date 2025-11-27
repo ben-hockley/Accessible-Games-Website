@@ -2,9 +2,11 @@ import React from 'react';
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useNavigate } from 'react-router-dom';
 import { BiUser, BiUpload, BiStar, BiHeart } from 'react-icons/bi';
+import { useFavourites } from '@/hooks/useFavourites.js';
 
 export default function ProfilePage() {
-  const { user, logout } = useAuth();
+  const { user, logout, token, isLoggedIn } = useAuth();
+  const { favourites } = useFavourites([], token, isLoggedIn);
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -65,7 +67,7 @@ export default function ProfilePage() {
                 <div>
                   <div className="text-xs text-slate-400">Favourites</div>
                   {/* Pull the number of user favourites here */}
-                  <a href="/favourites"><div className="mt-1 flex items-center gap-2 text-white"><BiHeart className="text-red-400" /> 0 favourites</div></a>
+                  <a href="/favourites"><div className="mt-1 flex items-center gap-2 text-white"><BiHeart className="text-red-400" /> {Array.isArray(favourites) ? `${favourites.length} favourites` : '0 favourites'}</div></a>
                 </div>
                 }
 
