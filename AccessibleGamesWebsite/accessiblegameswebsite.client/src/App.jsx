@@ -70,7 +70,7 @@ function App() {
           <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
           <Route path="/favourites" element={<FavouritesPage />} />
           <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
-          <Route path="/game/:id" element={<GameDetailsPage />} />
+          <Route path="/game/:id" element={<GameDetailsPage dark={dark}/>} />
         </Routes>
 
         <Footer dark={dark} />
