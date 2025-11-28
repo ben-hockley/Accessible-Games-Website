@@ -11,8 +11,15 @@ export default function GameDetailsPage({ dark }) {
     const otherPanelBg = dark ? "bg-black" : "bg-gray-100";
     const text = dark ? "text-white" : "text-gray-900";
     const backBtnOverrides = dark ? "!bg-transparent !text-white" : "!bg-transparent !text-gray-900";
-    
-    console.log(game)
+
+    const categoryLabels = new Map([
+        [1, 'Action'],
+        [2, 'Adventure'],
+        [3, 'RPG'],
+        [4, 'Simulation'],
+        [5, 'Strategy'],
+        [6, 'Sports']
+    ]);
     
     return (
         <div className="w-full flex justify-center px-4 pt-20 pb-5">
@@ -37,7 +44,7 @@ export default function GameDetailsPage({ dark }) {
                                 <img
                                     src={game.thumbnail}
                                     alt={`${game.gameName} thumbnail`}
-                                    className="w-72 h-72 object-cover rounded-lg flex-shrink-0"
+                                    className="w-72 h-72 object-cover rounded-lg shrink-0"
                                 />
                             )}
 
@@ -49,14 +56,27 @@ export default function GameDetailsPage({ dark }) {
                                 <div className="space-y-1">
                                     {game.rating && <p><strong>Rating:</strong> {game.rating}</p>}
                                     {game.reviewCount && <p><strong>Reviews:</strong> {game.reviewCount}</p>}
-                                    <p><strong>Release Date:</strong> {game.releaseDate}</p>
+                                    <p>Released {game.releaseDate}</p>
                                 </div>
                                 <p className="leading-relaxed">
-                                    <strong>Description:</strong> {game.description}
+                                    {game.description}
                                 </p>
                                 {Array.isArray(game.categoryId) && (
-                                    <p><strong>Categories:</strong> {game.categoryId.join(", ")}</p>
+                                    <div>
+                                        <strong>Categories</strong>
+                                        <div className="mt-1 flex flex-wrap gap-x-4">
+                                            {game.categoryId.map(catId => (
+                                                <span
+                                                    key={catId}
+                                                    className="bg-gray-700 text-white px-2 py-1 rounded-md text-sm"
+                                                >
+                                                    {categoryLabels.get(catId) ?? `Category ${catId}`}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
                                 )}
+
                             </div>
                         </div>
 
