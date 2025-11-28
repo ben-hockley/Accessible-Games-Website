@@ -1,5 +1,13 @@
 import React from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
+import GameReviewsContainer from "@/components/ui/ReviewsContainer.jsx";
+
+function toEmbedUrl(raw) {
+    if (!raw) return null;
+    if (raw.includes("youtube.com/watch?v=")) return raw.replace("watch?v=", "embed/");
+    if (raw.includes("youtu.be/")) return raw.replace("youtu.be/", "www.youtube.com/embed/");
+    return raw;
+}
 
 export default function GameDetailsPage({ dark }) {
     const { id } = useParams();
@@ -38,7 +46,6 @@ export default function GameDetailsPage({ dark }) {
                     <p className="text-left">No game data passed. Game ID: {id}</p>
                 ) : (
                     <>
-                        {/* Game Info Panel */}
                         <div className={`flex w-[98%] items-start gap-6 ${gamePanelBg} p-6 rounded-xl shadow-md`}>
                             {game.thumbnail && (
                                 <img
@@ -84,11 +91,11 @@ export default function GameDetailsPage({ dark }) {
                         <div className={`flex flex-col w-[98%] ${otherPanelBg} p-6 rounded-xl shadow-md text-left`}>
                             <h3 className="text-2xl font-semibold mb-4">Trailer</h3>
 
-                            {game.trailerUrl ? (
+                            {embedUrl ? (
                                 <div className="relative w-full pb-[56.25%] rounded-lg overflow-hidden">
                                     <iframe
                                         className="absolute top-0 left-0 w-full h-full"
-                                        src={game.trailerUrl}
+                                        src={embedUrl}
                                         title={`${game.gameName} trailer`}
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                         allowFullScreen
@@ -127,13 +134,9 @@ export default function GameDetailsPage({ dark }) {
                                 <p className="opacity-70">No accessibility features listed.</p>
                             )}
                         </div>
-                        
-                        {/* Reviews Panel */}
-                        <div className={`flex flex-col w-[98%] ${otherPanelBg} p-6 rounded-xl shadow-md text-left`}>
-                            <h3 className="text-2xl font-semibold mb-4">Reviews</h3>
-                            {/* No content yet */}
-                        </div>
 
+                        <GameReviewsContainer dark={dark} gameId={id} />
+                        
                     </>
                 )}
             </div>
