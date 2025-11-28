@@ -1,16 +1,19 @@
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
-import { BiHomeAlt, BiCog, BiUser, BiHeart} from "react-icons/bi";
+import { BiHomeAlt, BiCog, BiUser, BiHeart, BiLogOut , BiStar} from "react-icons/bi";
 import Button from '@/components/ui/Button';
 import SettingsPanel from '@/components/ui/SettingsPanel';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
     const { isLoggedIn, user, logout } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
     
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
     const activeBg = dark ? "bg-white text-black" : "bg-black text-white";
@@ -64,6 +67,25 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                 </>
                             )}
                         </NavLink>
+                        
+                        )}
+                    {isLoggedIn && (
+                        <NavLink
+                            to="/myReviews"
+                            className={({ isActive }) =>
+                                `flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${
+                                    isActive ? activeBg : inactiveBg
+                                }`
+                            }
+                        >
+                            {({ isActive }) => (
+                                <>
+                                    <BiStar className={`text-xl md:text-lg ${isActive ? activeText : inactiveText}`} />
+                                    <span className={`${isActive ? activeText : inactiveText}`}>My Reviews</span>
+                                </>
+                            )}
+                        </NavLink>
+                        
                         )}
                 </div>
 
@@ -81,25 +103,56 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                     </Button>
 
                     {isLoggedIn ? (
-                        <a
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                logout();
-                            }}
-                            className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
-                        >
-                            <BiUser className={`text-xl md:text-lg ${activeText}`} />
-                            <span className={activeText}>{user?.username}</span>
-                        </a>
+                        <div className="relative">
+                            <button
+                                type="button"
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                onClick={() => setMenuOpen(prev => !prev)}
+                                className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
+                            >
+                                <BiUser className={`text-xl md:text-lg ${activeText}`} />
+                                <span className={activeText}>{user?.username}</span>
+                            </button>
+
+                            {menuOpen && (
+                                <div role="menu" aria-label="My Account" className="absolute right-0 mt-2 w-56 bg-slate-900 text-white rounded-lg shadow-xl z-50 ring-1 ring-black/40">
+                                    <div className="px-4 py-3 border-b border-slate-700">
+                                        <div className="text-sm font-semibold">My Account</div>
+                                    </div>
+
+                                    <div className="flex flex-col px-2 py-2">
+                                        <NavLink
+                                            to="/profile-page"
+                                            role="menuitem"
+                                            onClick={() => setMenuOpen(false)}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800"
+                                        >
+                                            <BiUser className="w-5 h-5 text-slate-200" />
+                                            <span className="text-sm">Profile</span>
+                                        </NavLink>
+                                    </div>
+                                    <div className="flex flex-col px-2 py-2">
+                                        <button
+                                            role="menuitem"
+                                            onClick={() => { setMenuOpen(false); logout(); if (location?.pathname === '/profile-page') navigate('/'); }}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800"
+                                        >
+                                            <BiLogOut className="w-5 h-5 text-slate-200" />
+                                            <span className="text-sm">Logout</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     ) : (
-                        <a
-                            href="/login"
+                        <NavLink
+                            to="/login"
                             className={`flex items-center justify-center gap-2 h-12 min-w-12 px-3 rounded-lg transition duration-200 md:h-10 md:text-lg md:px-2 ${activeBg}`}
                         >
                             <BiUser className={`text-xl md:text-lg ${activeText}`} />
                             <span className={activeText}>Login</span>
-                        </a>
+                        </NavLink>
                     )}
                 </div>
             </nav>

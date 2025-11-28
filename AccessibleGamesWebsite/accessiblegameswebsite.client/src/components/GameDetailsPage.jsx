@@ -28,6 +28,9 @@ export default function GameDetailsPage({ dark }) {
         [5, 'Strategy'],
         [6, 'Sports']
     ]);
+
+    const rawTrailer = game?.trailer ?? game?.trailerUrl ?? game?.trailer_link ?? null;
+    const embedUrl = toEmbedUrl(rawTrailer);
     
     return (
         <div className="w-full flex justify-center px-4 pt-20 pb-5">

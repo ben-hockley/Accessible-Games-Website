@@ -33,6 +33,7 @@ public static class GamesEndpoints
                     GameName = game.GameName,
                     Description = game.Description,
                     Thumbnail = game.thumbnail,
+                    Trailer = game.trailer, // <-- added trailer
                     ReleaseDate = game.ReleaseDate,
                     AccessibilitiesIds = game.AccessibilitiesIds,
                     Accessibilities = accessibilities,
@@ -64,6 +65,7 @@ public static class GamesEndpoints
                 GameName = game.GameName,
                 Description = game.Description,
                 Thumbnail = game.thumbnail,
+                Trailer = game.trailer, // <-- added trailer
                 ReleaseDate = game.ReleaseDate,
                 AccessibilitiesIds = game.AccessibilitiesIds,
                 Accessibilities = accessibilities,
@@ -93,6 +95,7 @@ public static class GamesEndpoints
             game.ReleaseDate = updatedGame.ReleaseDate;
             game.AccessibilitiesIds = updatedGame.AccessibilitiesIds;
             game.CategoryId = updatedGame.CategoryId;
+            game.trailer = updatedGame.trailer; // <-- updated trailer
 
             await dbContext.SaveChangesAsync();
             return Results.Ok(updatedGame);
