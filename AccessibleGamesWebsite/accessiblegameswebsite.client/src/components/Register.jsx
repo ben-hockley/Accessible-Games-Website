@@ -1,9 +1,11 @@
 import AuthCard from './ui/AuthCard';
 import { useState } from 'react';
+import { useAuth } from './AuthenticationProvider.jsx';
 
 function Register() {
     
     const [errors, setErrors] = useState([]);
+    const { login } = useAuth();
     
     async function handleSubmit(e) {
         e.preventDefault();
@@ -22,30 +24,72 @@ function Register() {
         
         // Send the request and store the result contents
         const result = await fetch("http://localhost:5290/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
         });
-        
+
         // If not ok... (Bad request etc)
         if (!result.ok) {
-            const errorResponse = await result.json();
-            const message = Object.values(errorResponse.errors).flat();
-            
-            setErrors(message);
-            return;
+          const errorResponse = await result.json();
+          const message = Object.values(errorResponse.errors).flat();
+
+          setErrors(message);
+          return;
         }
-        
+
+        // Try to parse any returned data (some backends return tokens on register)
+        const successData = await result.json().catch(() => ({}));
+
+        // If registration returned tokens, log the user in immediately.
+        try {
+          if (successData?.accessToken) {
+            // store tokens
+            localStorage.setItem('accessToken', successData.accessToken);
+            if (successData.refreshToken) localStorage.setItem('refreshToken', successData.refreshToken);
+            // update auth context if available
+            if (typeof login === 'function') {
+              // prefer username if returned, otherwise use email
+              const username = successData.username || data.email;
+              await login(successData.accessToken, { username });
+            }
+          } else {
+            // If register did not return tokens, attempt login using credentials
+            const loginRes = await fetch('http://localhost:5290/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: data.email, password: data.password })
+            });
+            if (loginRes.ok) {
+              const loginData = await loginRes.json().catch(() => ({}));
+              if (loginData?.accessToken) {
+                localStorage.setItem('accessToken', loginData.accessToken);
+                if (loginData.refreshToken) localStorage.setItem('refreshToken', loginData.refreshToken);
+                if (typeof login === 'function') {
+                  await login(loginData.accessToken, { username: loginData.username || data.email });
+                }
+              }
+            }
+          }
+        } catch (err) {
+          // ignore login errors - user is registered but may need to login manually
+          console.error('Auto-login after register failed', err);
+        }
+
         // Clear the form
         setForm({
-            username: "",
-            email: "",
-            password: "",
-            confirmPassword: ""
+          username: "",
+          email: "",
+          password: "",
+          confirmPassword: ""
         });
-        
-        // If its this far its registered.
+
         console.log("Register successfully");
+
+        // Redirect to homepage (user should now be logged in)
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 100);
     }
 
     // React State for the form fields.
@@ -102,7 +146,7 @@ function Register() {
         </div>
 
           <div>
-          <button type="submit" aria-label="Create account" className="w-full py-2 bg-white text-black rounded-md">Create account</button>
+          <button type="submit" aria-label="Create account" className="w-full text-white px-4 py-2 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200">Create account</button>
         </div>
       </form>
     </AuthCard>

@@ -48,9 +48,26 @@ export function AuthenticationProvider({ children }) {
         return () => (cancelled = true);
     }, []);
 
-    const login = (accessToken) => {
+    const login = async (accessToken, userObj) => {
         localStorage.setItem("accessToken", accessToken);
         setToken(accessToken);
+        if (userObj) {
+            setUser(userObj);
+            return;
+        }
+
+        // If no user object provided, fetch user info from server
+        try {
+            const res = await fetch("http://localhost:5290/pingAuthentication", {
+                headers: { Authorization: `Bearer ${accessToken}` }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                setUser({ username: data.username });
+            }
+        } catch {
+            // ignore errors here; user will remain null until next check
+        }
     };
 
     const logout = () => {

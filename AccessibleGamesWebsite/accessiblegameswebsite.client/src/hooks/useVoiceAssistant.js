@@ -1,0 +1,275 @@
+import { useState, useEffect } from "react";
+import SpeechRecognition, { useSpeechRecognition } from "react-speech-recognition";
+
+export default function useVoiceAssistant(micEnabled, { 
+  setSelectedGenres,
+  setSelectedAccessibilities,
+  genreMap,
+  accessibilityMap,
+  setShowVoiceHelp,
+  setHelpTab
+ } = {}
+) {
+
+  const [redirectUrl, setRedirectUrl] = useState("");
+  const [isAwake, setIsAwake] = useState(false);
+  const [lastCommandTime, setLastCommandTime] = useState(Date.now());
+  const [displayTranscript, setDisplayTranscript] = useState("");
+
+  function clearDisplayTranscript() {
+    setDisplayTranscript("");
+  }
+
+  function handleVoiceNavigation(spokenPage) {
+    const cleaned = spokenPage.toLowerCase().trim();
+
+    const synonyms = {
+      home: ["home", "homepage", "main page"],
+      login: ["login", "log in", "sign in", "sign-in", "account login"],
+      register: ["register", "sign up", "sign-up", "create account"],
+      "privacy policy": ["privacy policy", "privacy", "policy"],
+      "contact us": ["contact", "contact us", "support"],
+      "accessibility statement": ["accessibility", "accessibility statement"],
+      "browse": ["browse", "browse games", "game browser", "games"]
+    };
+
+    for (const page in synonyms) {
+      if (synonyms[page].some(s => cleaned.includes(s))) {
+        setRedirectUrl(page);
+        return;
+      }
+    }
+
+    setRedirectUrl(cleaned);
+  }
+
+  const commands = [
+
+    // Waking up the voice assistant
+    {
+      command: ["wake up", "hello", "hi"],
+      callback: () => {
+        if (!micEnabled) return;
+        setIsAwake(true);
+        setLastCommandTime(Date.now());
+        setDisplayTranscript("Assistant is now awake.");
+        resetTranscript();
+      }
+    },
+
+    // page navigation
+    {
+      command: ["open *", "go to *", "navigate to *", "take me to *"],
+      callback: (spokenPage) => {
+        if (!micEnabled || !isAwake) return;
+        setLastCommandTime(Date.now());
+        setDisplayTranscript(`Navigating to ${spokenPage}`);
+        handleVoiceNavigation(spokenPage);
+        resetTranscript();
+      }
+    },
+
+    // show voice help modal
+    {
+      command: ["help", "voice commands", "help me", "show voice commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("help");
+        setDisplayTranscript("Opening voice commands");
+        resetTranscript();
+      }
+    },
+
+    // close voice help modal
+    {
+      command: ["close help", "close voice help", "close voice commands", "exit help"],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        setShowVoiceHelp?.(false);
+        setDisplayTranscript("Closing voice help");
+        resetTranscript();
+      }
+    },
+
+    // show navigation commands
+    {
+      command: ["navigation commands", "show navigation commands", "open navigation commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("navigation");
+        setDisplayTranscript("Opening navigation commands");
+        resetTranscript();
+      }
+    },
+
+    // show filtering commands
+    {
+      command: ["filtering commands", "show filtering commands", "open filtering commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("filtering");
+        setDisplayTranscript("Opening filtering commands");
+        resetTranscript();
+      }
+    },
+
+    // show accessibility commands
+    {
+      command: ["accessibility commands", "show accessibility commands", "open accessibility commands"],
+      callback: () => {
+        setShowVoiceHelp?.(true);
+        setHelpTab?.("accessibility");
+        setDisplayTranscript("Opening accessibility commands");
+        resetTranscript();
+      }
+    },
+
+    // filtering commands
+    {
+      command: [
+        "filter *",
+        "filter by *",
+        "select * filter",
+      ],
+      callback: (phrase) => {
+        const cleaned = phrase.toLowerCase().trim();
+
+        // genre filters
+        Object.keys(genreMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedGenres?.(prev => [
+              ...new Set([...prev, genreMap[label]])
+            ]);
+          }
+        });
+
+        // accessibility filters
+        Object.keys(accessibilityMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedAccessibilities?.(prev => [
+              ...new Set([...prev, accessibilityMap[label]])
+            ]);
+          }
+        });
+        resetTranscript();
+      }
+    },
+
+    // clearing filters
+    {
+      command: [
+        "clear filters",
+        "reset filters",
+        "remove all filters",
+        "clear all filters",
+        "reset all filters"
+      ],
+      callback: () => {
+        if (!micEnabled || !isAwake) return;
+        setSelectedGenres?.([]);
+        setSelectedAccessibilities?.([]);
+        setLastCommandTime(Date.now());
+        setDisplayTranscript("Cleared all filters");
+        resetTranscript();
+      }
+    },
+
+    // clear one filter
+    {
+      command: [
+        "clear the * filter",
+        "remove the * filter",
+        "unselect the * filter"
+      ],
+      callback: (phrase) => {
+        const cleaned = phrase.toLowerCase().trim();
+        // genre filters
+        Object.keys(genreMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedGenres?.(prev => prev.filter(id => id !== genreMap[label]));
+          }
+        });
+
+        // accessibility filters
+        Object.keys(accessibilityMap || {}).forEach(label => {
+          if (cleaned.includes(label)) {
+            setSelectedAccessibilities?.(prev => prev.filter(id => id !== accessibilityMap[label]));
+          }
+        });
+
+        setDisplayTranscript(`Cleared ${phrase} filter`);
+        resetTranscript();
+      }
+    },
+
+    // scroll up
+    {
+      command: ["scroll up"],
+      callback: () => {
+        if (!micEnabled || !isAwake) return;
+        setLastCommandTime(Date.now());
+        setDisplayTranscript("Scroll up");
+        window.scrollBy({ top: -400, behavior: "smooth" });
+        resetTranscript();
+      }
+    },
+
+    // scroll down
+    {
+      command: ["scroll down"],
+      callback: () => {
+        if (!micEnabled || !isAwake) return;
+        setLastCommandTime(Date.now());
+        setDisplayTranscript("Scroll down");
+        window.scrollBy({ top: 400, behavior: "smooth" });
+        resetTranscript();
+      }
+    }
+
+  ]; 
+
+  const { transcript, resetTranscript } = useSpeechRecognition({ commands });
+
+ 
+  useEffect(() => {
+    SpeechRecognition.startListening({ continuous: true });
+  }, []);
+
+  // Auto-sleep after 30 seconds of inactivity
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isAwake && Date.now() - lastCommandTime > 30000) {
+        setIsAwake(false);
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isAwake, lastCommandTime]);
+
+  // Clear display transcript after 2 seconds
+  useEffect(() => {
+    if (!displayTranscript) return;
+    const timeout = setTimeout(() => {
+      clearDisplayTranscript();
+    }, 2000);
+    return () => clearTimeout(timeout);
+  }, [displayTranscript]);
+
+  
+  useEffect(() => {
+    if (!displayTranscript) return;
+    resetTranscript();
+  }, [displayTranscript]);
+
+  
+  useEffect(() => {
+    if (!micEnabled) {
+      SpeechRecognition.stopListening();
+      resetTranscript();
+      return;
+    }
+    SpeechRecognition.startListening({ continuous: true });
+  }, [micEnabled]);
+
+
+  return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript };
+}
