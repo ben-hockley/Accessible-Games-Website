@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaStar } from 'react-icons/fa';
 import { IoHeartDislikeOutline, IoHeart } from "react-icons/io5";
 
@@ -111,6 +112,7 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
     }, [id]);
 
     if (!game) return null;
+
     const title = game.title ?? game.gameName ?? 'Untitled';
     const thumbnail = game.thumbnail ?? null;
 
@@ -131,8 +133,6 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
 
     const releaseRaw = game.releaseDate ?? game.released ?? game.release ?? null;
     const releaseText = formatDateIfPossible(releaseRaw);
-
-    
     
     return (
         <article
@@ -143,8 +143,14 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
         >
             {onToggleFavourite && (
                 <button
-                    onClick={() => onToggleFavourite(id)}
+                    onClick={(e) => {
+                        // prevent the surrounding link navigation when toggling favourite
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onToggleFavourite(id);
+                    }}
                     className="absolute top-2 right-2 z-10 w-12! h-12! p-0! flex items-center justify-center rounded-full! bg-black/40 hover:bg-black/60 transition"
+                    aria-label={isFavourite ? 'Remove from favourites' : 'Add to favourites'}
                 >
                     {isFavourite ? (
                         <IoHeart size={22} className="text-red-500" />
@@ -153,44 +159,45 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
                     )}
                 </button>
             )}
-            
-            <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
-                {imageSource ? (
-                    <img
-                        src={imageSource}
-                        alt={`${title} image`}
-                        className="w-full h-full object-cover"
-                        draggable="false"
-                    />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        No image
-                    </div>
-                )}
-            </div>
 
-            <div className="p-3 flex-1 flex flex-col">
-                <h3 id={`game-title-${id}`} className="text-lg font-semibold truncate">
-                    {title}
-                </h3>
+            <Link to={`/game/${id}`} state={{game}} className="block">
+                <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
+                    {imageSource ? (
+                        <img
+                            src={imageSource}
+                            alt={`${title} image`}
+                            className="w-full h-full object-cover"
+                            draggable="false"
+                        />
+                    ) : (
+                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                            No image
+                        </div>
+                    )}
+                </div>
 
-                {(game.genre || game.categoryId) && (
-                    <p className="text-sm text-gray-300 mt-1">
-                        {game.genre ?? mapCategories(game.categoryId)}
-                    </p>
-                )}
+                <div className="p-3 flex-1 flex flex-col">
+                    <h3 id={`game-title-${id}`} className="text-lg font-semibold truncate">
+                        {title}
+                    </h3>
 
-                {releaseText && (
-                    <p className="text-sm text-gray-400 mt-1">
-                        Released: {releaseText}
-                    </p>
-                )}
+                    {(game.genre || game.categoryId) && (
+                        <p className="text-sm text-gray-300 mt-1">
+                            {game.genre ?? mapCategories(game.categoryId)}
+                        </p>
+                    )}
 
-                {game.description && (
-                    <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
-                        {game.description}
-                    </p>
-                )}
+                    {releaseText && (
+                        <p className="text-sm text-gray-400 mt-1">
+                            Released: {releaseText}
+                        </p>
+                    )}
+
+                    {game.description && (
+                        <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
+                            {game.description}
+                        </p>
+                    )}
 
                 <div className="mt-3 flex items-center justify-around gap-4">
                     <div
@@ -208,21 +215,22 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
                     </div>
                 </div>
 
-                {(categoryText || accessibilityText) && (
-                    <div className="mt-auto space-y-1">
-                        {categoryText && (
-                            <span className="inline-block text-xs bg-white/10 text-gray-200 px-2 py-1 rounded-full">
-                                {categoryText}
-                            </span>
-                        )}
-                        {accessibilityText && (
-                            <span className="inline-block text-xs bg-white/5 text-gray-300 px-2 py-1 rounded-full">
-                                {accessibilityText}
-                            </span>
-                        )}
-                    </div>
-                )}
-            </div>
+                    {(categoryText || accessibilityText) && (
+                        <div className="mt-auto space-y-1">
+                            {categoryText && (
+                                <span className="inline-block text-xs bg-white/10 text-gray-200 px-2 py-1 rounded-full">
+                                    {categoryText}
+                                </span>
+                            )}
+                            {accessibilityText && (
+                                <span className="inline-block text-xs bg-white/5 text-gray-300 px-2 py-1 rounded-full">
+                                    {accessibilityText}
+                                </span>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </Link>
         </article>
     );
 }

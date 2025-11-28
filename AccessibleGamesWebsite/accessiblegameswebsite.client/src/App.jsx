@@ -14,6 +14,7 @@ import PrivacyPolicyPage from './components/PrivacyPage';
 import ContactUsPage from './components/ContactUsPage';
 import AccessibilityStatementPage from './components/AccessibilityStatement';
 import SandboxPage from './components/SandboxPage';
+import GameDetailsPage from './components/GameDetailsPage';
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
@@ -81,6 +82,7 @@ function App() {
           <Route path="/myReviews" element={<UserReviewsPage />} />
           <Route path="/profile-page" element={<ProfilePage />} />
           <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
+          <Route path="/game/:id" element={<GameDetailsPage dark={dark}/>} />
         </Routes>
 
         <Footer dark={dark} />
