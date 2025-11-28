@@ -5,7 +5,6 @@ import { useAuth } from "../AuthenticationProvider";
 import EditReviewModal from "./EditReviewModal";
 
 function GameReviewsContainer({ dark, gameId }) {
-
     const { token } = useAuth();
     const [gameReviews, setGameReviews] = useState([]);
 
@@ -21,7 +20,6 @@ function GameReviewsContainer({ dark, gameId }) {
         try {
             const response = await fetch(`/api/reviews/game/${gameId}`);
             if (!response.ok) throw new Error("Failed to fetch reviews");
-
             const data = await response.json();
             setGameReviews(data);
         } catch (error) {
@@ -60,16 +58,13 @@ function GameReviewsContainer({ dark, gameId }) {
 
     return (
         <>
-            <div
-                className={`mb-6 flex flex-col gap-6 rounded-xl border 
-                ${containerBg} 
-                ${borderClass}`}>
+            <div className={`mb-6 flex flex-col gap-6 rounded-xl border ${containerBg} ${borderClass}`}>
                 <div className="grid auto-rows-min grid-rows-[auto-auto] items-start gap-1.5 px-6 pt-6">
                     <h2 className="text-left">Reviews & Ratings</h2>
                 </div>
 
                 <div className="px-6 pb-6">
-                    <ReviewForm dark={dark} gameId={gameId} />
+                    <ReviewForm dark={dark} gameId={gameId} onSubmitted={fetchReviews} />
 
                     {gameReviews.map((gameReview) => (
                         <GameReview
@@ -101,7 +96,6 @@ function GameReviewsContainer({ dark, gameId }) {
 }
 
 function UserReviewContainer({ dark }) {
-
     const { token } = useAuth();
     const [userReviews, setUserReviews] = useState([]);
 

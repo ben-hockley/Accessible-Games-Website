@@ -4,41 +4,27 @@ import Button from "./Button";
 import { useAuth } from "../AuthenticationProvider";
 import ReviewSubmittedModal from "./ReviewSubmittedModal";
 
-function ReviewForm({ dark, gameId }) {
-
+function ReviewForm({ dark, gameId, onSubmitted }) {
     const { isLoggedIn, user, token } = useAuth();
     const [hoveredRating, setHoveredRating] = useState(0);
     const [selectedRating, setSelectedRating] = useState(0);
     const [reviewText, setReviewText] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isError, setIsError] = useState(null);
-
-    // new state for success modal
     const [showSuccessModal, setShowSuccessModal] = useState(false);
 
-    // compute classes from the dark prop
     const containerBg = dark ? "bg-gray-800 text-white" : "bg-gray-50 text-gray-900";
     const buttonColor = dark ? "bg-white text-black" : "bg-black text-white";
 
-    const handleMouseEnter = (rating) => {
-        setHoveredRating(rating);
-    };
-
-    const handleMouseLeave = () => {
-        setHoveredRating(0);
-    };
-
-    const handleClick = (rating) => {
-        setSelectedRating(rating);
-    };
-
+    const handleMouseEnter = (rating) => setHoveredRating(rating);
+    const handleMouseLeave = () => setHoveredRating(0);
+    const handleClick = (rating) => setSelectedRating(rating);
     const isStarActive = (starIndex) => {
         const activeRating = hoveredRating || selectedRating;
         return starIndex <= activeRating;
     };
 
     const handleSubmit = async () => {
-        // Validation
         if (selectedRating === 0) {
             setIsError("Please select a rating.");
             return;
@@ -69,12 +55,15 @@ function ReviewForm({ dark, gameId }) {
             });
 
             if (response.ok) {
-                // Reset form on success
                 setSelectedRating(0);
                 setReviewText("");
-                // show modal instead of alert
                 setShowSuccessModal(true);
-                // auto-close modal after 2.5s
+
+                // refresh reviews via callback if provided
+                if (typeof onSubmitted === "function") {
+                    try { onSubmitted(); } catch (e) { /* ignore */ }
+                }
+
                 setTimeout(() => setShowSuccessModal(false), 2500);
             } else {
                 const errorData = await response.json();
@@ -102,14 +91,10 @@ function ReviewForm({ dark, gameId }) {
 
     return (
         <>
-            <div
-                className={`mb-6 p-4 rounded-lg
-            ${containerBg}`}>
+            <div className={`mb-6 p-4 rounded-lg ${containerBg}`}>
                 <h3 className="text-start mb-3">Rate this game</h3>
                 <div className="mb-4">
-                    <label className="block mb-2 text-sm text-left">
-                        Your rating
-                    </label>
+                    <label className="block mb-2 text-sm text-left">Your rating</label>
                     <div className="flex items-center gap-1" role="radiogroup" aria-label="Star rating">
                         {[1, 2, 3, 4, 5].map((star) => (
                             <button
@@ -131,10 +116,9 @@ function ReviewForm({ dark, gameId }) {
                             </button>
                         ))}
                     </div>
+
                     <div className="mb-4">
-                        <label
-                            className="block text-left mb-2 text-sm"
-                            htmlFor="review-textarea">
+                        <label className="block text-left mb-2 text-sm" htmlFor="review-textarea">
                             Your review
                         </label>
                         <textarea
@@ -144,15 +128,13 @@ function ReviewForm({ dark, gameId }) {
                             value={reviewText}
                             onChange={(e) => setReviewText(e.target.value)}
                             className="resize-none border-input placeholder:text-muted-foreground
-                            focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20
-                            dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30
-                            flex field-sizing-content min-h-16 w-full rounded-md border px-3 py-2 text-base">
-                </textarea>
+                                focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20
+                                dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30
+                                flex field-sizing-content min-h-16 w-full rounded-md border px-3 py-2 text-base">
+                        </textarea>
                     </div>
 
-                    {isError && (
-                        <p className="text-red-500 text-sm mb-4">{isError}</p>
-                    )}
+                    {isError && <p className="text-red-500 text-sm mb-4">{isError}</p>}
 
                     <Button
                         buttonText={isSubmitting ? "Submitting..." : "Submit Review"}
