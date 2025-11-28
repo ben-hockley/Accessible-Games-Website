@@ -13,7 +13,7 @@ function GameReviewsContainer({ dark, gameId }) {
     // Voice controls for the review form
     const focusReviewBox = useRef(null);
     const setReviewRating = useRef(null);
-    const setReviewText = useRef(null);
+    const setVoiceReviewText = useRef(null);
     const submitReview = useRef(null);
     const clearReview = useRef(null);
 
@@ -21,7 +21,7 @@ function GameReviewsContainer({ dark, gameId }) {
     useVoiceAssistant(true,{
         focusReviewBox,
         setReviewRating,
-        setReviewText,
+        setVoiceReviewText,
         submitReview,
         clearReview
     });
@@ -92,7 +92,7 @@ function GameReviewsContainer({ dark, gameId }) {
                         voiceControls={{
                             focusReviewBox,
                             setReviewRating,
-                            setReviewText,
+                            setVoiceReviewText,
                             submitReview,
                             clearReview
                         }}

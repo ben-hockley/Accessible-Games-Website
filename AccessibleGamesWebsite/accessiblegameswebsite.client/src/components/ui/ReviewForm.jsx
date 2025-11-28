@@ -16,12 +16,13 @@ function ReviewForm({ dark, gameId, voiceControls = {} }) {
     const {
         focusReviewBox,
         setReviewRating,
-        setReviewText: setVoiceReviewText,
+        setVoiceReviewText,
         submitReview,
         clearReview
     } = voiceControls;
 
     const textareaRef = useRef(null);
+    
 
     // voice commands
     useEffect(() => {
