@@ -8,10 +8,12 @@ export default function GameDetailsPage({ dark }) {
     const game = location.state?.game;
 
     const gamePanelBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
-    const trailerPanelBg = dark ? "bg-black" : "bg-gray-100";
+    const otherPanelBg = dark ? "bg-black" : "bg-gray-100";
     const text = dark ? "text-white" : "text-gray-900";
     const backBtnOverrides = dark ? "!bg-transparent !text-white" : "!bg-transparent !text-gray-900";
-
+    
+    console.log(game)
+    
     return (
         <div className="w-full flex justify-center px-4 pt-20 pb-5">
             <div className={`w-full ${text} space-y-6`}>
@@ -55,14 +57,11 @@ export default function GameDetailsPage({ dark }) {
                                 {Array.isArray(game.categoryId) && (
                                     <p><strong>Categories:</strong> {game.categoryId.join(", ")}</p>
                                 )}
-                                {Array.isArray(game.accessibilitiesIds) && (
-                                    <p><strong>Accessibilities:</strong> {game.accessibilitiesIds.join(", ")}</p>
-                                )}
                             </div>
                         </div>
 
                         {/* Trailer Panel — now correctly stacked below */}
-                        <div className={`flex flex-col w-[98%] ${trailerPanelBg} p-6 rounded-xl shadow-md text-left`}>
+                        <div className={`flex flex-col w-[98%] ${otherPanelBg} p-6 rounded-xl shadow-md text-left`}>
                             <h3 className="text-2xl font-semibold mb-4">Trailer</h3>
 
                             {game.trailerUrl ? (
@@ -79,6 +78,42 @@ export default function GameDetailsPage({ dark }) {
                                 <p className="opacity-70">No trailer available.</p>
                             )}
                         </div>
+
+                        {/* Accessibility Features Panel */}
+                        <div className={`flex flex-col w-[98%] ${otherPanelBg} p-6 rounded-xl shadow-md text-left`}>
+                            <h3 className="text-2xl font-semibold mb-4">Accessibility Features</h3>
+                            <p className="mb-3">This game supports the following accessibility features:</p>
+
+                            {Array.isArray(game.accessibilities) && game.accessibilities.length > 0 ? (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {game.accessibilities.map(a => (
+                                        <div
+                                            key={a.accessibilityId}
+                                            className="bg-blue-600 text-white p-3 rounded-xl"
+                                        >
+                                            {/* Title */}
+                                            <span className="font-semibold text-sm block">
+                                                {a.accessibilityTitle}
+                                            </span>
+
+                                            {/* Description under title */}
+                                            <p className="text-xs opacity-90 mt-1 leading-snug">
+                                                {a.accessibilityDescription}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="opacity-70">No accessibility features listed.</p>
+                            )}
+                        </div>
+                        
+                        {/* Reviews Panel */}
+                        <div className={`flex flex-col w-[98%] ${otherPanelBg} p-6 rounded-xl shadow-md text-left`}>
+                            <h3 className="text-2xl font-semibold mb-4">Reviews</h3>
+                            {/* No content yet */}
+                        </div>
+
                     </>
                 )}
             </div>
