@@ -19,6 +19,8 @@ function FavouritesPage() {
         return () => { mounted = false; };
     }, []);
 
+
+    // If User is not logged in, do not show favourite games and prompt user to log in
     if (!isLoggedIn) {
         return <p className="p-4">Please log in to see your favourite games.</p>;
     }
@@ -35,11 +37,13 @@ function FavouritesPage() {
                 <h3 className="text-lg font-normal">My Favourites</h3>
             </div>
 
+            {/* Show the user's number of favourited games */}
             <p className="mt-1 text-sm text-gray-600">
                 You have {favourites.length} favourite games
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                {/* If the user has 1+ favourite games, display their game cards here. */}
                 {favouriteGames.length > 0 ? favouriteGames.map((game, idx) => (
                     <GameCard
                         key={game?.gameId ?? idx}
@@ -48,6 +52,7 @@ function FavouritesPage() {
                         onToggleFavourite={handleToggleFavourite}
                     />
                 )) : (
+                    /* If no favourite games, show message */
                     <p className="text-gray-400">No favourite games found.</p>
                 )}
             </div>

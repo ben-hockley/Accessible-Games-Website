@@ -1,5 +1,6 @@
 import React from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
+import GameReviewsContainer from "@/components/ui/ReviewsContainer.jsx";
 
 function toEmbedUrl(raw) {
     if (!raw) return null;
@@ -78,6 +79,7 @@ export default function GameDetailsPage({ dark }) {
                                 <p className="opacity-70">No trailer available.</p>
                             )}
                         </div>
+                        <GameReviewsContainer dark={dark} gameId={id} />
                     </>
                 )}
             </div>

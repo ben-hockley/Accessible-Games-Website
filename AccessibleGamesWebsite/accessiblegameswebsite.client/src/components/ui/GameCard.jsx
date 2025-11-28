@@ -1,5 +1,4 @@
-﻿// File: `accessiblegameswebsite.client/src/components/ui/GameCard.jsx`
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaStar } from 'react-icons/fa';
 import { IoHeartDislikeOutline, IoHeart } from "react-icons/io5";
@@ -63,9 +62,57 @@ function formatDateIfPossible(value) {
 }
 
 export default function GameCard({ game, index = 0, imageUrls = null, isFavourite = false, onToggleFavourite }) {
+    const id = game?.gameId ?? game?.id;
+    const [avgRating, setAvgRating] = useState(0);
+    const [reviewCount, setReviewCount] = useState(0);
+
+    useEffect(() => {
+        if (!id) return;
+        let mounted = true;
+        const ac = new AbortController();
+
+        (async () => {
+            try {
+                const res = await fetch(`/api/reviews?gameId=${encodeURIComponent(id)}`, { signal: ac.signal });
+                if (!mounted) return;
+                if (!res.ok) {
+                    setAvgRating(null);
+                    setReviewCount(0);
+                    return;
+                }
+                const data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) {
+                    setAvgRating(0);
+                    setReviewCount(0);
+                    return;
+                }
+                // ensure reviews belong to this game (defensive)
+                const gameReviews = data.filter(r => String(r.gameId ?? r.gameId) === String(id));
+                if (!Array.isArray(gameReviews) || gameReviews.length === 0) {
+                    setAvgRating(0);
+                    setReviewCount(0);
+                    return;
+                }
+                const ratings = gameReviews.map(r => Number(r.rating) || 0).filter(r => r >= 0);
+                const count = ratings.length;
+                const sum = ratings.reduce((a, b) => a + b, 0);
+                const avg = count > 0 ? Math.round((sum / count) * 10) / 10 : 0;
+                setAvgRating(avg);
+                setReviewCount(count);
+            } catch (err) {
+                if (err.name !== 'AbortError') console.error('Failed to fetch reviews for game', id, err);
+                if (mounted) {
+                    setAvgRating(null);
+                    setReviewCount(0);
+                }
+            }
+        })();
+
+        return () => { mounted = false; ac.abort(); };
+    }, [id]);
+
     if (!game) return null;
 
-    const id = game.gameId ?? game.id;
     const title = game.title ?? game.gameName ?? 'Untitled';
     const thumbnail = game.thumbnail ?? null;
 
@@ -86,7 +133,7 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
 
     const releaseRaw = game.releaseDate ?? game.released ?? game.release ?? null;
     const releaseText = formatDateIfPossible(releaseRaw);
-
+    
     return (
         <article
             className="relative bg-gray-900 text-white rounded-lg overflow-hidden shadow-sm flex flex-col transform transition-all duration-200 ease-out hover:scale-105 hover:shadow-xl hover:shadow-indigo-600/30 hover:ring-2 hover:ring-indigo-500/25 hover:z-10"
@@ -152,15 +199,21 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
                         </p>
                     )}
 
-                    <div className="mt-3 flex items-center gap-2">
+                <div className="mt-3 flex items-center justify-around gap-4">
+                    <div
+                        className="inline-flex items-center text-sm text-gray-200 gap-1"
+                        aria-label={avgRating === null ? 'Average rating not available' : `Average rating ${avgRating.toFixed(1)} out of 5`}
+                    >
                         <FaStar className="text-yellow-400" aria-hidden="true" />
-                        <span className="text-sm text-gray-200" aria-hidden="true">
-                            Stars go here
-                        </span>
-                        <span className="text-sm text-gray-400 ml-2" aria-hidden="true">
-                            Review count goes here
-                        </span>
+                        {/* Fetches and displays the average star rating of the game's reviews */}
+                        <span>{avgRating === null ? '—' : avgRating.toFixed(1)}</span>
                     </div>
+
+                    <div className="text-sm text-gray-400" aria-label={reviewCount === null ? 'Review count not available' : `${reviewCount} reviews`}>
+                        {/* Fetches and displays the total number of reviews for the game */}
+                        {reviewCount === null ? '— reviews' : `${reviewCount} reviews`}
+                    </div>
+                </div>
 
                     {(categoryText || accessibilityText) && (
                         <div className="mt-auto space-y-1">
