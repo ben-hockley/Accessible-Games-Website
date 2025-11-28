@@ -1,5 +1,6 @@
 import { FaEnvelope, FaPhone } from "react-icons/fa";
 import { useEffect, useState } from "react";
+import { useAuth } from "./AuthenticationProvider";
 import { PageCard, PageCardSection, PageCardTitle, PageCardText, PageCardList } from "./ui/PageCard";
 
 export default function ContactUsPage() {
@@ -63,9 +64,10 @@ export default function ContactUsPage() {
           {/* IMPORTANT: Make this section ONLY visible when the user is signed in */}
           <PageCardSection>
             <PageCardTitle>Contact Form</PageCardTitle>
-              <PageCardText>
-                <FeedbackForm />
-              </PageCardText>
+            <PageCardText>
+              {/* Only show the feedback form to signed-in users */}
+              <AuthOnlyFeedback />
+            </PageCardText>
           </PageCardSection>
 
         </PageCard>
@@ -178,5 +180,19 @@ export default function ContactUsPage() {
       </form>
     );
   }
+
+    function AuthOnlyFeedback() {
+      const { isLoggedIn } = useAuth();
+
+      if (!isLoggedIn) {
+        return (
+          <div className="text-sm text-gray-600">
+            Please sign in to use the contact form. Sign in at the top-right of the site.
+          </div>
+        );
+      }
+
+      return <FeedbackForm />;
+    }
 
 
