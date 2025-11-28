@@ -149,7 +149,6 @@ POST http://localhost:5290/api/feedbacks
 Content-Type: application/json
 
 {
-  "feedbackId": 1,
   "name": "John Doe",
   "subject": "Great Website",
   "message": "I really appreciate the accessibility features on this site.",
