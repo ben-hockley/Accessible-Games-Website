@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AccessibleGamesWebsite.Server.Migrations
 {
     [DbContext(typeof(AccessibleGamesWebsiteContext))]
-    [Migration("20251128195115_UpdateFeedbackTable")]
-    partial class UpdateFeedbackTable
+    [Migration("20251128204536_NewVersionWithFeedback")]
+    partial class NewVersionWithFeedback
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
