@@ -1,5 +1,5 @@
 import { FaRegStar, FaStar } from "react-icons/fa";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Button from "./Button";
 import { useAuth } from "../AuthenticationProvider";
 
@@ -18,37 +18,89 @@ function ReviewForm({ dark, gameId, voiceControls = {} }) {
         setReviewRating,
         setVoiceReviewText,
         submitReview,
-        clearReview
+        clearReview,
     } = voiceControls;
 
     const textareaRef = useRef(null);
-    
 
-    // voice commands
-    useEffect(() => {
-    if (focusReviewBox?.current !== undefined) {
-        focusReviewBox.current = () => textareaRef.current?.focus();
-    }
+    const handleSubmit = useCallback(async () => {
+        if (selectedRating === 0) {
+            setIsError("Please select a rating.");
+            return;
+        }
+        if (!reviewText.trim()) {
+            setIsError("Please enter your review text.");
+            return;
+        }
 
-    if (setReviewRating?.current !== undefined) {
-        setReviewRating.current = (rating) => setSelectedRating(rating);
-    }
+        setIsSubmitting(true);
+        setIsError(null);
 
-    if (setVoiceReviewText?.current !== undefined) {
-        setVoiceReviewText.current = (text) => setReviewText(text);
-    }
+        try {
+        const todayDate = new Date().toISOString().split("T")[0];
 
-    if (submitReview?.current !== undefined) {
-        submitReview.current = () => handleSubmit();
-    }
+        const response = await fetch(`/api/reviews`, {
+            method: "POST",
+            headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+            reviewDate: todayDate,
+            gameId: gameId,
+            rating: selectedRating,
+            description: reviewText.trim(),
+            }),
+        });
 
-    if (clearReview?.current !== undefined) {
-        clearReview.current = () => {
+        if (response.ok) {
             setSelectedRating(0);
             setReviewText("");
-        };
-    }
-}, []);
+            alert("Review submitted successfully!");
+        } else {
+            const errorData = await response.json();
+            setIsError(errorData.message || "Failed to submit review");
+        }
+        } catch (err) {
+            setIsError("Network error. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    }, [selectedRating, reviewText, token, gameId]);
+
+    
+    useEffect(() => {
+        if (focusReviewBox) {
+            focusReviewBox.current = () => textareaRef.current?.focus();
+        }
+
+        if (setReviewRating) {
+            setReviewRating.current = (rating) => setSelectedRating(rating);
+        }
+
+        if (setVoiceReviewText) {
+            setVoiceReviewText.current = (text) => setReviewText(text);
+        }
+
+        if (submitReview) {
+            submitReview.current = handleSubmit;
+        }
+
+            if (clearReview) {
+            clearReview.current = () => {
+                setSelectedRating(0);
+                setReviewText("");
+                setIsError(null);
+            };
+        }
+    }, [
+        focusReviewBox,
+        setReviewRating,
+        setVoiceReviewText,
+        submitReview,
+        clearReview,
+        handleSubmit
+    ]);
 
 
 
@@ -73,57 +125,6 @@ function ReviewForm({ dark, gameId, voiceControls = {} }) {
         return starIndex <= activeRating;
     };
 
-    const handleSubmit = async () => {
-        // Validation
-        if (selectedRating === 0) {
-            setIsError("Please select a rating.");
-            return;
-        }
-        if (!reviewText.trim()) {
-            setIsError("Please enter your review text.");
-            return;
-        }
-
-        setIsSubmitting(true);
-        setIsError(null);
-
-        // Simulate API call to submit the review
-        try {
-            
-            const todayDate = new Date().toISOString().split('T')[0];
-
-            const response = await fetch(`/api/reviews`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    "Authorization": `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    reviewDate: todayDate,
-                    gameId: gameId,
-                    rating: selectedRating,
-                    description: reviewText.trim(),
-                })
-            });
-
-            // Handle response
-            if (response.ok) {
-                // Reset form on success
-                setSelectedRating(0);
-                setReviewText("");
-                alert("Review submitted successfully!");
-                // Optionally reload or update the reviews list
-            } else {
-                const errorData = await response.json();
-                setIsError(errorData.message || "Failed to submit review");
-            }
-        } catch (err) {
-            setIsError("Network error. Please try again.");
-        } finally {
-            setIsSubmitting(false);
-        }
-
-    }
 
     // If user is not logged in, show a message prompting them to log in
 

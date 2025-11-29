@@ -312,15 +312,17 @@ export default function useVoiceAssistant(micEnabled, {
     {
       command: [
         "stop review",
-        "end review"
+        "end review",
+        "stop writing",
       ],
       callback: () => {
         if(!isAwake || !micEnabled || !isDictating) return;
         if(setVoiceReviewText?.current){
           const cleaned = transcript
-          .replace(/stop review/gi, ""
-          .replace(/End review/gi, "")
-          .trim());
+          .replace(/stop review/gi, "")
+          .replace(/end review/gi, "")
+          .replace(/stop writing/gi, "")
+          .trim();
           setVoiceReviewText?.current(cleaned);
         }
         setIsDictating(false);
@@ -335,9 +337,8 @@ export default function useVoiceAssistant(micEnabled, {
         "post review",
         "send review"
       ],
-      callback: () => {
+      callback: async () => {
         if(!isAwake || !micEnabled) return;
-        submitReview?.current?.();
         setDisplayTranscript("Review submitted");
         resetTranscript();
       }
@@ -351,7 +352,7 @@ export default function useVoiceAssistant(micEnabled, {
       ],
       callback: () => {
         if(!isAwake || !micEnabled) return;
-        clearReview?.();
+        clearReview.current?.();
         setDisplayTranscript("Review cleared");
         resetTranscript();
       }
@@ -378,7 +379,7 @@ export default function useVoiceAssistant(micEnabled, {
         if(!isAwake || !micEnabled) return;
         const rating = parseInt(stars);
         if (rating >= 1 && rating <= 5) {
-          setReviewRating?.(rating);
+          setReviewRating?.current?.(rating);
           setDisplayTranscript(`Set rating to ${rating} stars`);
         }
         resetTranscript();
