@@ -95,6 +95,7 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <Card><strong>"Stop Writing"</strong></Card>
           <Card><strong>"Submit my review"</strong></Card>
           <Card><strong>"Clear my review"</strong></Card>
+          <Card><strong>"Edit my review"</strong> — Edit your existing review for the current game [currently not working]</Card>
           </>
         );
 
