@@ -313,7 +313,7 @@ export default function useVoiceAssistant(micEnabled, {
       command: [
         "stop review",
         "end review",
-        "stop writing",
+        "stop writing"
       ],
       callback: () => {
         if(!isAwake || !micEnabled || !isDictating) return;
@@ -340,6 +340,7 @@ export default function useVoiceAssistant(micEnabled, {
       callback: async () => {
         if(!isAwake || !micEnabled) return;
         setDisplayTranscript("Review submitted");
+        submitReview?.current?.();
         resetTranscript();
       }
     },
