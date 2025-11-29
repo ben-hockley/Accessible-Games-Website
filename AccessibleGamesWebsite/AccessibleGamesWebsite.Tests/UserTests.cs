@@ -7,11 +7,11 @@ namespace AccessibleGamesWebsite.Tests;
 
 public class UserTests : IClassFixture<TestWebApplicationFactory>
 {
-     private readonly HttpClient _client;
+     private readonly TestWebApplicationFactory _factory;
 
     public UserTests(TestWebApplicationFactory factory)
     {
-        _client = factory.CreateClient();
+        _factory = factory;
     }
 
     [Fact]
@@ -19,7 +19,10 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
     {
         // Arrange
         // Create an HTTP client to send requests to the test server
-        var client = _client;
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
 
         // Prepare registration data
         var registerData = new
@@ -42,12 +45,15 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
     public async Task RegisterUser_WithExistingEmail_ReturnsConflict()
     {
         // Arrange
-        var client = _client;
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
 
         // Prepare registration data
         var registerData = new
         {
-            email = "testuser@example.com",
+            email = "testuser@local.test",
             password = "Password123!"
         }; 
         // First registration attempt
@@ -66,7 +72,10 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
         // Arrange
 
         // Create an HTTP client to send requests to the test server
-        var client = _client;
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
 
         // Prepare invalid registration data (e.g., missing password)
         var registerData = new
@@ -81,8 +90,6 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
         
         // Assert
         // Verify that the response indicates a bad request (e.g., HTTP 400 Bad Request)
-        Console.WriteLine("Response Status Code: Laakakakakaka");
-        Console.WriteLine(response);
         Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
     }
 
@@ -90,20 +97,16 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
     public async Task LoginUser_WithValidCredentials_ReturnsSuccess()
     {
         // Arrange
-        var client = _client;
-
-        // Register a user to ensure they exist
-        var registerData = new
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
         {
-            email = "loginuser@example.com",
-            password = "Password123!"
-        };
-        await client.PostAsJsonAsync("/register", registerData);
+            AllowAutoRedirect = false
+        });
 
         // Prepare login data
+        // This user should already be registered from the TestWebApplicationFactory seed data
         var loginData = new
         {
-            email = "loginuser@example.com",
+            email = "testuser@local.test",
             password = "Password123!"
         };
 
@@ -118,13 +121,16 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
     public async Task LoginUser_WithInvalidCredentials_ReturnsUnauthorized()
     {
         // Arrange
-        var client = _client;
+        var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
 
         // Prepare invalid login data
         // This user should already be registered from previous test LoginUser_WithValidCredentials_ReturnsSuccess()
         var loginData = new
         {
-            email = "loginuser@example.com",
+            email = "testuser@local.test",
             password = "WrongPassword!"
         };
 
@@ -139,19 +145,18 @@ public class UserTests : IClassFixture<TestWebApplicationFactory>
     public async Task LogoutUser_AfterLogin_ReturnsSuccess()
     {
         // Arrange
-    var client = _client;
-
-    var registerData = new
+    var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
     {
-        email = "logoutuser@example.com",
+        AllowAutoRedirect = false
+    });
+
+    var loginData = new
+    {
+        email = "testuser@local.test",
         password = "Password123!"
     };
-
-    // Register user
-    await client.PostAsJsonAsync("/register", registerData);
-
     // Login user
-    var loginResponse = await client.PostAsJsonAsync("/login", registerData);
+    var loginResponse = await client.PostAsJsonAsync("/login", loginData);
     loginResponse.EnsureSuccessStatusCode();
 
     // Extract access token
