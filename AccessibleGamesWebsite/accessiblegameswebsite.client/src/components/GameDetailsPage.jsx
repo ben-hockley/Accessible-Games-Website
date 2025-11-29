@@ -4,8 +4,12 @@ import GameReviewsContainer from "@/components/ui/ReviewsContainer.jsx";
 
 function toEmbedUrl(raw) {
     if (!raw) return null;
-    if (raw.includes("youtube.com/watch?v=")) return raw.replace("watch?v=", "embed/");
-    if (raw.includes("youtu.be/")) return raw.replace("youtu.be/", "www.youtube.com/embed/");
+    if (raw.includes("youtube.com/watch?v=")) raw =  raw.replace("watch?v=", "embed/");
+    if (raw.includes("youtu.be/")) raw = raw.replace("youtu.be/", "www.youtube.com/embed/");
+
+    // If captions are not enabled, add them.
+    if (!(raw.includes("cc_load_policy=1"))) raw += "?cc_load_policy=1";
+
     return raw;
 }
 
