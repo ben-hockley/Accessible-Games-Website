@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AccessibleGamesWebsite.Server.Migrations
 {
     [DbContext(typeof(AccessibleGamesWebsiteContext))]
-    [Migration("20251128092233_FreshClone")]
-    partial class FreshClone
+    [Migration("20251128204536_NewVersionWithFeedback")]
+    partial class NewVersionWithFeedback
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -247,6 +247,37 @@ namespace AccessibleGamesWebsite.Server.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Favourites");
+                });
+
+            modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Feedback", b =>
+                {
+                    b.Property<int>("FeedbackId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("FeedbackDate")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ReviewDate");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("FeedbackId");
+
+                    b.ToTable("Feedback", (string)null);
                 });
 
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Game", b =>

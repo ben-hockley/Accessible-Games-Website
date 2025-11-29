@@ -246,6 +246,37 @@ namespace AccessibleGamesWebsite.Server.Migrations
                     b.ToTable("Favourites");
                 });
 
+            modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Feedback", b =>
+                {
+                    b.Property<int>("FeedbackId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("FeedbackDate")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ReviewDate");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("FeedbackId");
+
+                    b.ToTable("Feedback", (string)null);
+                });
+
             modelBuilder.Entity("AccessibleGamesWebsite.Server.Entities.Game", b =>
                 {
                     b.Property<int>("GameId")
