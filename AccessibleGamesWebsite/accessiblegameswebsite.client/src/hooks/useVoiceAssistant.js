@@ -121,13 +121,13 @@ export default function useVoiceAssistant(micEnabled, {
       }
     },
 
-    // show accessibility commands
+    // showShow reviews commands
     {
-      command: ["accessibility commands", "show accessibility commands", "open accessibility commands"],
+      command: ["review commands", "show review commands", "open review commands"],
       callback: () => {
         setShowVoiceHelp?.(true);
-        setHelpTab?.("accessibility");
-        setDisplayTranscript("Opening accessibility commands");
+        setHelpTab?.("rating_reviews");
+        setDisplayTranscript("Opening reviews commands");
         resetTranscript();
       }
     },
@@ -359,59 +359,60 @@ export default function useVoiceAssistant(micEnabled, {
       }
     },
 
-    {
-      command:[
-        "edit review"
-      ],
-      callback: () => {
-        if(!isAwake || !micEnabled) return;
-        openEditModalViaVoice?.();
-        setDisplayTranscript("Opening review edit modal");
-        resetTranscript();
-      }
-    },
+    // Editing reviews via voice commands -- not working yet
+    // {
+    //   command:[
+    //     "edit review"
+    //   ],
+    //   callback: () => {
+    //     if(!isAwake || !micEnabled) return;
+    //     openEditModalViaVoice?.();
+    //     setDisplayTranscript("Opening review edit modal");
+    //     resetTranscript();
+    //   }
+    // },
 
-    {
-      command:[
-        "change rating to * stars",
-        "update rating to * stars"
-      ],
-      callback: (stars) => {
-        if(!isAwake || !micEnabled) return;
-        const rating = parseInt(stars);
-        if (rating >= 1 && rating <= 5) {
-          setReviewRating?.current?.(rating);
-          setDisplayTranscript(`Set rating to ${rating} stars`);
-        }
-        resetTranscript();
-      }
-    },
+    // {
+    //   command:[
+    //     "change rating to * stars",
+    //     "update rating to * stars"
+    //   ],
+    //   callback: (stars) => {
+    //     if(!isAwake || !micEnabled) return;
+    //     const rating = parseInt(stars);
+    //     if (rating >= 1 && rating <= 5) {
+    //       setReviewRating?.current?.(rating);
+    //       setDisplayTranscript(`Set rating to ${rating} stars`);
+    //     }
+    //     resetTranscript();
+    //   }
+    // },
 
-    {
-      command:[
-        "change review to *",
-        "update review to *"
-      ],
-      callback: (reviewText) => {
-        if(!isAwake || !micEnabled) return;
-        setReviewText?.(reviewText);
-        setDisplayTranscript("Review text updated");
-        resetTranscript();
-      }
-    },
+    // {
+    //   command:[
+    //     "change review to *",
+    //     "update review to *"
+    //   ],
+    //   callback: (reviewText) => {
+    //     if(!isAwake || !micEnabled) return;
+    //     setReviewText?.(reviewText);
+    //     setDisplayTranscript("Review text updated");
+    //     resetTranscript();
+    //   }
+    // },
     
-    {
-      command:[
-        "cancel edit",
-        "close edit"
-      ],
-      callback: () => {
-        if(!isAwake || !micEnabled) return;
-        closeEditModalViaVoice?.();
-        setDisplayTranscript("Closing review edit modal");
-        resetTranscript();
-      }
-    }
+    // {
+    //   command:[
+    //     "cancel edit",
+    //     "close edit"
+    //   ],
+    //   callback: () => {
+    //     if(!isAwake || !micEnabled) return;
+    //     closeEditModalViaVoice?.();
+    //     setDisplayTranscript("Closing review edit modal");
+    //     resetTranscript();
+    //   }
+    // }
 
   ]; 
 
