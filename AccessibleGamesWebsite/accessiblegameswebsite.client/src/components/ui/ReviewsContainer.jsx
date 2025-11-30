@@ -1,13 +1,33 @@
 import GameReview, { UserReview } from "./Review";
 import ReviewForm from "./ReviewForm";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../AuthenticationProvider";
 import EditReviewModal from "./EditReviewModal";
+import useVoiceAssistant from "../../hooks/useVoiceAssistant";
+import { useNavigate } from "react-router-dom";
+
+const REAL_GAMES_API = "http://localhost:5290/api/games";
 
 function GameReviewsContainer({ dark, gameId }) {
 
     const { token } = useAuth();
     const [gameReviews, setGameReviews] = useState([]);
+
+    // Voice controls for the review form
+    const focusReviewBox = useRef(null);
+    const setReviewRating = useRef(null);
+    const setVoiceReviewText = useRef(null);
+    const submitReview = useRef(null);
+    const clearReview = useRef(null);
+
+    // hook allowing voice control
+    useVoiceAssistant(true,{
+        focusReviewBox,
+        setReviewRating,
+        setVoiceReviewText,
+        submitReview,
+        clearReview
+    });
 
     // Edit modal state
     const [editingReview, setEditingReview] = useState(null);
@@ -69,7 +89,17 @@ function GameReviewsContainer({ dark, gameId }) {
                 </div>
 
                 <div className="px-6 pb-6">
-                    <ReviewForm dark={dark} gameId={gameId} />
+                    <ReviewForm 
+                        dark={dark} 
+                        gameId={gameId}
+                        voiceControls={{
+                            focusReviewBox,
+                            setReviewRating,
+                            setVoiceReviewText,
+                            submitReview,
+                            clearReview
+                        }}
+                    />
 
                     {gameReviews.map((gameReview) => (
                         <GameReview
@@ -103,6 +133,7 @@ function GameReviewsContainer({ dark, gameId }) {
 function UserReviewContainer({ dark }) {
 
     const { token } = useAuth();
+    const navigate = useNavigate();
     const [userReviews, setUserReviews] = useState([]);
 
     // Edit modal state
@@ -179,19 +210,47 @@ function UserReviewContainer({ dark }) {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 justify-items-center">
+
                 {userReviews.map((review) => (
-                    <UserReview
+                    <div
                         key={review.reviewId}
-                        review={review}
-                        dark={dark}
-                        onEdit={(rev) => {
-                            setEditingReview(rev);
-                            setEditDescription(rev.description);
-                            setEditRating(rev.rating);
-                        }}
-                        onDelete={handleDeleteReview}
-                    />
+                        className="w-full cursor-pointer hover:opacity-80 transition"
+                        onClick={async () => {
+                            try {
+                                const res = await fetch(REAL_GAMES_API);
+                                if (!res.ok) throw new Error("Failed to fetch games");
+
+                                const allGames = await res.json();
+
+                                // Find the selected game
+                                const game = allGames.find(
+                                    g => Number(g.gameId) === Number(review.gameId)
+                                );
+
+                                if (!game) {
+                                    console.error("Game not found:", review.gameId);
+                                    return;
+                                }
+
+                                navigate(`/game/${review.gameId}`, { state: { game } });
+                            } catch (err) {
+                                console.error("Error loading game:", err);
+                            }
+                        }}>
+                            
+                        <UserReview
+                            review={review}
+                            dark={dark}
+                            onEdit={(rev) => {
+                                setEditingReview(rev);
+                                setEditDescription(rev.description);
+                                setEditRating(rev.rating);
+                            }}
+                            onDelete={handleDeleteReview}
+                        />
+                    </div>
                 ))}
+
             </div>
 
             <EditReviewModal
