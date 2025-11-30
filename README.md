@@ -202,6 +202,8 @@ Please allow time for the project to build.
 
 ## Testing The Project.
 
+### FrontEnd Tests
+
 Automated tests for the Project frontend are implemented through the Jest testing Framework.
 
 - Jest tests for the React frontend can be executed by running `npm test` from the `\AccessibleGamesWebsite\accessiblegameswebsite.client` directory.
@@ -240,3 +242,80 @@ Jest Testing is currently implemented for the following components:
 - Registration Form.
 - Browse Games Page.
 
+### Backend Tests
+
+Automated tests for the Project backend are implemented through a xUnit framework Test project, that references the Server. 
+This is set up following the guide on https://code.visualstudio.com/docs/csharp/testing
+
+The Test project uses the ASP.NET Core Testing package for writing integration tests of the server endpoints:
+https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Testing
+
+A custom WebApplicationFactory is made particualry for removing the actual database from context and creating a new one for test purposes
+which gets rebuild between each test run. This means tests dont conflict with existing data from a previous test run.
+
+Enough data is seeded into the test database for the tests to run as intended inside the custom WebApplicationFactory.
+
+Tests tell a story through the "Arrange" -> "Act" -> "Assert" pattern making it easy to read.
+
+- Tests for the backend are executed by running `dotnet test` in the terminal while in the `\AccessibleGamesWebsite` directory. 
+
+- Tests can also be run from the TestExplorer in Visual Studio Code
+
+Test results can be viewed in IDE consol panel under both Terminal and Test Results.
+
+Terminal Outputs will look like the following:
+
+```
+Restore complete (0.2s)
+  AccessibleGamesWebsite.Server net10.0 succeeded (0.1s) → AccessibleGamesWebsite.Server/bin/Debug/net10.0/AccessibleGamesWebsite.Server.dll
+  AccessibleGamesWebsite.Tests net10.0 succeeded (0.3s) → AccessibleGamesWebsite.Tests/bin/Debug/net10.0/AccessibleGamesWebsite.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)
+[xUnit.net 00:00:00.05]   Discovering: AccessibleGamesWebsite.Tests
+[xUnit.net 00:00:00.06]   Discovered:  AccessibleGamesWebsite.Tests
+[xUnit.net 00:00:00.07]   Starting:    AccessibleGamesWebsite.Tests
+StatusCode: 200, ReasonPhrase: 'OK', Version: 1.1, Content: System.Net.Http.StreamContent, Headers:
+{
+  Content-Type: application/json; charset=utf-8
+}
+[xUnit.net 00:00:01.67]   Finished:    AccessibleGamesWebsite.Tests
+  AccessibleGamesWebsite.Tests test net10.0 succeeded (2.1s)
+
+Test summary: total: 17, failed: 0, succeeded: 17, skipped: 0, duration: 2.1s
+Build succeeded in 2.8s
+```
+
+Test Results Output will look like the following:
+
+```
+Running tests...
+
+✅ PASSED: RegisterUser_WithValidData_ReturnsSuccess (1179ms)
+✅ PASSED: RegisterUser_WithInvalidData_ReturnsBadRequest (18ms)
+✅ PASSED: PostReview_UnauthorizedUser_ReturnsUnauthorized (1184ms)
+✅ PASSED: PutReview_UnauthorizedUser_ReturnsUnauthorized (1204ms)
+✅ PASSED: LogoutUser_AfterLogin_ReturnsSuccess (1206ms)
+✅ PASSED: GetReviews_ByCurrentUser_ReturnsOk (1208ms)
+✅ PASSED: GetReviews_ByGameId_ReturnsOk (1229ms)
+✅ PASSED: RegisterUser_WithExistingEmail_ReturnsConflict (1228ms)
+✅ PASSED: LoginUser_WithValidCredentials_ReturnsSuccess (1242ms)
+✅ PASSED: LoginUser_WithInvalidCredentials_ReturnsUnauthorized (52ms)
+✅ PASSED: PostReview_InvalidData_ReturnsBadRequest (56ms)
+✅ PASSED: GetReviews_ByCurrentUser_Unauthorized_ReturnsUnauthorized (48ms)
+✅ PASSED: PostReview_ForGame1_ReturnsCreated (51ms)
+✅ PASSED: GetAllReviews_ReturnsOk (46ms)
+✅ PASSED: DeleteReview_RemovesReview_ReturnsNoContent (236ms)
+✅ PASSED: PutReview_UpdateExistingReview_ReturnsOk (251ms)
+✅ PASSED: GetReviews_ByInvalidGameId_ReturnsNotFound (272ms)
+
+========================================
+Test Run Summary
+========================================
+Total Tests: 17
+Passed: 17
+Failed: 0
+Skipped: 0
+Result: ✅ SUCCEEDED
+Test Execution Time: 1.55s (1554ms)
+Total Time (including build): 6.53s (6527ms)
+========================================
+```

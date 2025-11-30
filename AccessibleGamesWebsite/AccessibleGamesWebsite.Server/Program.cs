@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using System.Security.Claims;
 using AccessibleGamesWebsite.Server;
 using AccessibleGamesWebsite.Server.Data;
@@ -108,4 +106,5 @@ app.MapGet("/pingAuthentication", async (UserManager<ApplicationUser> userManage
     return Results.Json(new { Username = appUser.UserName });
 }).RequireAuthorization();
 
+app.MigrateDb();
 app.Run();
