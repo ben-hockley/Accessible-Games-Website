@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using System.Security.Claims;
 using AccessibleGamesWebsite.Server;
 using AccessibleGamesWebsite.Server.Data;
@@ -5,6 +7,11 @@ using AccessibleGamesWebsite.Server.Endpoints;
 using AccessibleGamesWebsite.Server.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using AccessibleGamesWebsite.Server.Database;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Http;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,10 +22,13 @@ var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsi
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
 builder.Services.AddHttpClient();
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+});
 
-// Configure Identity for user authentication, without roles.
 builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AccessibleGamesWebsiteContext>();
 
 // Configuring CORS For React SPA
@@ -36,11 +46,36 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Enable CORS BEFORE authentication/authorization and before mapping endpoints
 app.UseCors("AllowReactDev");
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    var db = services.GetRequiredService<AccessibleGamesWebsiteContext>();
+
+    // apply migrations and then seed
+    db.Database.Migrate();
+    await AdminSeeder.SeedAsync(services, app.Configuration);
+}
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/admin", StringComparison.OrdinalIgnoreCase))
+    {
+        var user = context.User;
+        if (user?.Identity?.IsAuthenticated != true || !user.IsInRole("Admin"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+    }
+
+    await next();
+});
 
 // Map API endpoints
 app.MapGamesEndpoints();
@@ -73,5 +108,4 @@ app.MapGet("/pingAuthentication", async (UserManager<ApplicationUser> userManage
     return Results.Json(new { Username = appUser.UserName });
 }).RequireAuthorization();
 
-app.MigrateDb();
 app.Run();
