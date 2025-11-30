@@ -48,6 +48,8 @@ function Home() {
               <CardDescription>
                 Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free. 
                 Say "Wake up" and then "help me" to get started.
+                <br></br>
+                Please note that voice command functionality is optimised for Google Chrome and Firefox browsers. Other browsers may not fully support all features.
               </CardDescription>
           </CardHeader>
         </Card>
