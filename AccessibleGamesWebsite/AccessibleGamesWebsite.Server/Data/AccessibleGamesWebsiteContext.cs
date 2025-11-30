@@ -17,6 +17,7 @@ public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
     public DbSet<Game> Games => Set<Game>();
     public DbSet<Accessibility> Accessibilities => Set<Accessibility>();
     public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Feedback> Feedbacks => Set<Feedback>();
 
 
     // Seed initial Accessibilities and categories
@@ -71,6 +72,9 @@ public class AccessibleGamesWebsiteContext : IdentityDbContext<ApplicationUser>
             new Game { GameId = 11, GameName = "FIFA 23", Description = "A football simulation game that features realistic gameplay, licensed teams and players, and various game modes including career mode and ultimate team.", ReleaseDate = new DateOnly(2022, 9, 27), AccessibilitiesIds = [1], CategoryId = [6], thumbnail = "https://fifauteam.com/images/covers/fifa23/small/standard-ng.webp", trailer = "https://www.youtube.com/watch?v=o3V-GvvzjE4"},
             new Game { GameId = 12, GameName = "God of War", Description = "An action-adventure game that follows Kratos and his son Atreus as they journey through Norse mythology to fulfill a personal quest.", ReleaseDate = new DateOnly(2018, 4, 20), AccessibilitiesIds = [1,2,3], CategoryId = [1,2,3], thumbnail = "https://upload.wikimedia.org/wikipedia/en/a/a7/God_of_War_4_cover.jpg", trailer = "https://www.youtube.com/watch?v=K0u_kAWLJOA"}
         );
+        // Ensure EF maps Feedback entity to the existing database table and columns
+        modelBuilder.Entity<Feedback>().ToTable("Feedback");
+        modelBuilder.Entity<Feedback>().Property(f => f.FeedbackDate).HasColumnName("ReviewDate");
     }
 
 }
