@@ -1,11 +1,13 @@
 import { FaRegStar, FaStar } from "react-icons/fa";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useNavigate } from 'react-router-dom';
 import Button from "./Button";
 import { useAuth } from "../AuthenticationProvider";
 
 function ReviewForm({ dark, gameId, voiceControls = {} }) {
 
     const { isLoggedIn, token } = useAuth();
+    const navigate = useNavigate();
     const [hoveredRating, setHoveredRating] = useState(0);
     const [selectedRating, setSelectedRating] = useState(0);
     const [reviewText, setReviewText] = useState("");
@@ -134,7 +136,7 @@ function ReviewForm({ dark, gameId, voiceControls = {} }) {
                 <p className="text-center mb-4">Please log in to submit a review</p>
                 <Button 
                     buttonText="Log In" 
-                    onClick={() => { window.location.href = '/login'; }} 
+                    onClick={() => { navigate('/login'); }} 
                     className={`mx-auto ${buttonColor}`}
                 />
             </div>
