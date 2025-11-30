@@ -15,6 +15,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+// Reduce noise in logs
+builder.Logging.ClearProviders();
+builder.Logging.SetMinimumLevel(LogLevel.Warning);
+
 // Configuring SQLite DBcontext
 var connstring = builder.Configuration.GetConnectionString("AccessibleGamesWebsite");
 builder.Services.AddSqlite<AccessibleGamesWebsiteContext>(connstring);
