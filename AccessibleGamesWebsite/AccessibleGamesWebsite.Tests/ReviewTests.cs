@@ -54,7 +54,7 @@ public class ReviewTests : IClassFixture<TestWebApplicationFactory>
     }    
 
     [Fact]
-    public async Task PostReview_ForGame1_ReturnsCreated()
+    public async Task PostReview_ForGame2_ReturnsCreated()
     {
         // Arrange
         // Authenticate client
@@ -64,7 +64,7 @@ public class ReviewTests : IClassFixture<TestWebApplicationFactory>
 
         var newReview = new
         {
-            GameId = 1,
+            GameId = 2,
             Rating = 5,
             Description = "This game is awesome!",
             ReviewDate = DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")
@@ -78,7 +78,7 @@ public class ReviewTests : IClassFixture<TestWebApplicationFactory>
         Assert.Equal(System.Net.HttpStatusCode.Created, response.StatusCode);
         var createdReview = await response.Content.ReadFromJsonAsync<ReviewResponse>();
         Assert.NotNull(createdReview);
-        Assert.Equal(1, createdReview.GameId);
+        Assert.Equal(2, createdReview.GameId);
         Assert.Equal("This game is awesome!", createdReview.Description);
     }
 
@@ -249,7 +249,7 @@ public class ReviewTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task DeleteReview_RemovesReview_ReturnsNoContent()
+    public async Task DeleteReview_ForGame2_RemovesReview_ReturnsNoContent()
     {
         // Arrange
         // authenticate client
@@ -260,7 +260,7 @@ public class ReviewTests : IClassFixture<TestWebApplicationFactory>
         // Create a review to delete
         var newReview = new
         {
-            GameId = 1,
+            GameId = 3,
             Rating = 4,
             Description = "Temporary review to be deleted",
             ReviewDate = DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")

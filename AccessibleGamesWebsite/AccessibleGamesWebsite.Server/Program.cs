@@ -45,8 +45,9 @@ app.UseAuthorization();
 // Map API endpoints
 app.MapGamesEndpoints();
 app.MapReviewsEndpoints();
-app.MapControllers();
 app.MapFavouritesEndpoints();
+app.MapFeedbackEndpoints();
+app.MapControllers();
 
 // Map Identity API Endpoints.
 app.MapIdentityApi<ApplicationUser>();

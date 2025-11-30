@@ -133,3 +133,40 @@ Authorization: Bearer CfDJ8McInNbTOZBJqMULWYUxY_d9bID1nan-6yKM9f82JZ4c1cYuxOzk_T
 }
 
 ### Unfavourite a game
+
+
+
+
+### FEEDBACK ENPOINTS
+### GET all feedbacks.
+GET http://localhost:5290/api/feedbacks
+
+### GET a specific feedback by ID.
+GET http://localhost:5290/api/feedbacks/1
+
+### POST a new feedback.
+POST http://localhost:5290/api/feedbacks
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "subject": "Great Website",
+  "message": "I really appreciate the accessibility features on this site.",
+  "feedbackDate": "2024-10-05",
+  "userId": "ecc54cd8-aa78-4feb-866b-09bb4833f2a6"
+}
+
+### PUT to update an existing feedback.
+PUT http://localhost:5290/api/feedbacks/1
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "subject": "Updated Subject",
+  "message": "I have some additional feedback to share.",
+  "feedbackDate": "2024-10-10",
+  "userId": "ewbcdewbvh"
+}
+
+### DELETE a feedback by ID.
+DELETE http://localhost:5290/api/feedbacks/1

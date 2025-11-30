@@ -1,4 +1,5 @@
-﻿import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaStar } from 'react-icons/fa';
 import { IoHeartDislikeOutline, IoHeart } from "react-icons/io5";
 
@@ -61,9 +62,57 @@ function formatDateIfPossible(value) {
 }
 
 export default function GameCard({ game, index = 0, imageUrls = null, isFavourite = false, onToggleFavourite }) {
+    const id = game?.gameId ?? game?.id;
+    const [avgRating, setAvgRating] = useState(0);
+    const [reviewCount, setReviewCount] = useState(0);
+
+    useEffect(() => {
+        if (!id) return;
+        let mounted = true;
+        const ac = new AbortController();
+
+        (async () => {
+            try {
+                const res = await fetch(`/api/reviews?gameId=${encodeURIComponent(id)}`, { signal: ac.signal });
+                if (!mounted) return;
+                if (!res.ok) {
+                    setAvgRating(null);
+                    setReviewCount(0);
+                    return;
+                }
+                const data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) {
+                    setAvgRating(0);
+                    setReviewCount(0);
+                    return;
+                }
+                // ensure reviews belong to this game (defensive)
+                const gameReviews = data.filter(r => String(r.gameId ?? r.gameId) === String(id));
+                if (!Array.isArray(gameReviews) || gameReviews.length === 0) {
+                    setAvgRating(0);
+                    setReviewCount(0);
+                    return;
+                }
+                const ratings = gameReviews.map(r => Number(r.rating) || 0).filter(r => r >= 0);
+                const count = ratings.length;
+                const sum = ratings.reduce((a, b) => a + b, 0);
+                const avg = count > 0 ? Math.round((sum / count) * 10) / 10 : 0;
+                setAvgRating(avg);
+                setReviewCount(count);
+            } catch (err) {
+                if (err.name !== 'AbortError') console.error('Failed to fetch reviews for game', id, err);
+                if (mounted) {
+                    setAvgRating(null);
+                    setReviewCount(0);
+                }
+            }
+        })();
+
+        return () => { mounted = false; ac.abort(); };
+    }, [id]);
+
     if (!game) return null;
 
-    const id = game.gameId ?? game.id;
     const title = game.title ?? game.gameName ?? 'Untitled';
     const thumbnail = game.thumbnail ?? null;
 
@@ -94,8 +143,14 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
         >
             {onToggleFavourite && (
                 <button
-                    onClick={() => onToggleFavourite(id)}
+                    onClick={(e) => {
+                        // prevent the surrounding link navigation when toggling favourite
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onToggleFavourite(id);
+                    }}
                     className="absolute top-2 right-2 z-10 w-12! h-12! p-0! flex items-center justify-center rounded-full! bg-black/40 hover:bg-black/60 transition"
+                    aria-label={isFavourite ? 'Remove from favourites' : 'Add to favourites'}
                 >
                     {isFavourite ? (
                         <IoHeart size={22} className="text-red-500" />
@@ -104,70 +159,78 @@ export default function GameCard({ game, index = 0, imageUrls = null, isFavourit
                     )}
                 </button>
             )}
-            
-            <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
-                {imageSource ? (
-                    <img
-                        src={imageSource}
-                        alt={`${title} image`}
-                        className="w-full h-full object-cover"
-                        draggable="false"
-                    />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        No image
-                    </div>
-                )}
-            </div>
 
-            <div className="p-3 flex-1 flex flex-col">
-                <h3 id={`game-title-${id}`} className="text-lg font-semibold truncate">
-                    {title}
-                </h3>
-
-                {(game.genre || game.categoryId) && (
-                    <p className="text-sm text-gray-300 mt-1">
-                        {game.genre ?? mapCategories(game.categoryId)}
-                    </p>
-                )}
-
-                {releaseText && (
-                    <p className="text-sm text-gray-400 mt-1">
-                        Released: {releaseText}
-                    </p>
-                )}
-
-                {game.description && (
-                    <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
-                        {game.description}
-                    </p>
-                )}
-
-                <div className="mt-3 flex items-center gap-2">
-                    <FaStar className="text-yellow-400" aria-hidden="true" />
-                    <span className="text-sm text-gray-200" aria-hidden="true">
-                        Stars go here
-                    </span>
-                    <span className="text-sm text-gray-400 ml-2" aria-hidden="true">
-                        Review count goes here
-                    </span>
+            <Link to={`/game/${id}`} state={{game}} className="block">
+                <div className="h-40 sm:h-48 w-full overflow-hidden bg-gray-800">
+                    {imageSource ? (
+                        <img
+                            src={imageSource}
+                            alt={`${title} image`}
+                            className="w-full h-full object-cover"
+                            draggable="false"
+                        />
+                    ) : (
+                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                            No image
+                        </div>
+                    )}
                 </div>
 
-                {(categoryText || accessibilityText) && (
-                    <div className="mt-auto space-y-1">
-                        {categoryText && (
-                            <span className="inline-block text-xs bg-white/10 text-gray-200 px-2 py-1 rounded-full">
-                                {categoryText}
-                            </span>
-                        )}
-                        {accessibilityText && (
-                            <span className="inline-block text-xs bg-white/5 text-gray-300 px-2 py-1 rounded-full">
-                                {accessibilityText}
-                            </span>
-                        )}
+                <div className="p-3 flex-1 flex flex-col">
+                    <h3 id={`game-title-${id}`} className="text-lg font-semibold truncate">
+                        {title}
+                    </h3>
+
+                    {(game.genre || game.categoryId) && (
+                        <p className="text-sm text-gray-300 mt-1">
+                            {game.genre ?? mapCategories(game.categoryId)}
+                        </p>
+                    )}
+
+                    {releaseText && (
+                        <p className="text-sm text-gray-400 mt-1">
+                            Released: {releaseText}
+                        </p>
+                    )}
+
+                    {game.description && (
+                        <p className="text-sm text-gray-400 mt-2 line-clamp-3 text-left">
+                            {game.description}
+                        </p>
+                    )}
+
+                <div className="mt-3 flex items-center justify-around gap-4">
+                    <div
+                        className="inline-flex items-center text-sm text-gray-200 gap-1"
+                        aria-label={avgRating === null ? 'Average rating not available' : `Average rating ${avgRating.toFixed(1)} out of 5`}
+                    >
+                        <FaStar className="text-yellow-400" aria-hidden="true" />
+                        {/* Fetches and displays the average star rating of the game's reviews */}
+                        <span>{avgRating === null ? '—' : avgRating.toFixed(1)}</span>
                     </div>
-                )}
-            </div>
+
+                    <div className="text-sm text-gray-400" aria-label={reviewCount === null ? 'Review count not available' : `${reviewCount} reviews`}>
+                        {/* Fetches and displays the total number of reviews for the game */}
+                        {reviewCount === null ? '— reviews' : `${reviewCount} reviews`}
+                    </div>
+                </div>
+
+                    {(categoryText || accessibilityText) && (
+                        <div className="mt-auto space-y-1">
+                            {categoryText && (
+                                <span className="inline-block text-xs bg-white/10 text-gray-200 px-2 py-1 rounded-full">
+                                    {categoryText}
+                                </span>
+                            )}
+                            {accessibilityText && (
+                                <span className="inline-block text-xs bg-white/5 text-gray-300 px-2 py-1 rounded-full">
+                                    {accessibilityText}
+                                </span>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </Link>
         </article>
     );
 }

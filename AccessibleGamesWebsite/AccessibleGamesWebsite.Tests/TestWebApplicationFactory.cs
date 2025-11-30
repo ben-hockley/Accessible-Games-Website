@@ -40,6 +40,7 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
             var sp = services.BuildServiceProvider();
             using var scope = sp.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<AccessibleGamesWebsiteContext>();
+            db.Database.EnsureDeleted();
             db.Database.Migrate();
 
             // ----- SEED TEST DATA -----
@@ -65,7 +66,30 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
                 }
             }
 
-            // Seed one test game (if none exists)
+            // Seed One Accessibility
+            if (!db.Accessibilities.Any())
+            {
+                db.Accessibilities.Add(new Accessibility
+                {
+                    AccessibilityId = 1,
+                    AccessibilityTitle = "Test Accessibility",
+                    AccessibilityDescription = "Description"
+                });
+                db.SaveChanges();
+            }
+
+            // Seed one Category
+            if (!db.Categories.Any())
+            {
+                db.Categories.Add(new Category
+                {
+                    CategoryId = 1,
+                    CategoryTitle = "Test Category"
+                });
+                db.SaveChanges();
+            }
+
+            // Seed 3 test games (if none exists)
             if (!db.Games.Any())
             {
                 var game = new Game
@@ -75,9 +99,32 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
                     ReleaseDate = new DateOnly(2020, 1, 1),
                     AccessibilitiesIds = new List<int> { 1 },
                     CategoryId = new List<int> { 1 },
-                    thumbnail = "https://example.com/testgame.png"
+                    thumbnail = "https://example.com/testgame.png",
+                    trailer = "https://www.youtube.com/watch?v=1rPxiXXxftE"
+                };
+                var game2 = new Game
+                {
+                    GameName = "Test Game 2",
+                    Description = "Second seeded game for integration tests",
+                    ReleaseDate = new DateOnly(2021, 2, 2),
+                    AccessibilitiesIds = new List<int> { 1 },
+                    CategoryId = new List<int> { 1 },
+                    thumbnail = "https://example.com/testgame2.png",
+                    trailer = "https://www.youtube.com/watch?v=2rPxiXXxftE"
+                };
+                var game3 = new Game
+                {
+                    GameName = "Test Game 3",
+                    Description = "Third seeded game for integration tests",
+                    ReleaseDate = new DateOnly(2022, 3, 3),
+                    AccessibilitiesIds = new List<int> { 1 },
+                    CategoryId = new List<int> { 1 },
+                    thumbnail = "https://example.com/testgame3.png",
+                    trailer = "https://www.youtube.com/watch?v=3rPxiXXxftE"
                 };
                 db.Games.Add(game);
+                db.Games.Add(game2);
+                db.Games.Add(game3);
                 db.SaveChanges();
             }
 

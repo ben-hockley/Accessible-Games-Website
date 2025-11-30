@@ -1,100 +1,211 @@
 import GameReview, { UserReview } from "./Review";
 import ReviewForm from "./ReviewForm";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../AuthenticationProvider";
+import EditReviewModal from "./EditReviewModal";
 
 function GameReviewsContainer({ dark, gameId }) {
 
-const [gameReviews, setGameReviews] = useState([]);
+    const { token } = useAuth();
+    const [gameReviews, setGameReviews] = useState([]);
 
-const containerBg = dark ? "bg-black text-white" : "bg-white text-gray-900";
-const borderClass = dark ? "border-gray-700" : "border-gray-300";
-async function fetchReviews() {
-    try {
-        const response = await fetch(`/api/reviews?gameId=${gameId}`);
-        if (!response.ok) {
-            throw new Error("Failed to fetch reviews");
+    // Edit modal state
+    const [editingReview, setEditingReview] = useState(null);
+    const [editDescription, setEditDescription] = useState("");
+    const [editRating, setEditRating] = useState(1);
+
+    const containerBg = dark ? "bg-black text-white" : "bg-white text-gray-900";
+    const borderClass = dark ? "border-gray-700" : "border-gray-300";
+
+    async function fetchReviews() {
+        try {
+            const response = await fetch(`/api/reviews/game/${gameId}`);
+            if (!response.ok) throw new Error("Failed to fetch reviews");
+
+            const data = await response.json();
+            setGameReviews(data);
+        } catch (error) {
+            console.error(error);
         }
-        const data = await response.json();
-        console.log("Fetched reviews:", data);
-        setGameReviews(data);
-    } catch (error) {
-        console.error("Error fetching reviews:", error);
     }
-}
 
-// Fetch reviews when component mounts
-useState(() => {
-    fetchReviews();
-}, [gameId]);
+    useEffect(() => {
+        fetchReviews();
+    }, [gameId]);
 
-  return (
-    <div 
-        className={`mb-6 flex flex-col gap-6 rounded-xl border 
-        ${containerBg} 
-        ${borderClass}`}>
-            <div className="grid auto-rows-min grid-rows-[auto-auto] items-start gap-1.5 px-6 pt-6">
-                <h2 className="text-left">Reviews & Ratings</h2>
+    async function handleUpdateReview() {
+        if (!editingReview) return;
+
+        try {
+            await fetch(`/api/reviews/${editingReview.reviewId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    reviewId: editingReview.reviewId,
+                    reviewDate: new Date().toISOString().split("T")[0],
+                    gameId: gameId,
+                    description: editDescription,
+                    rating: editRating,
+                }),
+            });
+
+            window.location.reload();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    return (
+        <>
+            <div
+                className={`mb-6 flex flex-col gap-6 rounded-xl border 
+                ${containerBg} 
+                ${borderClass}`}>
+                <div className="grid auto-rows-min grid-rows-[auto-auto] items-start gap-1.5 px-6 pt-6">
+                    <h2 className="text-left">Reviews & Ratings</h2>
+                </div>
+
+                <div className="px-6 pb-6">
+                    <ReviewForm dark={dark} gameId={gameId} />
+
+                    {gameReviews.map((gameReview) => (
+                        <GameReview
+                            key={gameReview.reviewId}
+                            review={gameReview}
+                            dark={dark}
+                            onEdit={(rev) => {
+                                setEditingReview(rev);
+                                setEditDescription(rev.description);
+                                setEditRating(rev.rating);
+                            }}
+                            onDelete={() => window.location.reload()}
+                        />
+                    ))}
+                </div>
             </div>
-            <div className="px-6 pb-6">
-                <ReviewForm dark={dark} gameId={gameId} />
-                {gameReviews.map((gameReview) => (
-                  <GameReview key={gameReview.reviewId} review={gameReview} dark={dark} />
-                ))}
-            </div>
-      
 
-      
-    </div>
-  );
+            <EditReviewModal
+                review={editingReview}
+                editRating={editRating}
+                setEditRating={setEditRating}
+                editDescription={editDescription}
+                setEditDescription={setEditDescription}
+                onClose={() => setEditingReview(null)}
+                onSave={handleUpdateReview}
+            />
+        </>
+    );
 }
 
 function UserReviewContainer({ dark }) {
 
-  const { user, token } = useAuth();
-  const [userReviews, setUserReviews] = useState([]);
+    const { token } = useAuth();
+    const [userReviews, setUserReviews] = useState([]);
 
-  // Fetch user reviews when component mounts
-  useState(() => {
-      async function fetchUserReviews() {
-          try {
-              const response = await fetch(`/api/reviews/user`, {
-                  method: 'GET',
-                  headers: { 
+    // Edit modal state
+    const [editingReview, setEditingReview] = useState(null);
+    const [editDescription, setEditDescription] = useState("");
+    const [editRating, setEditRating] = useState(1);
+
+    async function fetchUserReviews() {
+        try {
+            const response = await fetch(`/api/reviews/user`, {
+                headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token ?? ""}` 
-                  }
-              });
-              if (!response.ok) {
-                  throw new Error("Failed to fetch user reviews");
-              }
-              const data = await response.json();
-              setUserReviews(data);
-          } catch (error) {
-              console.error("Error fetching user reviews:", error);
-          }
-      }
-      if (token) {
-          fetchUserReviews();
-      }
-  }, [token]);
+                    Authorization: `Bearer ${token ?? ""}`,
+                },
+            });
+
+            if (!response.ok) throw new Error();
+
+            const data = await response.json();
+            setUserReviews(data);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    useEffect(() => {
+        if (token) fetchUserReviews();
+    }, [token]);
+
+    async function handleDeleteReview(reviewId) {
+        if (!confirm("Are you sure you want to delete this review?")) return;
+
+        try {
+            await fetch(`/api/reviews/${reviewId}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+            });
+
+            window.location.reload();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    async function handleUpdateReview() {
+        if (!editingReview) return;
+
+        try {
+            await fetch(`/api/reviews/${editingReview.reviewId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({
+                    reviewId: editingReview.reviewId,
+                    reviewDate: new Date().toISOString().split("T")[0],
+                    gameId: editingReview.gameId,
+                    description: editDescription,
+                    rating: editRating,
+                }),
+            });
+
+            window.location.reload();
+        } catch (error) {
+            console.error(error);
+        }
+    }
 
     return (
+        <>
+            <p className="mt-1 text-sm text-gray-600">
+                You have {userReviews?.length ?? 0} reviews
+            </p>
 
-      <>
-        <p className="mt-1 text-sm text-gray-600">
-          You have {userReviews.length} reviews
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 justify-items-center">
-            {userReviews.map((userReview) => (
-              <UserReview key={userReview.reviewId} review={userReview} dark={dark} />
-            ))}
-        </div>
-      </>
-        
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 justify-items-center">
+                {userReviews.map((review) => (
+                    <UserReview
+                        key={review.reviewId}
+                        review={review}
+                        dark={dark}
+                        onEdit={(rev) => {
+                            setEditingReview(rev);
+                            setEditDescription(rev.description);
+                            setEditRating(rev.rating);
+                        }}
+                        onDelete={handleDeleteReview}
+                    />
+                ))}
+            </div>
+
+            <EditReviewModal
+                review={editingReview}
+                editRating={editRating}
+                setEditRating={setEditRating}
+                editDescription={editDescription}
+                setEditDescription={setEditDescription}
+                onClose={() => setEditingReview(null)}
+                onSave={handleUpdateReview}
+            />
+        </>
     );
 }
 
 export default GameReviewsContainer;
 export { UserReviewContainer };
-
