@@ -1,11 +1,17 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using AccessibleGamesWebsite.Server.Data;
 using Microsoft.AspNetCore.Identity;
 using AccessibleGamesWebsite.Server.Entities;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace AccessibleGamesWebsite.Tests;
 
@@ -15,8 +21,7 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-
-        // This is just to reduce noise in test output (Pa)
+        // Reduce noise in test output
         builder.ConfigureLogging(logging =>
         {
             logging.ClearProviders();
@@ -32,7 +37,7 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
             if (descriptor != null)
                 services.Remove(descriptor);
 
-            // Add test SQL database
+            // Add test SQLite database
             services.AddDbContext<AccessibleGamesWebsiteContext>(options =>
                 options.UseSqlite($"Data Source={_dbName}.db"));
 
@@ -132,7 +137,6 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
             var testGame = db.Games.FirstOrDefault();
             var testUser = userManager.FindByEmailAsync(testEmail).GetAwaiter().GetResult();
 
-            // Null checks (to satisfy compiler)
             if (testGame == null)
                 throw new Exception("Failed to seed test data: no test game found.");
             if (testUser == null)
@@ -152,14 +156,39 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
                 db.SaveChanges();
             }
         });
-
     }
 
-
-    // Clean up the test database file after tests complete (important for tests isolation)
+    // Clean up the test database file after tests complete.
+    // Retry delete and force finalizers to avoid file-in-use errors.
     protected override void Dispose(bool disposing)
     {
-        base.Dispose(disposing);    
-        File.Delete($"{_dbName}.db");
+        base.Dispose(disposing);
+
+        // Full path to the DB file in the test output directory
+        var dbFile = Path.Combine(AppContext.BaseDirectory, $"{_dbName}.db");
+
+        const int maxAttempts = 10;
+        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            try
+            {
+                if (File.Exists(dbFile))
+                    File.Delete(dbFile);
+                break;
+            }
+            catch (IOException)
+            {
+                // Allow finalizers/GC to run and wait briefly before retrying
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Thread.Sleep(200);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Thread.Sleep(200);
+            }
+        }
     }
 }
