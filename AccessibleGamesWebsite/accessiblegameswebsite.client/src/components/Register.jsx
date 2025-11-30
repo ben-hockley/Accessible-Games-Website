@@ -11,6 +11,11 @@ function Register() {
         e.preventDefault();
         // Clears the errors from previous form. 
         setErrors([]);
+      // Client-side password confirmation validation
+      if (form.password !== form.confirmPassword) {
+        setErrors(["Passwords do not match. Please make sure both password fields are identical."]);
+        return;
+      }
         
         // Get the form data
         const formData = new FormData(e.target);
