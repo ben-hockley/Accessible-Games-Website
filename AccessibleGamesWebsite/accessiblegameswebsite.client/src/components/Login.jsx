@@ -60,11 +60,8 @@ function Login() {
 
             if (adminRes && adminRes.ok) {
                 window.location.href = "/admin";
-                        //safeNavigate("/admin");
             } else {
-
                 window.location.href = "/";
-                        //safeNavigate("/");
             }
 
         } catch (err) {
@@ -114,28 +111,6 @@ function Login() {
             </form>
         </AuthCard>
     );
-}
-
-// Use a safe navigation helper so tests running under jsdom don't attempt
-// a full navigation (jsdom does not implement navigation/fetch and will
-// throw "Not implemented: navigation"). Tests or the app router can still
-// respond to history changes when appropriate.
-function safeNavigate(path) {
-    try {
-        if (typeof window !== 'undefined' && window.history && typeof window.history.pushState === 'function') {
-            window.history.pushState({}, '', path);
-            // Some apps rely on popstate listeners
-            try { window.dispatchEvent(new PopStateEvent('popstate')); } catch (e) { /* ignore */ }
-            return;
-        }
-        if (typeof window !== 'undefined' && window.location) {
-            window.location.href = path;
-            return;
-        }
-    } catch (err) {
-        // In test environments (jsdom) assigning location.href may throw.
-        // Fail silently — tests should assert behavior without requiring real navigation.
-    }
 }
 
 export default Login;
