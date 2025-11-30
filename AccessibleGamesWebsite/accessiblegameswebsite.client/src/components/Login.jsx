@@ -1,5 +1,7 @@
 import AuthCard from './ui/AuthCard';
-import {useState} from "react";
+import { useState } from "react";
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './AuthenticationProvider.jsx';
 
 function Login() {
 
@@ -9,6 +11,9 @@ function Login() {
     });
 
     const [error, setError] = useState("");
+
+    const navigate = useNavigate();
+    const { login } = useAuth();
 
     function updateField(e) {
         setForm({
@@ -40,12 +45,23 @@ function Login() {
 
             const data = await result.json();
 
-            // Store Tokens
-            localStorage.setItem("accessToken", data.accessToken);
-            localStorage.setItem("refreshToken", data.refreshToken);
+            // Store Tokens and update auth context
+            const accessToken = data.accessToken;
+            localStorage.setItem("accessToken", accessToken);
+            if (data.refreshToken) localStorage.setItem("refreshToken", data.refreshToken);
             setForm({ email: "", password: "" });
 
-            const accessToken = data?.accessToken;
+            // Ensure the AuthenticationProvider is updated so the navbar shows the user
+            try {
+                if (typeof login === 'function') {
+                    // If server returned username, pass it; otherwise let provider fetch user info
+                    await login(accessToken, data?.username ? { username: data.username } : undefined);
+                }
+            } catch {
+                // ignore login errors; navigation can still proceed
+            }
+
+            // reuse accessToken variable from above (if present)
             let adminRes;
             try {
                 adminRes = await fetch("http://localhost:5290/admin", {
@@ -59,12 +75,12 @@ function Login() {
             }
 
             if (adminRes && adminRes.ok) {
-                window.location.href = "/admin";
+                navigate('/admin');
             } else {
-                window.location.href = "/";
+                navigate('/');
             }
 
-        } catch (err) {
+        } catch {
             setError("Unable to connect to the server.");
         }
     }

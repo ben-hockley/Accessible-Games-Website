@@ -1,5 +1,6 @@
 import AuthCard from './ui/AuthCard';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthenticationProvider.jsx';
 
 function Register() {
@@ -109,9 +110,11 @@ function Register() {
         console.log("Register successfully");
 
         // Redirect to homepage (user should now be logged in)
-        setTimeout(() => {
-          window.location.href = '/';
-        }, 100);
+        try {
+          navigate('/');
+        } catch {
+          // ignore
+        }
     }
 
     // React State for the form fields.
@@ -121,6 +124,8 @@ function Register() {
         password: "",
         confirmPassword: ""
     });
+
+    const navigate = useNavigate();
 
     // Updates the fields to black after form submits.
     function updateField(e) {
