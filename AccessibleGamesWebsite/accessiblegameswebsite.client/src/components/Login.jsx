@@ -59,10 +59,12 @@ function Login() {
             }
 
             if (adminRes && adminRes.ok) {
-                        safeNavigate("/admin");
+                window.location.href = "/admin";
+                        //safeNavigate("/admin");
             } else {
 
-                        safeNavigate("/");
+                window.location.href = "/";
+                        //safeNavigate("/");
             }
 
         } catch (err) {
