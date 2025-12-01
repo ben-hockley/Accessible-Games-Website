@@ -6,7 +6,7 @@
 
 ### Installing .NET 10.0
 
-This project requires .NET SDK 9.0, specifically version 9.0.306 at the time of development.
+This project requires .NET SDK 10.0, specifically version 10.0.100 at the time of development.
 You can download and install the latest version of the .NET SDK from the official Microsoft website:
 
 🔗https://dotnet.microsoft.com/en-us/download/dotnet/10.0
@@ -29,7 +29,7 @@ After installation, open Terminal, PowerShell or Command Prompt and verify your 
 
 `dotnet --version`
 
-Example output
+Example Output
 
 `10.0.100`
 
@@ -37,7 +37,7 @@ You can view detailed environment and SDK information with:
 
 `dotnet --info`
 
-Example output (MacOS):
+Example Output (MacOS):
 
 ```
 .NET SDK:
@@ -54,7 +54,7 @@ Runtime Environment:
  Base Path:   /usr/local/share/dotnet/sdk/9.0.306/
  ```
 
- Example output (Windows)
+ Example Output (Windows)
 
 ```
 .NET SDK:
@@ -94,7 +94,7 @@ After installation, open Terminal, PowerShell or Command Prompt and verify your 
 
 `node --version`
 
-Example output:
+Example Output:
 
 `v24.11.0`
 
@@ -102,7 +102,7 @@ Verify npm as well:
 
 `npm --version`
 
-Example output:
+Example Output:
 
 `11.6.1`
 
@@ -173,7 +173,7 @@ Output ends in:
 
 `cd AccessibleGamesWebsite.Server`
 
-4. You may need to restore dependencies if needed to be safe:
+4. Restore dependencies:
 
 `dotnet restore`
 
@@ -181,7 +181,7 @@ Output ends in:
 
 `dotnet run`
 
-Output Example:
+Example Output:
 
 ```
 > accessiblegameswebsite.client@0.0.0 dev
@@ -237,11 +237,6 @@ Ran all test suites.
 
 ```
 
-Jest Testing is currently implemented for the following components:
-- Login Form.
-- Registration Form.
-- Browse Games Page.
-
 ### Backend Tests
 
 Automated tests for the Project backend are implemented through a xUnit framework Test project, that references the Server. 
@@ -250,8 +245,8 @@ This is set up following the guide on https://code.visualstudio.com/docs/csharp/
 The Test project uses the ASP.NET Core Testing package for writing integration tests of the server endpoints:
 https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc.Testing
 
-A custom WebApplicationFactory is made particualry for removing the actual database from context and creating a new one for test purposes
-which gets rebuild between each test run. This means tests dont conflict with existing data from a previous test run.
+A custom WebApplicationFactory is made for removing the actual database from context and creating a mock database for test purposes
+which gets rebuilt between each test run, So that tests dont conflict with existing data from a previous test run.
 
 Enough data is seeded into the test database for the tests to run as intended inside the custom WebApplicationFactory.
 
@@ -261,9 +256,9 @@ Tests tell a story through the "Arrange" -> "Act" -> "Assert" pattern making it 
 
 - Tests can also be run from the TestExplorer in Visual Studio Code
 
-Test results can be viewed in IDE consol panel under both Terminal and Test Results.
+Test results can be viewed in IDE console panel under both Terminal and Test Results.
 
-Terminal Outputs will look like the following:
+Example Output (Terminal):
 
 ```
 Restore complete (0.2s)
@@ -284,7 +279,7 @@ Test summary: total: 17, failed: 0, succeeded: 17, skipped: 0, duration: 2.1s
 Build succeeded in 2.8s
 ```
 
-Test Results Output will look like the following:
+Example Output (TestExplorer)
 
 ```
 Running tests...
