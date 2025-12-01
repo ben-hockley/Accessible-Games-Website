@@ -22,7 +22,7 @@ public static class FavouritesEndpoints
 
             var favourites = await dbContext.Favourites
                 .Where(f => f.UserId == userId)
-                .Include(f => f.Game)  // <-- THIS IS THE FIX
+                .Include(f => f.Game)
                 .ToListAsync();
 
             return Results.Ok(favourites);
