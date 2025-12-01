@@ -61,6 +61,7 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <Card><strong>"Show navigation commands"</strong></Card>
           <Card><strong>"Show filtering commands"</strong></Card>
           <Card><strong>"Show review commands"</strong></Card>
+          <Card><strong>"Select Game [game]"</strong>opens the page for a specific game.</Card>
           <Card><strong>"Close Help"</strong>- closes this help modal</Card>
           </>
         );
