@@ -22,7 +22,7 @@ public static class FavouritesEndpoints
 
             var favourites = await dbContext.Favourites
                 .Where(f => f.UserId == userId)
-                .Include(f => f.Game)  // <-- THIS IS THE FIX
+                .Include(f => f.Game)
                 .ToListAsync();
 
             return Results.Ok(favourites);
@@ -34,6 +34,19 @@ public static class FavouritesEndpoints
             if (string.IsNullOrEmpty(userId))
                 return Results.Unauthorized();
 
+            // 1️⃣ Validate Game Exists
+            var gameExists = await dbContext.Games.AnyAsync(g => g.GameId == dto.GameId);
+            if (!gameExists)
+                return Results.NotFound("Game not found");
+
+            // 2️⃣ Prevent Duplicate Favourite
+            var alreadyFavourite = await dbContext.Favourites
+                .AnyAsync(f => f.UserId == userId && f.GameId == dto.GameId);
+
+            if (alreadyFavourite)
+                return Results.Conflict("Game already favourited");
+
+            // 3️⃣ Insert Favourite
             var favourite = new Favourite
             {
                 GameId = dto.GameId,
@@ -45,6 +58,7 @@ public static class FavouritesEndpoints
 
             return Results.Created($"/api/favourites/{favourite.FavouriteId}", favourite);
         });
+
         
         group.MapDelete("/{gameId:int}", async (int gameId, AccessibleGamesWebsiteContext dbContext, HttpContext httpContext) =>
         {
@@ -59,6 +73,20 @@ public static class FavouritesEndpoints
                 return Results.NotFound();
 
             dbContext.Favourites.Remove(favourite);
+            await dbContext.SaveChangesAsync();
+
+            return Results.NoContent();
+        });
+        
+        group.MapDelete("/clear", async (AccessibleGamesWebsiteContext dbContext, HttpContext httpContext) =>
+        {
+            var userId = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Results.Unauthorized();
+
+            var favourites = dbContext.Favourites.Where(f => f.UserId == userId);
+            dbContext.Favourites.RemoveRange(favourites);
+
             await dbContext.SaveChangesAsync();
 
             return Results.NoContent();
