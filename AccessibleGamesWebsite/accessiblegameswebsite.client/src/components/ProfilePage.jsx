@@ -72,32 +72,42 @@ export default function ProfilePage() {
                 {user?.username ? user.username.charAt(0).toUpperCase() : 'B'}
               </div>
 
+              
               <div className="flex gap-3">
+                {/* Uncomment this when Upload Picture functionality is implemented
                 <button className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 border border-slate-700 rounded-md text-sm text-white hover:bg-slate-800/90">
                   <BiUpload className="w-4 h-4" />
                   Upload Picture
                 </button>
+                */}
 
                 <button onClick={handleLogout} className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 border border-red-700 rounded-md text-sm text-white hover:bg-red-700">
                   Logout
                 </button>
               </div>
 
+              {/* Uncomment this when upload picture functionality is implemented
               <div className="text-xs text-slate-400">Recommended: Square image, at least 200x200 pixels</div>
+               */}
             </div>
+            
 
             {/* Right column: details */}
             <div className="flex flex-col gap-4">
               <div className="flex justify-between items-start">
                 <div className="w-1/2">
                 {/* Pull the Username here if exists */}
+
+                {/* Uncomment this when Username is added to authentication
                   <div className="text-xs text-slate-400">Username</div>
                   <input type="text" value={usernameValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                  */}
                 </div>
 
                 <div className="w-1/2 justify-between">
                   <div className="text-xs text-slate-400">Email</div>
-                  <input type="text" value={emailValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2" />
+                  <input type="text" value={emailValue} readOnly className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded px-3 py-2"
+                  title="Email Address"/>
                 </div>
               </div>
 
@@ -118,13 +128,16 @@ export default function ProfilePage() {
                 </div>
               </div>
 
+              {/* Uncomment this when Edit profile functionality is implemented
               <div className="flex justify-end">
-                {/* Add an edit profile option here */}
+                
                 <button className="text-sm text-sky-400">Edit</button>
               </div>
+               */}
             </div>
           </div>
 
+          {/* Uncomment this when About Me functionality is implemented
           <div className="mt-6">
             <div className="flex items-center justify-between">
               <div className="text-sm font-semibold text-white">About Me</div>
@@ -135,6 +148,7 @@ export default function ProfilePage() {
               No description yet. Click Edit to add one.
             </div>
           </div>
+           */}
         </div>
 
         
