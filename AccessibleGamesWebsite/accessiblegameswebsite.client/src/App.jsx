@@ -8,6 +8,8 @@ import Footer from './footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
+import AdminPage from './components/AdminPage';
+import RequireAdmin from './components/RequireAdmin';
 import { AuthenticationProvider } from './components/AuthenticationProvider.jsx';
 import UseDarkMode from './hooks/useDarkMode';
 import PrivacyPolicyPage from './components/PrivacyPage';
@@ -57,51 +59,56 @@ function App() {
   let redirect = null;
   if (redirectUrl) {
     redirect = urls[redirectUrl]
-      ? <Navigate to={urls[redirectUrl]} />
-      : <p style={{ padding: "10px" }}>Could not find page: {redirectUrl}</p>;
+        ? <Navigate to={urls[redirectUrl]} />
+        : <p style={{ padding: "10px" }}>Could not find page: {redirectUrl}</p>;
   }
 
   const [dark, setDark] = UseDarkMode();
 
   return (
-    <AuthenticationProvider>
-      <BrowserRouter>
+      <AuthenticationProvider>
+        <BrowserRouter>
 
-        {redirect}
+          {redirect}
 
-        <Navbar dark={dark} setDark={setDark} micEnabled={micEnabled} setMicEnabled={setMicEnabled}/>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/browse" element={<BrowseGames dark={dark} />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/contact-us" element={<ContactUsPage />} />
-          <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
-          <Route path="/favourites" element={<FavouritesPage />} />
-          <Route path="/myReviews" element={<UserReviewsPage />} />
-          <Route path="/profile-page" element={<ProfilePage />} />
-          <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
-          <Route path="/game/:id" element={<GameDetailsPage dark={dark}/>} />
-        </Routes>
+          <Navbar dark={dark} setDark={setDark} micEnabled={micEnabled} setMicEnabled={setMicEnabled}/>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/browse" element={<BrowseGames dark={dark} />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/contact-us" element={<ContactUsPage />} />
+            <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+            <Route path="/favourites" element={<FavouritesPage />} />
+            <Route path="/myReviews" element={<UserReviewsPage />} />
+            <Route path="/profile-page" element={<ProfilePage />} />
+            <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
+            <Route path="/game/:id" element={<GameDetailsPage dark={dark}/>} />
+            <Route path="/admin" element={
+              <RequireAdmin>
+                <AdminPage />
+              </RequireAdmin>
+            } />
+          </Routes>
 
-        <Footer dark={dark} />
+          <Footer dark={dark} />
 
-        {/* UI Components for Voice Assistant */}
-        <VoiceHelpButton setShowVoiceHelp={setShowVoiceHelp} />
-        
-        {showVoiceHelp && (
-          <VoiceHelp
-            onClose={() => setShowVoiceHelp(false)}
-            tab={helpTab}
-            setTab={setHelpTab}
-          />
-        )}
-        <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""}/>
-        <VoiceStatus isAwake={isAwake} />
+          {/* UI Components for Voice Assistant */}
+          <VoiceHelpButton setShowVoiceHelp={setShowVoiceHelp} />
 
-      </BrowserRouter>
-    </AuthenticationProvider>
+          {showVoiceHelp && (
+              <VoiceHelp
+                  onClose={() => setShowVoiceHelp(false)}
+                  tab={helpTab}
+                  setTab={setHelpTab}
+              />
+          )}
+          <VoiceTranscript text={isAwake ? (displayTranscript || transcript) : ""}/>
+          <VoiceStatus isAwake={isAwake} />
+
+        </BrowserRouter>
+      </AuthenticationProvider>
   );
 }
 

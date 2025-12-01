@@ -7,7 +7,14 @@ export default function useVoiceAssistant(micEnabled, {
   genreMap,
   accessibilityMap,
   setShowVoiceHelp,
-  setHelpTab
+  setHelpTab,
+  focusReviewBox,
+  setReviewRating,
+  setVoiceReviewText,
+  closeEditModalViaVoice,
+  openEditModalViaVoice,
+  submitReview,
+  clearReview
  } = {}
 ) {
 
@@ -15,6 +22,7 @@ export default function useVoiceAssistant(micEnabled, {
   const [isAwake, setIsAwake] = useState(false);
   const [lastCommandTime, setLastCommandTime] = useState(Date.now());
   const [displayTranscript, setDisplayTranscript] = useState("");
+  const [isDictating, setIsDictating] = useState(false);
 
   function clearDisplayTranscript() {
     setDisplayTranscript("");
@@ -113,13 +121,13 @@ export default function useVoiceAssistant(micEnabled, {
       }
     },
 
-    // show accessibility commands
+    // showShow reviews commands
     {
-      command: ["accessibility commands", "show accessibility commands", "open accessibility commands"],
+      command: ["review commands", "show review commands", "open review commands"],
       callback: () => {
         setShowVoiceHelp?.(true);
-        setHelpTab?.("accessibility");
-        setDisplayTranscript("Opening accessibility commands");
+        setHelpTab?.("rating_reviews");
+        setDisplayTranscript("Opening reviews commands");
         resetTranscript();
       }
     },
@@ -224,7 +232,187 @@ export default function useVoiceAssistant(micEnabled, {
         window.scrollBy({ top: 400, behavior: "smooth" });
         resetTranscript();
       }
-    }
+    },
+
+    // Leaving reviews
+    {
+      command: [
+        "leave a review", 
+        "write a review",
+        "add a review"
+      ],
+      callback: () => {
+        setDisplayTranscript("Ready to write review");
+        resetTranscript();
+
+        if(!isAwake || !micEnabled) return;
+        if(focusReviewBox?.current){
+          focusReviewBox.current();
+        }
+      }
+    },
+
+    {
+      command: [
+        "rate this game * stars",
+        "set rating to * stars",
+        "give it * stars"
+      ],
+      callback: (stars) => {
+        if(!isAwake || !micEnabled) {
+          return;
+        }
+        const numWords = {
+          "one": 1,
+          "two": 2,
+          "three": 3,
+          "four": 4,
+          "five": 5
+        };
+        let rating = parseInt(stars);
+        if (isNaN(rating)) {
+          const cleaned = stars.toLowerCase().trim();
+          rating = numWords[cleaned] || 0;
+        }
+        if (rating >= 1 && rating <= 5) {
+          if(setReviewRating?.current){
+            setReviewRating.current(rating);
+          }
+          setDisplayTranscript(`Set rating to ${rating} stars`);
+        }else{
+          setDisplayTranscript("Please provide a rating between 1 and 5 stars");
+        }
+        resetTranscript();
+      }
+    },
+
+
+    {
+      command: [
+        "start dictation",
+        "begin dictation",
+        "write review",
+        "start writing",
+        "start review"
+      ],
+      callback: () => {
+        if (!isAwake || !micEnabled) return;
+
+        setIsDictating(true);             
+        setDisplayTranscript("Dictation started");
+
+        if (focusReviewBox?.current) {
+          focusReviewBox.current();      
+        }
+        
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "stop review",
+        "end review",
+        "stop writing"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled || !isDictating) return;
+        if(setVoiceReviewText?.current){
+          const cleaned = transcript
+          .replace(/stop review/gi, "")
+          .replace(/end review/gi, "")
+          .replace(/stop writing/gi, "")
+          .trim();
+          setVoiceReviewText?.current(cleaned);
+        }
+        setIsDictating(false);
+        setDisplayTranscript("Dictation stopped");
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "submit review",
+        "post review",
+        "send review"
+      ],
+      callback: async () => {
+        if(!isAwake || !micEnabled) return;
+        setDisplayTranscript("Review submitted");
+        submitReview?.current?.();
+        resetTranscript();
+      }
+    },
+
+    {
+      command: [
+        "clear review",
+        "reset review",
+        "delete review"
+      ],
+      callback: () => {
+        if(!isAwake || !micEnabled) return;
+        clearReview.current?.();
+        setDisplayTranscript("Review cleared");
+        resetTranscript();
+      }
+    },
+
+    // Editing reviews via voice commands -- not working yet
+    // {
+    //   command:[
+    //     "edit review"
+    //   ],
+    //   callback: () => {
+    //     if(!isAwake || !micEnabled) return;
+    //     openEditModalViaVoice?.();
+    //     setDisplayTranscript("Opening review edit modal");
+    //     resetTranscript();
+    //   }
+    // },
+
+    // {
+    //   command:[
+    //     "change rating to * stars",
+    //     "update rating to * stars"
+    //   ],
+    //   callback: (stars) => {
+    //     if(!isAwake || !micEnabled) return;
+    //     const rating = parseInt(stars);
+    //     if (rating >= 1 && rating <= 5) {
+    //       setReviewRating?.current?.(rating);
+    //       setDisplayTranscript(`Set rating to ${rating} stars`);
+    //     }
+    //     resetTranscript();
+    //   }
+    // },
+
+    // {
+    //   command:[
+    //     "change review to *",
+    //     "update review to *"
+    //   ],
+    //   callback: (reviewText) => {
+    //     if(!isAwake || !micEnabled) return;
+    //     setReviewText?.(reviewText);
+    //     setDisplayTranscript("Review text updated");
+    //     resetTranscript();
+    //   }
+    // },
+    
+    // {
+    //   command:[
+    //     "cancel edit",
+    //     "close edit"
+    //   ],
+    //   callback: () => {
+    //     if(!isAwake || !micEnabled) return;
+    //     closeEditModalViaVoice?.();
+    //     setDisplayTranscript("Closing review edit modal");
+    //     resetTranscript();
+    //   }
+    // }
 
   ]; 
 
@@ -270,6 +458,12 @@ export default function useVoiceAssistant(micEnabled, {
     SpeechRecognition.startListening({ continuous: true });
   }, [micEnabled]);
 
+  useEffect(() => {
+    if (!isDictating) return;
+    if(!setVoiceReviewText?.current) return;
+    setVoiceReviewText.current(transcript);
+  }, [transcript, isDictating]);
 
-  return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript };
+
+  return { redirectUrl, isAwake, transcript, displayTranscript, clearDisplayTranscript, isDictating };
 }

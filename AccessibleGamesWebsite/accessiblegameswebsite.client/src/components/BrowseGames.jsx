@@ -38,7 +38,11 @@ function BrowseGames({ initialGames = [], dark }) {
             const data = await populateGameData();
             if (mounted) setGames(data.length ? data : initialGames);
             if (!loggedRef.current) {
-                console.log(data);
+                if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'test') {
+                    // only log during development, avoid noisy test output
+                    // eslint-disable-next-line no-console
+                    console.log(data);
+                }
                 loggedRef.current = true;
             }
         })();

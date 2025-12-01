@@ -1,3 +1,4 @@
+// javascript
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
@@ -14,7 +15,7 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const { isLoggedIn, user, logout } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    
+
     const navBg = dark ? "bg-[#2A364B]" : "bg-gray-100";
     const activeBg = dark ? "bg-white text-black" : "bg-black text-white";
     const inactiveBg = dark ? "bg-clear text-white" : "bg-clear text-black";
@@ -67,8 +68,8 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                 </>
                             )}
                         </NavLink>
-                        
-                        )}
+
+                    )}
                     {isLoggedIn && (
                         <NavLink
                             to="/myReviews"
@@ -85,8 +86,8 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                 </>
                             )}
                         </NavLink>
-                        
-                        )}
+
+                    )}
                 </div>
 
                 {/* Right side */}
@@ -135,7 +136,11 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                                     <div className="flex flex-col px-2 py-2">
                                         <button
                                             role="menuitem"
-                                            onClick={() => { setMenuOpen(false); logout(); if (location?.pathname === '/profile-page') navigate('/'); }}
+                                            onClick={() => {
+                                                setMenuOpen(false);
+                                                logout();
+                                                navigate('/');
+                                            }}
                                             className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800"
                                         >
                                             <BiLogOut className="w-5 h-5 text-slate-200" />

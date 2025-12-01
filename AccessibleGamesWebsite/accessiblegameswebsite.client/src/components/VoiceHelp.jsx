@@ -7,6 +7,7 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
     { id: "help", label: "Help" },
     { id: "navigation", label: "Navigation" },
     { id: "filtering", label: "Category filtering" },
+    { id: "rating_reviews", label: "Rating and Reviews" },
     
   ];
 
@@ -59,6 +60,7 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <Card><strong>"Wake up"</strong> — Activate assistant</Card>
           <Card><strong>"Show navigation commands"</strong></Card>
           <Card><strong>"Show filtering commands"</strong></Card>
+          <Card><strong>"Show review commands"</strong></Card>
           <Card><strong>"Close Help"</strong>- closes this help modal</Card>
           </>
         );
@@ -82,6 +84,18 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <Card><strong>"Select [category] filter"</strong></Card>
           <Card><strong>"Clear the [category] filter"</strong>- clears one filter</Card>
           <Card><strong>"Clear all filters"</strong>- clears all filters</Card>
+          </>
+        );
+      case "rating_reviews":
+        return (
+          <>
+          <Card><strong>"Leave a review"</strong> — Start writing a review for the current game</Card>
+          <Card><strong>"Rate this game [1-5] stars"</strong></Card>
+          <Card><strong>"Start Writing: [your review here] "</strong></Card>
+          <Card><strong>"Stop Writing"</strong></Card>
+          <Card><strong>"Submit review"</strong></Card>
+          <Card><strong>"Clear review"</strong></Card>
+          {/* <Card><strong>"Edit my review"</strong> — Edit your existing review for the current game [currently not working]</Card> */}
           </>
         );
 
