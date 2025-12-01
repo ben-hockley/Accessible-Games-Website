@@ -1,5 +1,4 @@
-﻿// javascript
-import React from "react";
+﻿import React from "react";
 import Button from './ui/Button.jsx';
 import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx';
 

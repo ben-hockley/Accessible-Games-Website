@@ -5,12 +5,14 @@ const AuthenticationContext = createContext({
     user: null,
     login: () => {},
     logout: () => {},
-    isLoggedIn: false
+    isLoggedIn: false,
+    isAdmin: false
 });
 
 export function AuthenticationProvider({ children }) {
     const [token, setToken] = useState(localStorage.getItem("accessToken"));
     const [user, setUser] = useState(null);
+    const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
@@ -28,11 +30,22 @@ export function AuthenticationProvider({ children }) {
                     if (res.ok) {
                         const data = await res.json();
                         setToken(savedToken);
-                        setUser({ username: data.username }); // store username here
+                        setUser({ username: data.username });
+
+                        // Check admin role by calling protected admin endpoint
+                        try {
+                            const adminRes = await fetch("http://localhost:5290/admin", {
+                                headers: { Authorization: `Bearer ${savedToken}` }
+                            });
+                            setIsAdmin(adminRes.ok);
+                        } catch {
+                            setIsAdmin(false);
+                        }
                     } else {
                         localStorage.removeItem("accessToken");
                         setToken(null);
                         setUser(null);
+                        setIsAdmin(false);
                     }
                 }
             } catch {
@@ -40,6 +53,7 @@ export function AuthenticationProvider({ children }) {
                     localStorage.removeItem("accessToken");
                     setToken(null);
                     setUser(null);
+                    setIsAdmin(false);
                 }
             }
         }
@@ -53,7 +67,11 @@ export function AuthenticationProvider({ children }) {
         setToken(accessToken);
         if (userObj) {
             setUser(userObj);
-            return;
+            // if userObj indicates admin you can set isAdmin here, otherwise probe endpoint
+            if (userObj.isAdmin) {
+                setIsAdmin(true);
+                return;
+            }
         }
 
         // If no user object provided, fetch user info from server
@@ -64,9 +82,21 @@ export function AuthenticationProvider({ children }) {
             if (res.ok) {
                 const data = await res.json();
                 setUser({ username: data.username });
+
+                // probe admin endpoint
+                try {
+                    const adminRes = await fetch("http://localhost:5290/admin", {
+                        headers: { Authorization: `Bearer ${accessToken}` }
+                    });
+                    setIsAdmin(adminRes.ok);
+                } catch {
+                    setIsAdmin(false);
+                }
+            } else {
+                setIsAdmin(false);
             }
         } catch {
-            // ignore errors here; user will remain null until next check
+            setIsAdmin(false);
         }
     };
 
@@ -74,6 +104,7 @@ export function AuthenticationProvider({ children }) {
         localStorage.removeItem("accessToken");
         setToken(null);
         setUser(null);
+        setIsAdmin(false);
     };
 
     return (
@@ -83,7 +114,8 @@ export function AuthenticationProvider({ children }) {
                 user,
                 login,
                 logout,
-                isLoggedIn: !!token
+                isLoggedIn: !!token,
+                isAdmin
             }}
         >
             {children}
