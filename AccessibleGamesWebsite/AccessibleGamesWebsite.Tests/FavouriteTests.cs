@@ -145,4 +145,44 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         Assert.NotNull(favourite.Game);                       // ensure Game is not null
         Assert.Equal(1, favourite.Game.GameId);
     }
+    
+    [Fact]
+    public async Task DeleteFavourite_WithoutAuth_ReturnsUnauthorized()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+
+        // Act
+        var response = await client.DeleteAsync("/api/favourites/1");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+    
+    [Fact]
+    public async Task DeleteFavourite_Existing_ReturnsNoContent()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", _accessToken);
+
+        // First add a favourite to delete later
+        var payload = new { gameId = 1 };
+        var addResponse = await client.PostAsJsonAsync("/api/favourites", payload);
+        addResponse.EnsureSuccessStatusCode(); // should be 201
+
+        // Act - Delete the favourite by gameId
+        var deleteResponse = await client.DeleteAsync("/api/favourites/1");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
+
+        // Verify item no longer appears in get
+        var getResponse = await client.GetAsync("/api/favourites");
+        getResponse.EnsureSuccessStatusCode();
+        var favourites = await getResponse.Content.ReadFromJsonAsync<List<Favourite>>();
+        Assert.NotNull(favourites);
+        Assert.Empty(favourites);
+    }
 }
