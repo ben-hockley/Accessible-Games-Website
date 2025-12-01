@@ -34,6 +34,19 @@ public static class FavouritesEndpoints
             if (string.IsNullOrEmpty(userId))
                 return Results.Unauthorized();
 
+            // 1️⃣ Validate Game Exists
+            var gameExists = await dbContext.Games.AnyAsync(g => g.GameId == dto.GameId);
+            if (!gameExists)
+                return Results.NotFound("Game not found");
+
+            // 2️⃣ Prevent Duplicate Favourite
+            var alreadyFavourite = await dbContext.Favourites
+                .AnyAsync(f => f.UserId == userId && f.GameId == dto.GameId);
+
+            if (alreadyFavourite)
+                return Results.Conflict("Game already favourited");
+
+            // 3️⃣ Insert Favourite
             var favourite = new Favourite
             {
                 GameId = dto.GameId,
@@ -45,6 +58,7 @@ public static class FavouritesEndpoints
 
             return Results.Created($"/api/favourites/{favourite.FavouriteId}", favourite);
         });
+
         
         group.MapDelete("/{gameId:int}", async (int gameId, AccessibleGamesWebsiteContext dbContext, HttpContext httpContext) =>
         {

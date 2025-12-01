@@ -67,6 +67,59 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
     }
     
     [Fact]
+    public async Task AddFavourite_WithoutAuth_ReturnsUnauthorized()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        var payload = new { gameId = 1 };
+
+        // Act
+        var response = await client.PostAsJsonAsync("/api/favourites", payload);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+    
+    [Fact]
+    public async Task AddFavourite_Duplicate_ReturnsConflict()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", _accessToken);
+
+        var payload = new { gameId = 1 };
+
+        // First add (success)
+        var first = await client.PostAsJsonAsync("/api/favourites", payload);
+        first.EnsureSuccessStatusCode();
+
+        // Second add (should fail)
+        var second = await client.PostAsJsonAsync("/api/favourites", payload);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
+    }
+    
+    [Fact]
+    public async Task AddFavourite_GameDoesNotExist_ReturnsNotFound()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", _accessToken);
+
+        // Assuming 9999 does not exist in Games table
+        var payload = new { gameId = 9999 };
+
+        // Act
+        var response = await client.PostAsJsonAsync("/api/favourites", payload);
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+    
+    [Fact]
     public async Task AddFavourite_Then_GetFavourites_ReturnsIt()
     {
         // Arrange
