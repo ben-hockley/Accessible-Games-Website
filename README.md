@@ -199,7 +199,6 @@ Example Output:
 
 Please allow time for the project to build.
 
-
 ## Testing The Project.
 
 ### FrontEnd Tests
@@ -322,8 +321,8 @@ Total Time (including build): 6.53s (6527ms)
 - [C# with ASP.NET core:](https://learn.microsoft.com/en-us/aspnet/core/)
 ASP.NET is a widely used, open source framework built in C#. It is well maintained and contains an ecosytem of nuGET packages that provide a small pieces of functionality, and allows the ASP.NET team to add new functionality easier and faster.
 
-- [React JS](https://react.dev/)
-React JS is a popular front-end JS library, which allows us to build responsive SPA applications. React is high performance,flexible, well maintained framework making it a great choice for our project.
+- [React JS with Node JS and Vite](https://react.dev/)
+React JS is a popular front-end JS library, which allows us to build responsive SPA applications. React is high performance,flexible, well maintained framework making it a great choice for our project. Node JS is the front-end framework for react and allows us to import packages using npm. Vite allows us to setup the React Project.
 
 ### NuGET Packages (ASP.NET Core)
 
@@ -376,3 +375,8 @@ Some Useful Resources for onboarding developers:
 - [Guide on Speech Navigation in React by Alexs Popovich](https://aleksandarpopovic.com/Build-Voice-Navigation-with-React-and-Speech-Recognition/)
 - [Create a minimal API with ASP.NET core by Rick Anderson and Tom Dykstra](https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0&tabs=visual-studio)
 - [Enable Cross-Origin Requests (CORS) in ASP.NET Core by Rick Anderson and Kirk Larkin](https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0)
+
+## Assumptions we made
+
+- The website is designed for users on landscape, desktop screens.
+- The webste is only accessible to people with hearing or dexterity impairments but provides game filters for other disability types.
