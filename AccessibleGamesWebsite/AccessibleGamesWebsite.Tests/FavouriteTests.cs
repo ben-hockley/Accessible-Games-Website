@@ -65,4 +65,31 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         Assert.NotNull(favourites);
         Assert.Empty(favourites);
     }
+    
+    [Fact]
+    public async Task AddFavourite_Then_GetFavourites_ReturnsIt()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _accessToken);
+
+        var newFavourite = new { gameId = 1 }; // Assumes seeded game with ID = 1
+
+        // Add a favourite
+        var postResponse = await client.PostAsJsonAsync("/api/favourites", newFavourite);
+        postResponse.EnsureSuccessStatusCode();
+
+        // Act
+        var getResponse = await client.GetAsync("/api/favourites");
+        getResponse.EnsureSuccessStatusCode();
+
+        var favourites = await getResponse.Content.ReadFromJsonAsync<List<Favourite>>();
+
+        // Assert
+        Assert.NotNull(favourites);
+        var favourite = Assert.Single(favourites);            // returns the single element
+        Assert.NotNull(favourite);                            // ensure element is not null
+        Assert.NotNull(favourite.Game);                       // ensure Game is not null
+        Assert.Equal(1, favourite.Game.GameId);
+    }
 }
