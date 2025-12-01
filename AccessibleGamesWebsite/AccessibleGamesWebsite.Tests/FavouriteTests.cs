@@ -15,7 +15,8 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         _factory = factory;
         InitializeUserAsync().GetAwaiter().GetResult();
     }
-
+    
+    // Helper to log in and get access token
     private async Task InitializeUserAsync()
     {
         var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
@@ -35,12 +36,13 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         _accessToken = loginJson?.AccessToken ?? throw new Exception("Login failed");
     }
     
+    // Helper to clear all favourites for the test user
     private async Task ClearFavouritesAsync(HttpClient client)
     {
         var response = await client.DeleteAsync("/api/favourites/clear"); 
         response.EnsureSuccessStatusCode();
     }
-
+    
     [Fact]
     public async Task GetFavourites_Unauthorized_WhenNotLoggedIn()
     {
