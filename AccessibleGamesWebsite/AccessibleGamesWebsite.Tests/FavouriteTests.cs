@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Headers;
-using AccessibleGamesWebsite.Server.Dtos;
 using AccessibleGamesWebsite.Server.Entities;
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -34,6 +33,12 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         loginResponse.EnsureSuccessStatusCode();
         var loginJson = await loginResponse.Content.ReadFromJsonAsync<LoginResult>();
         _accessToken = loginJson?.AccessToken ?? throw new Exception("Login failed");
+    }
+    
+    private async Task ClearFavouritesAsync(HttpClient client)
+    {
+        var response = await client.DeleteAsync("/api/favourites/clear"); 
+        response.EnsureSuccessStatusCode();
     }
 
     [Fact]
@@ -125,6 +130,8 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         // Arrange
         var client = _factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _accessToken);
+        
+        await ClearFavouritesAsync(client);
 
         var newFavourite = new { gameId = 1 }; // Assumes seeded game with ID = 1
 
@@ -184,5 +191,20 @@ public class FavouritesTests : IClassFixture<TestWebApplicationFactory>
         var favourites = await getResponse.Content.ReadFromJsonAsync<List<Favourite>>();
         Assert.NotNull(favourites);
         Assert.Empty(favourites);
+    }
+    
+    [Fact]
+    public async Task DeleteFavourite_NotFound_ReturnsNotFound()
+    {
+        // Arrange
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", _accessToken);
+
+        // Act - Try deleting one that doesn't exist
+        var response = await client.DeleteAsync("/api/favourites/999");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 }

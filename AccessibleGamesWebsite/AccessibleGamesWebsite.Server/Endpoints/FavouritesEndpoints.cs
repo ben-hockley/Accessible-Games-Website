@@ -78,6 +78,20 @@ public static class FavouritesEndpoints
             return Results.NoContent();
         });
         
+        group.MapDelete("/clear", async (AccessibleGamesWebsiteContext dbContext, HttpContext httpContext) =>
+        {
+            var userId = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Results.Unauthorized();
+
+            var favourites = dbContext.Favourites.Where(f => f.UserId == userId);
+            dbContext.Favourites.RemoveRange(favourites);
+
+            await dbContext.SaveChangesAsync();
+
+            return Results.NoContent();
+        });
+        
         return group;
 
     }
