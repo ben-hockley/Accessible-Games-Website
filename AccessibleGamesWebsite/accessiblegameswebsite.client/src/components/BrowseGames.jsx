@@ -1,13 +1,13 @@
 ﻿import React, { useState, useEffect, useRef } from 'react';
 import GameCard, { populateGameData } from './ui/GameCard';
 import { useAuth } from "@/components/AuthenticationProvider.jsx";
-import { useFavourites} from "@/hooks/useFavourites.js";
+import { useFavourites } from "@/hooks/useFavourites.js";
 import { FaMicrophone } from "react-icons/fa";
 import { CiSearch } from "react-icons/ci";
-import { IoIosArrowUp } from "react-icons/io";
-import { IoIosArrowDown } from "react-icons/io";
+import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import LoginModal from "@/components/LoginModal.jsx";
 import useVoiceAssistant from '../hooks/useVoiceAssistant';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 function BrowseGames({ initialGames = [], dark }) {
     const { token, isLoggedIn } = useAuth(); 
@@ -23,6 +23,9 @@ function BrowseGames({ initialGames = [], dark }) {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedAccessibilities, setSelectedAccessibilities] = useState([]);
     const [selectedGenres, setSelectedGenres] = useState([]);
+
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const onToggleFavourite = (gameId) => {
         if (!isLoggedIn) {
@@ -48,6 +51,29 @@ function BrowseGames({ initialGames = [], dark }) {
         })();
         return () => { mounted = false; };
     }, []);
+
+    useEffect(() => {
+    if (location.pathname === "/browse") {
+        (async () => {
+            const data = await populateGameData();
+
+            console.log(
+                "%c[BROWSE] Loaded games after navigation:",
+                "color: cyan; font-weight: bold;",
+                data
+            );
+
+            setGames(data.length ? data : initialGames);
+        })();
+    }
+}, [location.pathname]);
+useEffect(() => {
+    console.log(
+        "%c[BROWSE] games state updated:",
+        "color: yellow; font-weight: bold;",
+        games
+    );
+}, [games]);
 
     function getTitle(g) {
         return String(g.gameName);
@@ -171,13 +197,6 @@ function BrowseGames({ initialGames = [], dark }) {
         accessibilityOptions.map(opt => [opt.label.toLowerCase(), opt.id])
     );
 
-    useVoiceAssistant(true, {
-        setSelectedAccessibilities,
-        setSelectedGenres,
-        genreMap,
-        accessibilityMap,
-    });
-    
     function getGenreTextFromGame(game) {
         if (!game) return '';
         if (game.genre) return String(game.genre);
@@ -200,6 +219,7 @@ function BrowseGames({ initialGames = [], dark }) {
         if (!searchQuery || !searchQuery.trim()) {
             return matchesAccess && matchesGenres;
         }
+
         const q = searchQuery.trim().toLowerCase();
         const title = String(game.gameName ?? game.title ?? '').toLowerCase();
         const desc = String(game.description ?? '').toLowerCase();
@@ -208,6 +228,19 @@ function BrowseGames({ initialGames = [], dark }) {
         const matchesSearch = title.includes(q) || desc.includes(q) || genreText.includes(q);
 
         return matchesAccess && matchesGenres && matchesSearch;
+    });
+
+   
+   
+
+    const voice = useVoiceAssistant(games.length > 0, {
+        setSelectedAccessibilities,
+        setSelectedGenres,
+        genreMap,
+        accessibilityMap,
+        games,  
+        navigate,
+        enableGameCommands: games.length > 0
     });
 
     return (

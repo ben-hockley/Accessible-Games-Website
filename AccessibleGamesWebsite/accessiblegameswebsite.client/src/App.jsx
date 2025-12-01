@@ -18,7 +18,7 @@ import AccessibilityStatementPage from './components/AccessibilityStatement';
 import SandboxPage from './components/SandboxPage';
 import GameDetailsPage from './components/GameDetailsPage';
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import BrowseGames from './components/BrowseGames';
 import ProfilePage from './components/ProfilePage';
 import useVoiceAssistant from './hooks/useVoiceAssistant';
@@ -29,7 +29,33 @@ import FavouritesPage from "@/components/FavouritesPage.jsx";
 import UserReviewsPage from '@/components/UserReviewsPage.jsx';
 import VoiceHelp from './components/VoiceHelp.jsx';
 
+  function AppRoutes({ dark }) {
+  const location = useLocation();
+
+  return (
+    <Routes location={location}>
+      <Route path="/" element={<Home />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/browse"
+        element={<BrowseGames key={location.key} dark={dark} />}
+      />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/contact-us" element={<ContactUsPage />} />
+      <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
+      <Route path="/favourites" element={<FavouritesPage />} />
+      <Route path="/myReviews" element={<UserReviewsPage />} />
+      <Route path="/profile-page" element={<ProfilePage />} />
+      <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
+      <Route path="/game/:id" element={<GameDetailsPage dark={dark} />} />
+      <Route path="/admin" element={<RequireAdmin><AdminPage /></RequireAdmin>} />
+    </Routes>
+  );
+}
+
 function App() {
+  
 
   // turning the microphone on/off
   const [micEnabled, setMicEnabled] = useState(true);
@@ -41,7 +67,8 @@ function App() {
   // voice assistant hook
   const { redirectUrl, isAwake, transcript, displayTranscript } = useVoiceAssistant(micEnabled, {
     setShowVoiceHelp,
-    setHelpTab
+    setHelpTab,
+    enableGameCommands: false
   });
 
   // redirect mapping
@@ -52,7 +79,8 @@ function App() {
     "privacy policy": "/privacy-policy",
     "contact us": "/contact-us",
     "accessibility statement": "/accessibility-statement",
-    "browse": "/browse", "favourites": "/favourites"
+    "browse": "/browse", "favourites": "/favourites",
+    "my reviews": "/myReviews",
   };
 
   // redirect component
@@ -72,25 +100,7 @@ function App() {
           {redirect}
 
           <Navbar dark={dark} setDark={setDark} micEnabled={micEnabled} setMicEnabled={setMicEnabled}/>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/browse" element={<BrowseGames dark={dark} />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="/contact-us" element={<ContactUsPage />} />
-            <Route path="/accessibility-statement" element={<AccessibilityStatementPage />} />
-            <Route path="/favourites" element={<FavouritesPage />} />
-            <Route path="/myReviews" element={<UserReviewsPage />} />
-            <Route path="/profile-page" element={<ProfilePage />} />
-            <Route path="/sandbox" element={<SandboxPage dark={dark} />} />
-            <Route path="/game/:id" element={<GameDetailsPage dark={dark}/>} />
-            <Route path="/admin" element={
-              <RequireAdmin>
-                <AdminPage />
-              </RequireAdmin>
-            } />
-          </Routes>
+          <AppRoutes dark={dark} />
 
           <Footer dark={dark} />
 
