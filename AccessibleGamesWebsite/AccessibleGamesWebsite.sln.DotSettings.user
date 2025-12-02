@@ -1,0 +1,17 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=acb16e81_002D6048_002D4ea1_002D92bc_002D2344c6187ed2/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="GetAllReviews_ReturnsOk" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.ReviewTests.GetAllReviews_ReturnsOk&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.GetFavourites_Unauthorized_WhenNotLoggedIn&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.GetFavourites_ReturnsFavourites_WhenLoggedIn&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.AddFavourite_Then_GetFavourites_ReturnsIt&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.AddFavourite_WithoutAuth_ReturnsUnauthorized&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.AddFavourite_Duplicate_ReturnsConflict&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.AddFavourite_GameDoesNotExist_ReturnsNotFound&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.DeleteFavourite_WithoutAuth_ReturnsUnauthorized&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.DeleteFavourite_Existing_ReturnsNoContent&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests.DeleteFavourite_NotFound_ReturnsNotFound&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.FavouritesTests&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::DD743E0D-FA86-4628-9223-20D3E4A5E6CA::net10.0::AccessibleGamesWebsite.Tests.GameTests&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
