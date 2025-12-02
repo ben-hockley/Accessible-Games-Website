@@ -2,7 +2,7 @@
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
-import { BiHomeAlt, BiCog, BiUser, BiHeart, BiLogOut, BiStar, BiMenu } from "react-icons/bi";
+import { BiHomeAlt, BiCog, BiUser, BiHeart, BiLogOut, BiStar, BiMenu, BiChevronDown } from "react-icons/bi";
 import SettingsPanel from '@/components/ui/SettingsPanel';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
@@ -22,10 +22,13 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const inactiveText = dark ? "text-white" : "text-black";
 
     const mobileMenuBg = dark ? "bg-slate-900 text-white ring-black/40" : "bg-white text-black ring-black/10";
-    const mobileMenuItemClasses =
-        "w-full flex items-center justify-start gap-3 !px-3 !py-3 rounded-md " +
-        "hover:!bg-white hover:!text-black !text-white text-left " +
-        "!appearance-none !border-none focus:!outline-none";
+    const mobileHover = dark ? "hover:bg-slate-800" : "hover:bg-gray-200";
+    const mobileText = dark ? "!text-white" : "!text-black";
+    const mobileMenuItemClasses = `
+         w-full flex items-center justify-start gap-3 !px-3 !py-3 rounded-md
+         ${mobileHover} ${mobileText}
+         text-left !appearance-none !border-none focus:!outline-none`;
+
     
     return (
         <>
@@ -204,7 +207,7 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
             {/* Mobile dropdown menu */}
             {mobileOpen && (
                 <div
-                    className={`md:hidden fixed top-14 left-0 w-full rounded-none shadow-xl z-50 ring-1 ${mobileMenuBg} bg-black! text-white!`}
+                    className={`md:hidden fixed top-14 left-0 w-full rounded-none shadow-xl z-50 ring-1 ${mobileMenuBg} bg-black text-white`}
                 >
                     <div className="flex flex-col p-2">
 
@@ -242,22 +245,70 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                             <span>Settings</span>
                         </button>
 
-                        {!isLoggedIn && (
+                        {/* User Account dropdown in mobile */}
+                        {isLoggedIn ? (
+                            <div className="relative">
+                                <button
+                                    type="button"
+                                    aria-haspopup="menu"
+                                    aria-expanded={menuOpen}
+                                    onClick={() => setMenuOpen(prev => !prev)}
+                                    className={`flex items-center justify-between w-full px-3 py-2 rounded-md transition ${activeBg} !hover:bg-transparent`}
+                                >
+                                    <div className="flex items-center gap-2">
+                                        <BiUser className={`text-xl ${activeText}`} />
+                                        <span className={activeText}>{user?.username}</span>
+                                    </div>
+                                    <BiChevronDown
+                                        className={`ml-auto transition-transform ${menuOpen ? 'rotate-180' : ''} text-xl ${activeText}`}
+                                    />
+                                </button>
+
+                                {/* Dropdown menu */}
+                                {menuOpen && (
+                                    <div className="flex flex-col mt-1 bg-slate-900 text-white rounded-md shadow-md">
+                                        <NavLink
+                                            to="/profile-page"
+                                            onClick={() => {
+                                                setMenuOpen(false);
+                                                setMobileOpen(false);
+                                            }}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md !hover:bg-transparent"
+                                        >
+                                            <BiUser className="w-5 h-5 text-slate-200" />
+                                            <span>Profile</span>
+                                        </NavLink>
+
+                                        <button
+                                            onClick={() => {
+                                                setMenuOpen(false);
+                                                setMobileOpen(false);
+                                                logout();
+                                                navigate('/');
+                                            }}
+                                            className="flex items-center gap-3 px-3 py-2 rounded-md !hover:bg-transparent"
+                                        >
+                                            <BiLogOut className="w-5 h-5 text-slate-200" />
+                                            <span>Logout</span>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
                             <NavLink
                                 to="/login"
                                 onClick={() => setMobileOpen(false)}
-                                className={mobileMenuItemClasses}
+                                className="flex items-center gap-3 px-3 py-2 rounded-md !hover:bg-transparent"
                             >
                                 <BiUser className="w-5 h-5 shrink-0" />
                                 <span>Login</span>
                             </NavLink>
                         )}
-
+                        
                     </div>
                 </div>
             )}
-
-
+            
             {/* Settings Panel */}
             <SettingsPanel
                 isOpen={settingsOpen}
