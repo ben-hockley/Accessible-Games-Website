@@ -23,6 +23,12 @@ global.TextDecoder = global.TextDecoder || TextDecoder;
 // Load jest-dom matchers
 require('@testing-library/jest-dom');
 
+// Provide a no-op spy for `window.scrollTo` because jsdom does not implement it.
+// This prevents "Not implemented: window.scrollTo" errors in tests that call it.
+if (typeof globalThis.scrollTo !== 'function') {
+	globalThis.scrollTo = jest.fn();
+}
+
 // Ensure `fetch` exists in the test environment (jsdom/node may not provide it).
 // Use a lightweight default mock that returns an empty array result.
 if (typeof global.fetch === 'undefined') {

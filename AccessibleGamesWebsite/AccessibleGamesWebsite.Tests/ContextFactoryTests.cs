@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text.Json;
 using AccessibleGamesWebsite.Server.Data;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -15,8 +16,12 @@ public class ContextFactoryTests
         var tempDir = Path.Combine(Path.GetTempPath(), "ctxfactory_" + Guid.NewGuid().ToString("n"));
         Directory.CreateDirectory(tempDir);
         var dbFile = Path.Combine(tempDir, "testdb.db");
-        var appsettings = $@"{{ ""ConnectionStrings"": {{ ""AccessibleGamesWebsite"": ""Data Source={dbFile}"" }} }}";
         var settingsPath = Path.Combine(tempDir, "appsettings.json");
+        var appsettingsObj = new
+        {
+            ConnectionStrings = new { AccessibleGamesWebsite = $"Data Source={dbFile}" }
+        };
+        var appsettings = JsonSerializer.Serialize(appsettingsObj);
         File.WriteAllText(settingsPath, appsettings);
 
         var originalCwd = Directory.GetCurrentDirectory();
