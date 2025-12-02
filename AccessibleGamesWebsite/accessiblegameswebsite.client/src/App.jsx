@@ -4,7 +4,7 @@ import './index.css';
 import React, { useState } from 'react';
 
 import Home from './components/Home';
-import Footer from './footer';
+import Footer from './components/Footer';
 import Navbar from './components/navbar';
 import Register from './components/Register';
 import Login from './components/Login';
