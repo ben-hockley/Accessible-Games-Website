@@ -2,9 +2,16 @@ import Button from './ui/Button.jsx';
 import { useNavigate } from 'react-router-dom';
 import { LuMic, LuKeyboard, LuUsers, LuHeart, LuEar, LuHand, LuSettings, LuSearch } from 'react-icons/lu';
 import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx';
+import { useEffect } from 'react';
 
 function Home() {
   const navigate = useNavigate();
+  useEffect(() => {
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, []);
+
   return (
     <div className='space-y-16 pt-20 pb-16 mx-10'>
       <section className='text-center space-y-6 py-12'>

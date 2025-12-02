@@ -38,6 +38,7 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                     <NavLink
                         to="/browse"
                         className="w-12 h-12 flex items-center justify-center rounded-lg bg-blue-900 hover:bg-blue-700 transition-all duration-200 md:w-10 md:h-10"
+                        title="Browse Games"
                     >
                         <IoLogoGameControllerB className="text-white text-xl md:text-lg" />
                     </NavLink>
@@ -126,6 +127,7 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
                         className={`w-12 h-10 flex items-center justify-center rounded-lg border-2 transition ${
                             dark ? "bg-black border-gray-600 hover:bg-gray-800 text-white" : "bg-white border-gray-300 hover:bg-gray-200 text-black"
                         }`}
+                        title="Settings"
                     >
                         <BiCog className="w-5! h-5! shrink-0" />
                     </button>

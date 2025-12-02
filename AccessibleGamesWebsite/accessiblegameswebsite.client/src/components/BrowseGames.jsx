@@ -36,6 +36,12 @@ function BrowseGames({ initialGames = [], dark }) {
     };
 
     useEffect(() => {
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, []);
+
+    useEffect(() => {
         let mounted = true;
         (async () => {
             const data = await populateGameData();

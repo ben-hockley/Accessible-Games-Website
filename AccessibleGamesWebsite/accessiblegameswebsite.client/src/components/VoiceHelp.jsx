@@ -6,7 +6,7 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
   const tabs = [
     { id: "help", label: "Help" },
     { id: "navigation", label: "Navigation" },
-    { id: "filtering", label: "Category filtering" },
+    { id: "filtering", label: "Category Filtering" },
     { id: "rating_reviews", label: "Rating and Reviews" },
     
   ];
@@ -57,11 +57,11 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
       case "help":
         return (
           <>
-          <Card><strong>"Wake up"</strong> — Activate assistant</Card>
+          <Card><strong>"Wake up"</strong> - Activate assistant</Card>
           <Card><strong>"Show navigation commands"</strong></Card>
           <Card><strong>"Show filtering commands"</strong></Card>
           <Card><strong>"Show review commands"</strong></Card>
-          <Card><strong>"Select Game [game]"</strong>opens the page for a specific game.</Card>
+          <Card><strong>"Select Game [game]"</strong> - opens the page for a specific game.</Card>
           <Card><strong>"Close Help"</strong>- closes this help modal</Card>
           </>
         );
@@ -69,9 +69,9 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
       case "navigation":
         return (
           <>
-          <Card><strong>"Scroll up / down"</strong> — Scroll page</Card>
-          <Card><strong>"Go to [page] "</strong> - go to a specific page</Card>
-          <Card><strong>"Open [page]"</strong> - opens a specific page </Card>
+          <Card><strong>"Scroll up / down"</strong> - Scroll page</Card>
+          <Card><strong>"Go to [page] "</strong> - go to a specific page (say what the button/hyperlink displays)</Card>
+          <Card><strong>"Go to home"</strong> - go to the home page</Card>
           <Card><strong>"Navigate to [page]"</strong> - navigates to a specific page</Card>
           <Card><strong>"Take me to [page]"</strong> - takes you to a specific page</Card>
           </>
@@ -83,20 +83,19 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <Card><strong>"Filter [category]"</strong></Card>
           <Card><strong>"Filter by [category]"</strong></Card>
           <Card><strong>"Select [category] filter"</strong></Card>
-          <Card><strong>"Clear the [category] filter"</strong>- clears one filter</Card>
-          <Card><strong>"Clear all filters"</strong>- clears all filters</Card>
+          <Card><strong>"Clear the [category] filter"</strong> - clears one filter</Card>
+          <Card><strong>"Clear all filters"</strong> - clears all filters</Card>
           </>
         );
       case "rating_reviews":
         return (
           <>
-          <Card><strong>"Leave a review"</strong> — Start writing a review for the current game</Card>
+          <Card><strong>"Leave a review"</strong> - Start writing a review for the current game</Card>
           <Card><strong>"Rate this game [1-5] stars"</strong></Card>
-          <Card><strong>"Start Writing: [your review here] "</strong></Card>
+          <Card><strong>"Start Writing: [your review here]"</strong></Card>
           <Card><strong>"Stop Writing"</strong></Card>
           <Card><strong>"Submit review"</strong></Card>
           <Card><strong>"Clear review"</strong></Card>
-          {/* <Card><strong>"Edit my review"</strong> — Edit your existing review for the current game [currently not working]</Card> */}
           </>
         );
 

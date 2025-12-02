@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using AccessibleGamesWebsite.Server.Entities;
 namespace AccessibleGamesWebsite.Tests;
 
-public class GameTests : IClassFixture<WebApplicationFactory<Program>>
+public class GameTests : IClassFixture<TestWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly TestWebApplicationFactory _factory;
 
-    public GameTests(WebApplicationFactory<Program> factory)
+    public GameTests(TestWebApplicationFactory factory)
     {
         _factory = factory;
     }
