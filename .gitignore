@@ -82,6 +82,7 @@ coverage/
 coverage-*.xml
 coverage-final.json
 .nyc_output/
+coverage-report
 
 # -----------------------------
 # Rider / JetBrains
