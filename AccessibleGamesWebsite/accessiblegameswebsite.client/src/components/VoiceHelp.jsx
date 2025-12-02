@@ -71,7 +71,6 @@ export default function VoiceHelp({ onClose, tab, setTab }) {
           <>
           <Card><strong>"Scroll up / down"</strong> — Scroll page</Card>
           <Card><strong>"Go to [page] "</strong> - go to a specific page</Card>
-          <Card><strong>"Open [page]"</strong> - opens a specific page </Card>
           <Card><strong>"Navigate to [page]"</strong> - navigates to a specific page</Card>
           <Card><strong>"Take me to [page]"</strong> - takes you to a specific page</Card>
           </>
