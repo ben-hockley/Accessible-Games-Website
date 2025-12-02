@@ -79,7 +79,6 @@ describe('useVoiceAssistant (frontend voice behavior)', () => {
     });
   });
 
-
   //testing that commands are ignored when mic is disabled
   test('commands are ignored when mic is disabled', async () => {
     render(<TestHarness micEnabled={false} />);
@@ -157,6 +156,116 @@ describe('useVoiceAssistant (frontend voice behavior)', () => {
     // final assertions: ensure display or redirect contains expected values
     await waitFor(() => {
       expect(screen.getByTestId('display').textContent || screen.getByTestId('redirect').textContent).toMatch(/privacy/i);
+    });
+  });
+
+  //dictation tests
+  test('dictation start sets isDictating and pushes transcript to setVoiceReviewText', async () => {
+    
+    mockTranscript = 'This is my dictation text';
+    const setVoiceReviewText = { current: jest.fn() };
+    const focusReviewBox = { current: jest.fn() };
+
+    render(<TestHarness micEnabled={true} options={{ setVoiceReviewText, focusReviewBox }} />);
+
+    const dictateCmd = findCommandContaining('start dictation') || findCommandContaining('start writing') || findCommandContaining('write review');
+    expect(dictateCmd).toBeDefined();
+
+    if (typeof dictateCmd.callback === 'function') {
+      await dictateCmd.callback();
+    }
+
+    await waitFor(() => {
+      expect(screen.getByTestId('dictating').textContent).toBe('true');
+      expect(screen.getByTestId('display').textContent).toMatch(/Dictation started/i);
+      expect(setVoiceReviewText.current).toHaveBeenCalledWith('This is my dictation text');
+    });
+  });
+
+  // stop dictation test
+  test('stop dictation sets final review text (cleaned) and stops dictation', async () => {
+    // initial transcript then start dictation
+    mockTranscript = 'I enjoyed this game stop review';
+    const setVoiceReviewText = { current: jest.fn() };
+    const focusReviewBox = { current: jest.fn() };
+
+    render(<TestHarness micEnabled={true} options={{ setVoiceReviewText, focusReviewBox }} />);
+
+    const startCmd = findCommandContaining('start dictation') || findCommandContaining('start writing') || findCommandContaining('write review');
+    expect(startCmd).toBeDefined();
+    if (typeof startCmd.callback === 'function') {
+      await startCmd.callback();
+    }
+
+    await waitFor(() => expect(screen.getByTestId('dictating').textContent).toBe('true'));
+
+    // update transcript to include stop phrase and call stop command
+    mockTranscript = 'I enjoyed this game stop review';
+    const stopCmd = findCommandContaining('stop review') || findCommandContaining('end review') || findCommandContaining('stop writing');
+    expect(stopCmd).toBeDefined();
+
+    if (typeof stopCmd.callback === 'function') {
+      await stopCmd.callback();
+    }
+
+    await waitFor(() => {
+      expect(screen.getByTestId('dictating').textContent).toBe('false');
+      expect(screen.getByTestId('display').textContent).toMatch(/Dictation stopped/i);
+      expect(setVoiceReviewText.current).toHaveBeenCalled();
+      const lastArg = setVoiceReviewText.current.mock.calls.slice(-1)[0][0];
+      expect(lastArg).toMatch(/I enjoyed this game/i);
+      expect(lastArg).not.toMatch(/stop review/i);
+    });
+  });
+
+  // select game command test
+  test('select game by name calls navigate with the game id and shows opening text', async () => {
+    const games = [{ gameId: 42, gameName: 'Super Puzzle!' }];
+    const navigate = jest.fn();
+
+    render(<TestHarness micEnabled={true} options={{ games, navigate }} />);
+
+    const selectCmd = findCommandContaining('open game') || findCommandContaining('select game') || findCommandContaining('show game');
+    expect(selectCmd).toBeDefined();
+
+    if (typeof selectCmd.callback === 'function') {
+      await selectCmd.callback('Super Puzzle');
+    }
+
+    await waitFor(() => {
+      expect(navigate).toHaveBeenCalled();
+      expect(navigate.mock.calls[0][0]).toBe('/game/42');
+      expect(screen.getByTestId('display').textContent).toMatch(/Opening Super Puzzle/i);
+    });
+  });
+
+  // filtering commands test
+  test('filtering commands call the appropriate setters for genres and accessibilities', async () => {
+    const setSelectedGenres = jest.fn();
+    const setSelectedAccessibilities = jest.fn();
+    const genreMap = { puzzle: 3 };
+    const accessibilityMap = { hearing: 1 };
+
+    render(<TestHarness micEnabled={true} options={{ setSelectedGenres, setSelectedAccessibilities, genreMap, accessibilityMap }} />);
+
+    const filterCmd = findCommandContaining('filter *') || findCommandContaining('filter by *');
+    expect(filterCmd).toBeDefined();
+
+    if (typeof filterCmd.callback === 'function') {
+      await filterCmd.callback('puzzle');
+    }
+
+    await waitFor(() => {
+      expect(setSelectedGenres).toHaveBeenCalled();
+    });
+
+    // accessibility
+    if (typeof filterCmd.callback === 'function') {
+      await filterCmd.callback('hearing');
+    }
+
+    await waitFor(() => {
+      expect(setSelectedAccessibilities).toHaveBeenCalled();
     });
   });
 });
