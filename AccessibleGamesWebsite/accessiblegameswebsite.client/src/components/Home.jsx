@@ -2,9 +2,16 @@ import Button from './ui/Button.jsx';
 import { useNavigate } from 'react-router-dom';
 import { LuMic, LuKeyboard, LuUsers, LuHeart, LuEar, LuHand, LuSettings, LuSearch } from 'react-icons/lu';
 import { Card, CardHeader, CardTitle, CardDescription } from './ui/HomeCard.jsx';
+import { useEffect } from 'react';
 
 function Home() {
   const navigate = useNavigate();
+  useEffect(() => {
+        if (typeof window !== "undefined") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, []);
+
   return (
     <div className='space-y-16 pt-20 pb-16 mx-10'>
       <section className='text-center space-y-6 py-12'>
@@ -48,6 +55,8 @@ function Home() {
               <CardDescription>
                 Navigate the entire platform using voice commands. Search for games, apply filters, and manage your account hands-free. 
                 Say "Wake up" and then "help me" to get started.
+                <br></br>
+                Please note that voice command functionality is optimised for Google Chrome and Firefox browsers. Other browsers may not fully support all features.
               </CardDescription>
           </CardHeader>
         </Card>
@@ -168,8 +177,8 @@ function Home() {
           Join our community of gamers and discover mobile games that are designed to be accessible for everyone.
         </p>
         <div className="flex flex-wrap gap-4 justify-center pt-4">
-          <div className="relative">
-            <Button buttonText="Browse" onClick={() => { window.location.href = '#'; }} className="gap-2 inline-flex items-center bg-black">
+            <div className="relative">
+            <Button buttonText="Browse" onClick={() => { navigate('/browse'); }} className="gap-2 inline-flex items-center bg-black">
               <LuSearch className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>

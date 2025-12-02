@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AccessibleGamesWebsite.Server.Migrations
 {
     [DbContext(typeof(AccessibleGamesWebsiteContext))]
-    [Migration("20251128092233_FreshClone")]
-    partial class FreshClone
+    [Migration("20251128134148_WillVersion")]
+    partial class WillVersion
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

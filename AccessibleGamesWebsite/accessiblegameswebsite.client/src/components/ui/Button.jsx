@@ -1,9 +1,10 @@
 
-function Button({ buttonText, onClick, className = '', children }) {
+function Button({ buttonText, onClick, className = '', children, title }) {
   return (
     <button
       onClick={onClick}
       className={className}
+      title={title}
     >
         {children}
         {buttonText}

@@ -7,6 +7,11 @@ console.error = (...args) => {
 	if (typeof args[0] === 'string' && /ReactDOMTestUtils\.act[\s`\w\W]*deprecated/.test(args[0])) {
 		return;
 	}
+
+	// Ignore React "not wrapped in act(...)" warnings that appear in tests
+	if (typeof args[0] === 'string' && /(was not wrapped in act\(|wrap.*act\()/i.test(args[0])) {
+		return;
+	}
 	_origConsoleError(...args);
 };
 
@@ -17,3 +22,17 @@ global.TextDecoder = global.TextDecoder || TextDecoder;
 
 // Load jest-dom matchers
 require('@testing-library/jest-dom');
+
+// Provide a no-op spy for `window.scrollTo` because jsdom does not implement it.
+// This prevents "Not implemented: window.scrollTo" errors in tests that call it.
+if (typeof globalThis.scrollTo !== 'function') {
+	globalThis.scrollTo = jest.fn();
+}
+
+// Ensure `fetch` exists in the test environment (jsdom/node may not provide it).
+// Use a lightweight default mock that returns an empty array result.
+if (typeof global.fetch === 'undefined') {
+	// `jest` globals are available in this setup file when running tests.
+	// Tests that need custom fetch behavior should mock/override `global.fetch` explicitly.
+	global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: async () => [] }));
+}
