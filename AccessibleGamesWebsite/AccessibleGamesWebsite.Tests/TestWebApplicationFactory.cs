@@ -1,17 +1,9 @@
-using System;
-using System.IO;
-using System.Linq;
-using System.Threading;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using AccessibleGamesWebsite.Server.Data;
 using Microsoft.AspNetCore.Identity;
 using AccessibleGamesWebsite.Server.Entities;
-using Microsoft.AspNetCore.TestHost;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
+
 
 namespace AccessibleGamesWebsite.Tests;
 
