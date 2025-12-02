@@ -1,4 +1,3 @@
-// javascript
 import { IoLogoGameControllerB } from "react-icons/io";
 import { useAuth } from './AuthenticationProvider.jsx';
 import { useState } from "react";
@@ -12,7 +11,7 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const toggleSettings = () => setSettingsOpen(prev => !prev);
-    const { isLoggedIn, user, logout } = useAuth();
+    const { isLoggedIn, user, logout, isAdmin } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -93,6 +92,16 @@ export default function Navbar({ dark, setDark, micEnabled, setMicEnabled }) {
 
                 {/* Right side */}
                 <div className="flex items-center gap-2 mr-[8%] md:mr-[5%]">
+                    {/* Show return to admin page button when user is admin and not already on /admin */}
+                    {isLoggedIn && isAdmin && location.pathname !== "/admin" && (
+                        <button
+                            onClick={() => navigate("/admin")}
+                            className="mr-2 px-3 py-2 rounded-md bg-white text-black hover:bg-gray-100 transition"
+                        >
+                            Return to Admin Page
+                        </button>
+                    )}
+
                     <Button
                         onClick={toggleSettings}
                         buttonText=""

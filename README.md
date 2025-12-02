@@ -40,18 +40,18 @@ You can view detailed environment and SDK information with:
 Example Output (MacOS):
 
 ```
-.NET SDK:
- Version:           9.0.306
- Commit:            cc9947ca66
- Workload version:  9.0.300-manifests.87361a52
- MSBuild version:   17.14.28+09c1be848
+..NET SDK:
+ Version:           10.0.100
+ Commit:            b0f34d51fc
+ Workload version:  10.0.100-manifests.4c0ca8ba
+ MSBuild version:   18.0.2+b0f34d51f
 
 Runtime Environment:
  OS Name:     Mac OS X
  OS Version:  13.5
  OS Platform: Darwin
  RID:         osx-arm64
- Base Path:   /usr/local/share/dotnet/sdk/9.0.306/
+ Base Path:   /usr/local/share/dotnet/sdk/10.0.100/
  ```
 
  Example Output (Windows)
