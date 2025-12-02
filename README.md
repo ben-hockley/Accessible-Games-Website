@@ -314,6 +314,90 @@ Total Time (including build): 6.53s (6527ms)
 ========================================
 ```
 
+### Backend Test Coverage
+
+#### Install Coverlet in `.Tests`
+Navigate to the `.Tests` folder:
+
+```bash
+cd AccessibleGamesWebsite.Tests
+```
+#### Install Coverlet:
+```bash
+dotnet add package coverlet.msbuild
+```
+#### Run tests with coverage
+From .Tests, run:
+```bash
+dotnet test \
+  /p:CollectCoverage=true \
+  /p:CoverletOutput=./coverage/ \
+  /p:CoverletOutputFormat=opencover \
+  /p:CoverletInclude="AccessibleGamesWebsite.Server*"
+```
+Coverage file will be created as: AccessibleGamesWebsite.Tests/coverage/coverage.opencover.xml
+CoverletInclude ensures coverage is collected from the .Server project assemblies.
+
+#### Install ReportGenerator (if needed)
+macOS / Linux:
+```bash
+dotnet tool install -g dotnet-reportgenerator-globaltool
+export PATH="$PATH:/Users/<username>/.dotnet/tools"
+```
+Windows:
+```bash
+dotnet tool install -g dotnet-reportgenerator-globaltool
+$env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+```
+#### Check installation:
+```bash
+reportgenerator -version
+```
+#### Generate HTML report
+
+From .Tests folder:
+```bash
+reportgenerator -reports:coverage/coverage.opencover.xml \
+  -targetdir:coverage-report \
+  -reporttypes:Html
+```
+#### Open report in browser:
+macOS:
+```bash
+open coverage-report/index.html
+```
+Windows:
+```bash
+start coverage-report\index.html
+```
+
+#### Understanding Coverage:
+Line coverage: Measures which lines of code were executed by your tests.
+Example: 10 lines in a method, 8 executed → 80% line coverage.
+
+Branch coverage: Measures which logical paths were executed (if/else, switch).
+
+### One-step command:
+#### From .Tests, you can run this single command to:
+Run all tests
+
+Generate coverage.opencover.xml
+
+Generate HTML report
+```bash
+dotnet test \
+  /p:CollectCoverage=true \
+  /p:CoverletOutput=./coverage/ \
+  /p:CoverletOutputFormat=opencover \
+  /p:CoverletInclude="AccessibleGamesWebsite.Server*" \
+  && reportgenerator -reports:coverage/coverage.opencover.xml -targetdir:coverage-report -reporttypes:Html
+```
+#### Then open:
+```bash
+open coverage-report/index.html   # macOS
+start coverage-report\index.html  # Windows
+```
+
 ## Built With
 
 ### Languages and Frameworks
