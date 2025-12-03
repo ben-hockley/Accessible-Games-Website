@@ -22,7 +22,7 @@ function FavouritesPage() {
 
     // If User is not logged in, do not show favourite games and prompt user to log in
     if (!isLoggedIn) {
-        return <p className="p-4">Please log in to see your favourite games.</p>;
+        return <p className="p-20">Please log in to see your favourite games.</p>;
     }
 
     // Filter games to only favourites
