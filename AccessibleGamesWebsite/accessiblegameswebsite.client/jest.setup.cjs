@@ -25,8 +25,11 @@ require('@testing-library/jest-dom');
 
 // Provide a no-op spy for `window.scrollTo` because jsdom does not implement it.
 // This prevents "Not implemented: window.scrollTo" errors in tests that call it.
-if (typeof globalThis.scrollTo !== 'function') {
-	globalThis.scrollTo = jest.fn();
+// Also mock scrollBy and scrollIntoView to avoid similar not-implemented errors.
+globalThis.scrollTo = jest.fn();
+globalThis.scrollBy = jest.fn();
+if (typeof Element !== 'undefined' && Element.prototype && !Element.prototype.scrollIntoView) {
+	Element.prototype.scrollIntoView = jest.fn();
 }
 
 // Ensure `fetch` exists in the test environment (jsdom/node may not provide it).
