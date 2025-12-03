@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "react-speech-recognition": "^4.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/user-event": "^14.6.1"
   }
 }
