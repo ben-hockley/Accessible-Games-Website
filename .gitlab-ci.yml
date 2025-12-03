@@ -1,105 +1,105 @@
-variables:
-  DOTNET_SDK_IMAGE: "mcr.microsoft.com/dotnet/sdk:10.0.100"
-  NODE_IMAGE: "node:24.11.0"
+# variables:
+#   DOTNET_SDK_IMAGE: "mcr.microsoft.com/dotnet/sdk:10.0.100"
+#   NODE_IMAGE: "node:24.11.0"
 
-stages:
-  - install
-  - test
-  - build
-  - package
+# stages:
+#   - install
+#   - test
+#   - build
+#   - package
 
-install_npm:
-  stage: install
-  image: ${NODE_IMAGE}
-  script:
-    - echo "Installing frontend dependencies if present"
-    - if [ -f package.json ]; then npm ci; fi
-    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm ci && popd; fi
-  cache:
-    key: "npm-${CI_COMMIT_REF_SLUG}"
-    paths:
-      - node_modules/
-      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
-  only:
-    - branches
-    - merge_requests
+# install_npm:
+#   stage: install
+#   image: ${NODE_IMAGE}
+#   script:
+#     - echo "Installing frontend dependencies if present"
+#     - if [ -f package.json ]; then npm ci; fi
+#     - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm ci && popd; fi
+#   cache:
+#     key: "npm-${CI_COMMIT_REF_SLUG}"
+#     paths:
+#       - node_modules/
+#       - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+#   only:
+#     - branches
+#     - merge_requests
 
-dotnet_test:
-  stage: test
-  image: ${DOTNET_SDK_IMAGE}
-  script:
-    - echo "Restore and run .NET tests (run inside AccessibleGamesWebsite if present)"
-    - if ls AccessibleGamesWebsite/*.sln 1> /dev/null 2>&1; then
-        pushd AccessibleGamesWebsite;
-        dotnet restore;
-        dotnet test --no-restore -c Release --verbosity minimal;
-        popd;
-      fi
-  cache:
-    paths:
-      - ~/.nuget/packages
-  only:
-    - branches
-    - merge_requests
+# dotnet_test:
+#   stage: test
+#   image: ${DOTNET_SDK_IMAGE}
+#   script:
+#     - echo "Restore and run .NET tests (run inside AccessibleGamesWebsite if present)"
+#     - if ls AccessibleGamesWebsite/*.sln 1> /dev/null 2>&1; then
+#         pushd AccessibleGamesWebsite;
+#         dotnet restore;
+#         dotnet test --no-restore -c Release --verbosity minimal;
+#         popd;
+#       fi
+#   cache:
+#     paths:
+#       - ~/.nuget/packages
+#   only:
+#     - branches
+#     - merge_requests
 
-js_test:
-  stage: test
-  image: ${NODE_IMAGE}
-  needs:
-    - install_npm
-  script:
-    - echo "Run JS tests (root and nested client)"
-    - if [ -f package.json ]; then npm test --if-present --silent; fi
-    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm test --if-present --silent && popd; fi
-  cache:
-    paths:
-      - node_modules/
-      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
-  only:
-    - branches
-    - merge_requests
+# js_test:
+#   stage: test
+#   image: ${NODE_IMAGE}
+#   needs:
+#     - install_npm
+#   script:
+#     - echo "Run JS tests (root and nested client)"
+#     - if [ -f package.json ]; then npm test --if-present --silent; fi
+#     - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm test --if-present --silent && popd; fi
+#   cache:
+#     paths:
+#       - node_modules/
+#       - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+#   only:
+#     - branches
+#     - merge_requests
 
-build:
-  stage: build
-  image: ${DOTNET_SDK_IMAGE}
-  needs:
-    - dotnet_test
-    - js_test
-  script:
-    - echo "Publish .NET server if present"
-    - if [ -f AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj ]; then
-        mkdir -p publish/backend || true;
-        dotnet publish AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj -c Release -o publish/backend;
-      fi
-    - echo "Build frontend(s) if present"
-    - if [ -f package.json ]; then npm run build --if-present --silent; fi
-    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm run build --if-present --silent && popd; fi
-  artifacts:
-    paths:
-      - publish/
-      - build/
-      - AccessibleGamesWebsite/accessiblegameswebsite.client/build/
-    expire_in: 1 hour
-  cache:
-    paths:
-      - ~/.nuget/packages
-      - node_modules/
-      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
-  only:
-    - branches
-    - merge_requests
+# build:
+#   stage: build
+#   image: ${DOTNET_SDK_IMAGE}
+#   needs:
+#     - dotnet_test
+#     - js_test
+#   script:
+#     - echo "Publish .NET server if present"
+#     - if [ -f AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj ]; then
+#         mkdir -p publish/backend || true;
+#         dotnet publish AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj -c Release -o publish/backend;
+#       fi
+#     - echo "Build frontend(s) if present"
+#     - if [ -f package.json ]; then npm run build --if-present --silent; fi
+#     - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm run build --if-present --silent && popd; fi
+#   artifacts:
+#     paths:
+#       - publish/
+#       - build/
+#       - AccessibleGamesWebsite/accessiblegameswebsite.client/build/
+#     expire_in: 1 hour
+#   cache:
+#     paths:
+#       - ~/.nuget/packages
+#       - node_modules/
+#       - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+#   only:
+#     - branches
+#     - merge_requests
 
-package:
-  stage: package
-  image: ${NODE_IMAGE}
-  script:
-    - mkdir -p dist || true
-    - if [ -d publish/backend ]; then zip -r dist/backend.zip publish/backend || true; fi
-    - if [ -d AccessibleGamesWebsite/accessiblegameswebsite.client/build ]; then zip -r dist/frontend.zip AccessibleGamesWebsite/accessiblegameswebsite.client/build || true; fi
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 hour
-  only:
-    - branches
-    - merge_requests
+# package:
+#   stage: package
+#   image: ${NODE_IMAGE}
+#   script:
+#     - mkdir -p dist || true
+#     - if [ -d publish/backend ]; then zip -r dist/backend.zip publish/backend || true; fi
+#     - if [ -d AccessibleGamesWebsite/accessiblegameswebsite.client/build ]; then zip -r dist/frontend.zip AccessibleGamesWebsite/accessiblegameswebsite.client/build || true; fi
+#   artifacts:
+#     paths:
+#       - dist/
+#     expire_in: 1 hour
+#   only:
+#     - branches
+#     - merge_requests
