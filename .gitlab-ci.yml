@@ -91,4 +91,5 @@
 #     - build_job
 #     - test_job
 #   environment: production
-dotnet clean
+cd /AccessibleGamesWebsite
+pwd
