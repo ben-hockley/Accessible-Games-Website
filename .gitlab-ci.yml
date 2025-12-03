@@ -1,95 +1,93 @@
-# # This file is a template, and might need editing before it works on your project.
-# # To contribute improvements to CI/CD templates, please follow the Development guide at:
-# # https://docs.gitlab.com/development/cicd/templates/
-# # This specific template is located at:
-# # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/dotNET.gitlab-ci.yml
+# yaml
+variables:
+  DOTNET_SDK_IMAGE: "mcr.microsoft.com/dotnet/sdk:10.0.100"
+  NODE_IMAGE: "node:24.11.0"
 
-# # The following script will work for any project that can be built from command line by msbuild
-# # It uses powershell shell executor, so you need to add the following line to your config.toml file
-# # (located in gitlab-runner.exe directory):
-# #   shell = "powershell"
-# #
-# # The script is composed of 3 stages: build, test and deploy.
-# #
-# # The build stage restores NuGet packages and uses msbuild to build the exe and msi
-# # One major issue you'll find is that you can't build msi projects from command line
-# # if you use vdproj.  There are workarounds building msi via devenv, but they rarely work
-# # The best solution is migrating your vdproj projects to WiX, as it can be build directly
-# # by msbuild.
-# #
-# # The test stage runs nunit from command line against Test project inside your solution
-# # It also saves the resulting TestResult.xml file
-# #
-# # The deploy stage copies the exe and msi from build stage to a network drive
-# # You need to have the network drive mapped as Local System user for gitlab-runner service to see it
-# # The best way to persist the mapping is via a scheduled task
-# # running the following batch command: net use P: \\x.x.x.x\Projects /u:your_user your_pass /persistent:yes
-# #
-# # You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# # You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
+stages:
+  - install
+  - test
+  - build
+  - package
 
-# # place project specific paths in variables to make the rest of the script more generic
-# variables:
-#   EXE_RELEASE_FOLDER: 'YourApp\bin\Release'
-#   MSI_RELEASE_FOLDER: 'Setup\bin\Release'
-#   TEST_FOLDER: 'Tests\bin\Release'
-#   DEPLOY_FOLDER: 'P:\Projects\YourApp\Builds'
-#   NUGET_PATH: 'C:\NuGet\nuget.exe'
-#   MSBUILD_PATH: 'C:\Program Files (x86)\MSBuild\14.0\Bin\msbuild.exe'
-#   NUNIT_PATH: 'C:\Program Files (x86)\NUnit.org\nunit-console\nunit3-console.exe'
+install_npm:
+  stage: install
+  image: ${NODE_IMAGE}
+  script:
+    - echo "Installing frontend dependencies (root and nested client)"
+    - if [ -f package.json ]; then npm ci; fi
+    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm ci && popd; fi
+  cache:
+    key: "npm-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - node_modules/
+      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+  only:
+    - branches
+    - merge_requests
 
-# stages:
-#   - build
-#   - test
-#   - deploy
+test:
+  stage: test
+  image: ${DOTNET_SDK_IMAGE}
+  needs:
+    - install_npm
+  script:
+    - echo "Restore .NET (if solution present) and run tests"
+    - if ls AccessibleGamesWebsite/*.sln 1> /dev/null 2>&1; then pushd AccessibleGamesWebsite && dotnet restore && dotnet test -c Release --no-build --verbosity minimal || popd; fi
+    - echo "Run JS tests (root and nested client)"
+    - if [ -f package.json ]; then npm test --if-present --silent; fi
+    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm test --if-present --silent && popd; fi
+  cache:
+    paths:
+      - ~/.nuget/packages
+      - node_modules/
+      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+  only:
+    - branches
+    - merge_requests
 
-# build_job:
-#   stage: build
-#   only:
-#     - tags  # the build process will only be started by git tag commits
-#   script:
-#     - '& "$env:NUGET_PATH" restore'  # restore Nuget dependencies
-#     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'  # build the project
-#   artifacts:
-#     expire_in: 1 week  # save gitlab server space, we copy the files we need to deploy folder later on
-#     paths:
-#       - '$env:EXE_RELEASE_FOLDER\YourApp.exe'  # saving exe to copy to deploy folder
-#       - '$env:MSI_RELEASE_FOLDER\YourApp Setup.msi'  # saving msi to copy to deploy folder
-#       - '$env:TEST_FOLDER\'  # saving entire Test project so NUnit can run tests
+build:
+  stage: build
+  image: ${DOTNET_SDK_IMAGE}
+  needs:
+    - test
+  script:
+    - echo "Publish .NET server (if project present) into a repo-level publish/backend folder"
+    - if [ -f AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj ]; then
+        mkdir -p publish/backend || true;
+        dotnet publish AccessibleGamesWebsite/AccessibleGamesWebsite.Server/AccessibleGamesWebsite.Server.csproj -c Release -o publish/backend;
+      fi
+    - echo "Build frontend (root and nested client)"
+    - if [ -f package.json ]; then npm run build --if-present --silent; fi
+    - if [ -f AccessibleGamesWebsite/accessiblegameswebsite.client/package.json ]; then pushd AccessibleGamesWebsite/accessiblegameswebsite.client && npm run build --if-present --silent && popd; fi
+  artifacts:
+    paths:
+      - publish/
+      - build/
+      - AccessibleGamesWebsite/accessiblegameswebsite.client/dist/
+      - AccessibleGamesWebsite/accessiblegameswebsite.client/build/
+    expire_in: 1 hour
+  cache:
+    paths:
+      - ~/.nuget/packages
+      - node_modules/
+      - AccessibleGamesWebsite/accessiblegameswebsite.client/node_modules/
+  only:
+    - branches
+    - merge_requests
 
-# test_job:
-#   stage: test
-#   only:
-#     - tags
-#   script:
-#     - '& "$env:NUNIT_PATH" ".\$env:TEST_FOLDER\Tests.dll"'  # running NUnit tests
-#   artifacts:
-#     when: always  # save test results even when the task fails
-#     expire_in: 1 week  # save gitlab server space, we copy the files we need to deploy folder later on
-#     paths:
-#       - '.\TestResult.xml'  # saving NUnit results to copy to deploy folder
-#   dependencies:
-#     - build_job
-
-# deploy_job:
-#   stage: deploy
-#   only:
-#     - tags
-#   script:
-#     # Compose a folder for each release based on commit tag.
-#     # Assuming your tag is Rev1.0.0.1, and your last commit message is 'First commit'
-#     # the artifact files will be copied to:
-#     # P:\Projects\YourApp\Builds\Rev1.0.0.1 - First commit\
-#     - '$commitSubject = git log -1 --pretty=%s'
-#     - '$deployFolder = $($env:DEPLOY_FOLDER) + "\" + $($env:CI_COMMIT_TAG) + " - " + $commitSubject + "\"'
-
-#     # xcopy takes care of recursively creating required folders
-#     - 'xcopy /y ".\$env:EXE_RELEASE_FOLDER\YourApp.exe" "$deployFolder"'
-#     - 'xcopy /y ".\$env:MSI_RELEASE_FOLDER\YourApp Setup.msi" "$deployFolder"'
-#     - 'xcopy /y ".\TestResult.xml" "$deployFolder"'
-#   dependencies:
-#     - build_job
-#     - test_job
-#   environment: production
-cd /AccessibleGamesWebsite
-pwd
+package:
+  stage: package
+  image: ${NODE_IMAGE}
+  script:
+    - echo "Create zips for published outputs if present"
+    - mkdir -p dist || true
+    - if [ -d publish/backend ]; then zip -r dist/backend.zip publish/backend || true; fi
+    - if [ -d AccessibleGamesWebsite/accessiblegameswebsite.client/build ]; then zip -r dist/frontend.zip AccessibleGamesWebsite/accessiblegameswebsite.client/build || true; fi
+    - if [ -d AccessibleGamesWebsite/accessiblegameswebsite.client/dist ]; then zip -r dist/frontend-dist.zip AccessibleGamesWebsite/accessiblegameswebsite.client/dist || true; fi
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+  only:
+    - branches
+    - merge_requests
